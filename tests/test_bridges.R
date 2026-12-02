@@ -54,42 +54,64 @@ win <- analysis_graphs(make_matches(c("A","B"), c("B","C")), players)$win
 assert_true(inherits(try(bridges_betweenness("x", win), silent = TRUE), "try-error"), "Directed graphs should be rejected.")
 
 # ---- Cross-region aggregation ----
-regions <- data.frame(player_id = c("A","B","C","D","A"), tournament_id = c("cup","cup","cup","cup","later"),
-  region = c("EU","EU","NA","NA","NA"), source_url = "https://example.invalid/region", stringsAsFactors = FALSE)
+# Participant regions arrive keyed by (match_id, player_id), as exported by
+# R/competitive_metadata.R. `region_of` maps player -> region for every fixture.
+participants_for <- function(fx, region_of, scheme = "test_scheme") {
+  p <- data.frame(match_id = rep(fx$match_id, each = 2L),
+                  player_id = as.vector(t(as.matrix(fx[c("player1_id", "player2_id")]))), stringsAsFactors = FALSE)
+  p$competitive_region <- unname(region_of[p$player_id])
+  p$region_scheme <- ifelse(is.na(p$competitive_region), NA_character_, scheme)
+  p
+}
 fx <- make_matches(c("A","A","B","C","A","A","E"), c("C","D","C","D","B","D","A"),
                    winner = c("A","D","B","C","A","A","E"))
 fx$decision <- NA_character_
 fx <- rbind(fx, transform(make_matches("B", "D"), match_id = "draw", winner_id = NA, loser_id = NA, decision = "draw"))
-cr <- bridges_cross_region("FC24", fx, bridges_validate_regions(regions), min_decisive = 3L)
+region_of <- c(A = "EU", B = "EU", C = "NA", D = "NA", E = NA)
+cr <- bridges_cross_region("FC24", fx, bridges_participant_regions(participants_for(fx, region_of)), min_decisive = 3L)
 # Cross-region: A-C (EU win), A-D (NA win), B-C (EU win), A-D (EU win), B-D draw.
 # Same region: C-D, A-B. Unknown: E-A (E has no region).
 assert_true(with(cr$coverage, fixtures == 8L && both_regions_known == 7L && same_region == 2L && cross_region == 5L &&
-  cross_region_decisive == 4L && cross_region_draws == 1L && region_unknown_excluded == 1L && status == "computed"),
+  cross_region_decisive == 4L && cross_region_draws == 1L && region_unknown_excluded == 1L &&
+  participants_with_region == 15L && region_scheme == "test_scheme" && status == "computed"),
   "Cross-region coverage counts are wrong.")
 assert_true(with(cr$pairs, region_a == "EU" && region_b == "NA" && fixtures == 5L && draws == 1L && decisive == 4L &&
   wins_a == 3L && wins_b == 1L && win_rate_a == .75), "Region-pair aggregation is wrong.")
 eu <- cr$records[cr$records$region == "EU", ]; na <- cr$records[cr$records$region == "NA", ]
 assert_true(eu$wins == 3L && eu$losses == 1L && eu$win_rate == .75 && na$win_rate == .25, "Per-region records are wrong.")
 
-# Regions are event-time: A is EU at "cup" but NA at "later", so A vs C at "later" is same-region.
-later <- make_matches("A", "C", event = "later")
-regions_later <- rbind(regions, data.frame(player_id = "C", tournament_id = "later", region = "NA",
-                                           source_url = "https://example.invalid/region"))
-assert_true(bridges_cross_region("x", later, bridges_validate_regions(regions_later))$coverage$same_region == 1L,
-            "Regions must be matched by event.")
+# Regions are event-time: they are read per fixture, so the same player can
+# carry different regions in different matches.
+two <- make_matches(c("A", "A"), c("C", "C"))
+moved <- participants_for(two, c(A = "EU", C = "NA"))
+moved$competitive_region[moved$match_id == "m2" & moved$player_id == "A"] <- "NA"
+mv <- bridges_cross_region("x", two, bridges_participant_regions(moved))$coverage
+assert_true(mv$cross_region == 1L && mv$same_region == 1L, "Regions must be matched by fixture.")
+
+# Regions coded under different schemes are not comparable.
+mixed <- participants_for(fx, region_of)
+mixed$region_scheme[mixed$player_id == "C"] <- "other_scheme"
+mx <- bridges_cross_region("x", fx, bridges_participant_regions(mixed), min_decisive = 3L)
+assert_true(mx$coverage$status == "mixed_region_schemes" && mx$coverage$cross_region == 0L && nrow(mx$pairs) == 0L &&
+            mx$coverage$region_scheme == "other_scheme|test_scheme", "Mixed schemes must not be compared.")
 
 # Below the minimum, rates are withheld with a status.
-few <- bridges_cross_region("x", fx, bridges_validate_regions(regions), min_decisive = 5L)
+few <- bridges_cross_region("x", fx, bridges_participant_regions(participants_for(fx, region_of)), min_decisive = 5L)
 assert_true(few$coverage$status == "insufficient_decisive_fixtures" && is.na(few$pairs$win_rate_a) &&
             few$pairs$status == "insufficient_decisive_fixtures", "Insufficient-data status is wrong.")
-# No region table: explicit unavailable status, every fixture counted as unknown.
+# One shared region: regions are known but nothing is cross-region.
+same <- bridges_cross_region("x", fx, bridges_participant_regions(participants_for(fx, c(A = "EU", B = "EU", C = "EU", D = "EU", E = "EU"))))
+assert_true(same$coverage$status == "no_decisive_cross_region_fixtures" && same$coverage$same_region == 8L, "Single-region status is wrong.")
+# No regions at all: explicit unavailable status, every fixture counted as unknown.
 none <- bridges_cross_region("x", fx, NULL)
 assert_true(none$coverage$status == "unavailable_no_sourced_regions" && none$coverage$region_unknown_excluded == 8L &&
             nrow(none$pairs) == 0L, "Unavailable status is wrong.")
-# Validation: duplicate player/event rows and unsourced regions are rejected.
-assert_true(inherits(try(bridges_validate_regions(rbind(regions, regions[1, ])), silent = TRUE), "try-error"), "Duplicates should fail.")
-bad <- regions; bad$source_url[1] <- ""
-assert_true(inherits(try(bridges_validate_regions(bad), silent = TRUE), "try-error"), "Unsourced regions should fail.")
+blank <- bridges_cross_region("x", fx, bridges_participant_regions(participants_for(fx, c(A = NA, B = NA, C = NA, D = NA, E = NA))))
+assert_true(blank$coverage$status == "unavailable_no_sourced_regions" && is.na(blank$coverage$region_scheme), "All-unknown status is wrong.")
+# The participant table must have one row per fixture participant.
+dup <- participants_for(fx, region_of)
+assert_true(inherits(try(bridges_participant_regions(rbind(dup, dup[1, ])), silent = TRUE), "try-error"), "Duplicates should fail.")
+assert_true(inherits(try(bridges_participant_regions(dup[, c("match_id", "player_id")]), silent = TRUE), "try-error"), "Missing columns should fail.")
 
 # Wrapper covers every analysed scope and the figure renders.
 a <- analyze_networks(rbind(make_matches(c("A","B","C","D"), c("B","C","D","E")),

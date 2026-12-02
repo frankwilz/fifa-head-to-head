@@ -18,4 +18,28 @@ Edges: the win graph is loser -> winner and its weight counts won ties. The play
 
 Reviewed event metadata lives in `tournaments.csv`; `profile_attributes.csv` carries player_id, country, source_url and as_of for current provider country flags. Country enrichment respects the cutoff, never infers circuit regions, and retains conflicting original observations with a warning.
 
-`player_event_regions.csv` (optional; `data/raw/` for the public run, the input directory otherwise) supplies event-time competitive regions for RQ4 cross-region win rates: `player_id`, `tournament_id`, `region`, `source_url`. One row per player and event; duplicates stop the run, a known region needs an HTTPS source, and an empty region stays unknown. The `region` column in `players.csv` and country flags are never used as substitutes. Without this file the pipeline exports an explicit `unavailable_no_sourced_regions` status. The coding scheme itself is defined in #20.
+## Retrospective event-time metadata and audit
+
+Optional `competitive_metadata.csv` is separate from static player attributes.
+Use the header in `data/examples/competitive_metadata.csv`; the observation
+schema, event/fixture wildcards, validity intervals, coding schemes and conflict
+rules are specified in [competitive-metadata.md](competitive-metadata.md).
+`retrieved_at` is the actual evidence date; `valid_from`/`valid_to` describe the
+event-time applicability. They are not interchangeable. Unknown-day matches
+require explicit entire-event evidence rather than treating their end bound as
+the day played. The review snapshot is set separately in `config/project.R`.
+
+Outputs are keyed by `(match_id, player_id)` with exactly two participants per
+fixture. Region schemes survive aggregation, and incompatible schemes,
+conflicts or partially unknown histories do not become a convenient static
+attribute. This handoff is intended for RQ2/RQ4; it does not itself implement
+those comparisons. Missing values are never converted to a country-derived
+region.
+
+`cohort_inventory.csv` and `cohort_decisions.csv` describe the current public
+cohort only. Event completeness requires an explicit whole-number expected
+count and source. Repeated-pair decisions identify exact match IDs, preserving
+real rematches. Historical-cutoff subsets and custom inputs do not inherit
+full-cohort completeness claims. See [cohort-audit.md](cohort-audit.md).
+
+RQ4 cross-region win rates read the `competitive_region`, `region_status` and `region_scheme` columns of that participant output, matched by `(match_id, player_id)`. A fixture counts only when both participants have a verified region under the same scheme; mixed schemes in a scope produce an explicit `mixed_region_schemes` status. Without verified regions the pipeline exports `unavailable_no_sourced_regions`.

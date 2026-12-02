@@ -77,14 +77,17 @@ bridges_betweenness <- function(scope, played) {
 }
 
 # ---- Cross-region win rates -------------------------------------------------
-# Regions must be event-time attributes keyed by player_id and tournament_id
-# (the #20 metadata table): columns player_id, tournament_id, region,
-# source_url. A country flag or the undated players.csv `region` column is
-# never used as a substitute. The unit is one fixture row (one head-to-head
-# series/tie). Win rates use decisive fixtures only: draws are counted and
-# reported but enter neither numerator nor denominator. A fixture is
-# cross-region when both participants have a sourced, different region at
-# that event; fixtures with either region unknown are excluded and counted.
+# Regions come from the competitive-metadata participant table (#20,
+# R/competitive_metadata.R), keyed by (match_id, player_id): that module has
+# already validated sources, applied event-time validity windows and withheld
+# conflicting values. A country flag or the undated players.csv `region`
+# column is never used as a substitute. The unit is one fixture row (one
+# head-to-head series/tie). Win rates use decisive fixtures only: draws are
+# counted and reported but enter neither numerator nor denominator. A fixture
+# is cross-region when both participants have a verified region under the same
+# coding scheme and the regions differ; fixtures with either region unknown
+# are excluded and counted. Regions from different schemes are not comparable,
+# so a scope mixing schemes reports a status instead of rates.
 
 bridges_empty_region_pairs <- function() {
   data.frame(scope = character(), region_a = character(), region_b = character(), fixtures = integer(),
@@ -98,40 +101,46 @@ bridges_empty_region_records <- function() {
     win_rate = numeric(), status = character(), stringsAsFactors = FALSE)
 }
 
-bridges_validate_regions <- function(regions) {
-  if (is.null(regions)) return(NULL)
-  required <- c("player_id", "tournament_id", "region", "source_url")
-  if (!all(required %in% names(regions))) stop("Region table needs columns: ", paste(required, collapse = ", "))
-  regions <- regions[, required, drop = FALSE]
-  for (column in required) regions[[column]] <- trimws(as.character(regions[[column]]))
-  empty <- function(x) is.na(x) | !nzchar(x)
-  if (any(empty(regions$player_id) | empty(regions$tournament_id))) stop("Region rows need player_id and tournament_id.")
-  key <- paste(regions$player_id, regions$tournament_id, sep = "\r")
-  if (anyDuplicated(key)) stop("Duplicate player/event region rows; resolve conflicts before analysis.")
-  known <- !empty(regions$region)
-  if (any(known & !grepl("^https://", regions$source_url))) stop("Known regions need an HTTPS source_url.")
-  regions$region[!known] <- NA_character_
-  regions
+bridges_participant_regions <- function(participants) {
+  if (is.null(participants)) return(NULL)
+  required <- c("match_id", "player_id", "competitive_region", "region_scheme")
+  if (!all(required %in% names(participants))) stop("Participant regions need columns: ", paste(required, collapse = ", "))
+  x <- participants[, required, drop = FALSE]
+  for (column in required) {
+    x[[column]] <- trimws(as.character(x[[column]]))
+    x[[column]][!is.na(x[[column]]) & !nzchar(x[[column]])] <- NA_character_
+  }
+  if (anyNA(x$match_id) || anyNA(x$player_id)) stop("Participant regions need match_id and player_id.")
+  if (anyDuplicated(paste(x$match_id, x$player_id, sep = "\r"))) stop("Participant regions must have one row per fixture participant.")
+  x$region_scheme[is.na(x$competitive_region)] <- NA_character_
+  x
 }
 
 bridges_cross_region <- function(scope, matches, regions, min_decisive = 5L) {
   draw <- analysis_is_draw(matches)
-  lookup <- function(player) {
+  lookup <- function(player, field) {
     if (is.null(regions)) return(rep(NA_character_, nrow(matches)))
-    regions$region[match(paste(player, matches$tournament_id, sep = "\r"),
-                         paste(regions$player_id, regions$tournament_id, sep = "\r"))]
+    regions[[field]][match(paste(matches$match_id, player, sep = "\r"),
+                           paste(regions$match_id, regions$player_id, sep = "\r"))]
   }
-  r1 <- lookup(matches$player1_id); r2 <- lookup(matches$player2_id)
+  r1 <- lookup(matches$player1_id, "competitive_region"); r2 <- lookup(matches$player2_id, "competitive_region")
+  s1 <- lookup(matches$player1_id, "region_scheme"); s2 <- lookup(matches$player2_id, "region_scheme")
+  schemes <- sort(unique(c(s1[!is.na(r1)], s2[!is.na(r2)])))
+  schemes <- schemes[!is.na(schemes)]
+  mixed <- length(schemes) > 1L
   known <- !is.na(r1) & !is.na(r2)
-  cross <- known & r1 != r2
-  coverage <- data.frame(scope = scope, fixtures = nrow(matches), both_regions_known = sum(known),
+  cross <- known & r1 != r2 & !mixed
+  status <- if (!any(!is.na(c(r1, r2)))) "unavailable_no_sourced_regions"
+    else if (mixed) "mixed_region_schemes"
+    else if (!sum(cross & !draw)) "no_decisive_cross_region_fixtures"
+    else if (sum(cross & !draw) < min_decisive) "insufficient_decisive_fixtures"
+    else "computed"
+  coverage <- data.frame(scope = scope, fixtures = nrow(matches),
+    participants_with_region = sum(!is.na(c(r1, r2))), both_regions_known = sum(known),
     same_region = sum(known & r1 == r2), cross_region = sum(cross),
     cross_region_decisive = sum(cross & !draw), cross_region_draws = sum(cross & draw),
-    region_unknown_excluded = sum(!known), min_decisive = as.integer(min_decisive),
-    status = if (is.null(regions) || !any(!is.na(regions$region))) "unavailable_no_sourced_regions"
-             else if (!sum(cross & !draw)) "no_decisive_cross_region_fixtures"
-             else if (sum(cross & !draw) < min_decisive) "insufficient_decisive_fixtures"
-             else "computed", stringsAsFactors = FALSE)
+    region_unknown_excluded = sum(!known), region_scheme = if (length(schemes)) paste(schemes, collapse = "|") else NA_character_,
+    min_decisive = as.integer(min_decisive), status = status, stringsAsFactors = FALSE)
   pairs <- bridges_empty_region_pairs(); records <- bridges_empty_region_records()
   if (!any(cross)) return(list(coverage = coverage, pairs = pairs, records = records))
   x <- data.frame(r1 = r1[cross], r2 = r2[cross], draw = draw[cross],
@@ -140,7 +149,7 @@ bridges_cross_region <- function(scope, matches, regions, min_decisive = 5L) {
     stringsAsFactors = FALSE)
   x$a <- pmin(x$r1, x$r2); x$b <- pmax(x$r1, x$r2)
   status_for <- function(decisive) ifelse(decisive >= min_decisive, "computed", "insufficient_decisive_fixtures")
-  for (key in unique(paste(x$a, x$b, sep = "\r"))) {
+  for (key in sort(unique(paste(x$a, x$b, sep = "\r")))) {
     y <- x[paste(x$a, x$b, sep = "\r") == key, , drop = FALSE]
     decisive <- sum(!y$draw); wins_a <- sum(y$winner_region == y$a[1], na.rm = TRUE)
     pairs <- rbind(pairs, data.frame(scope = scope, region_a = y$a[1], region_b = y$b[1], fixtures = nrow(y),
@@ -156,15 +165,15 @@ bridges_cross_region <- function(scope, matches, regions, min_decisive = 5L) {
       win_rate = if (decisive >= min_decisive) wins / decisive else NA_real_,
       status = status_for(decisive), stringsAsFactors = FALSE))
   }
-  pairs <- pairs[order(pairs$region_a, pairs$region_b), , drop = FALSE]
   rownames(pairs) <- NULL; rownames(records) <- NULL
   list(coverage = coverage, pairs = pairs, records = records)
 }
 
 # Run both parts for every scope produced by analyze_networks(). `matches`
-# must be the same cutoff-eligible fixtures used to build those graphs.
-bridge_analysis <- function(a, matches, regions = NULL, min_decisive = 5L) {
-  regions <- bridges_validate_regions(regions)
+# must be the same cutoff-eligible fixtures used to build those graphs, and
+# `participants` the competitive-metadata participant table (or NULL).
+bridge_analysis <- function(a, matches, participants = NULL, min_decisive = 5L) {
+  regions <- bridges_participant_regions(participants)
   out <- list(players = bridges_empty_players(), summary = bridges_empty_summary(), coverage = NULL,
               pairs = bridges_empty_region_pairs(), records = bridges_empty_region_records())
   for (scope in names(a$graphs)) {
@@ -187,8 +196,9 @@ bridges_status <- function(bridges) {
   c(betweenness = paste0(sum(computed), "/", nrow(bridges$summary), " scopes have computed betweenness",
       if (all(computed)) "." else "; the others report an explicit status in summary.csv."),
     cross_region = if (!nrow(combined)) "No analysed scopes." else switch(combined$status,
-      unavailable_no_sourced_regions = "Unavailable: no sourced event-time competitive regions have been supplied (#20), and country flags are not used as a substitute.",
-      no_decisive_cross_region_fixtures = "Sourced regions cover no decisive cross-region fixture in the combined scope.",
+      unavailable_no_sourced_regions = "Unavailable: no verified event-time competitive regions are available for these fixtures (#20), and country flags are not used as a substitute.",
+      mixed_region_schemes = paste0("Not computed: verified regions use more than one coding scheme (", combined$region_scheme, "), so they are not comparable."),
+      no_decisive_cross_region_fixtures = paste0("Not computed: ", combined$participants_with_region, " fixture participants have a verified region (", combined$region_scheme, "), but no decisive fixture has two different verified regions."),
       insufficient_decisive_fixtures = paste0("Only ", combined$cross_region_decisive, " decisive cross-region fixtures have sourced regions for both players (minimum ", combined$min_decisive, ")."),
       paste0(combined$cross_region_decisive, " decisive cross-region fixtures with sourced event-time regions; ", combined$region_unknown_excluded, " of ", combined$fixtures, " fixtures excluded for unknown region.")))
 }
