@@ -30,7 +30,28 @@ placement_notes <- function(placement) {
     "![Event PageRank and tournament placement](../results/figures/pagerank-vs-placement.png)", "")
 }
 
-write_analysis_notes <- function(a, inputs, cutoff, editions, report_path, input_label, sensitivity_status, availability, placement = NULL) {
+bridge_notes <- function(bridges) {
+  heading <- c("## RQ4: bridge players and cross-region win rates", "")
+  if (is.null(bridges)) return(c(heading, "Bridge analysis was not run.", ""))
+  status <- bridges_status(bridges)
+  combined <- bridges$players[bridges$players$scope=="combined",,drop=FALSE]
+  top <- head(combined[combined$betweenness>0,c("handle","betweenness_rank","betweenness_normalized","opponents","articulation_point","players_separated")],10)
+  s <- bridges$summary
+  leader <- if (nrow(top)) top$handle[1] else NA_character_
+  cut <- combined[combined$articulation_point,,drop=FALSE]
+  c(heading,
+    "Betweenness is computed on the undirected played network with **unweighted shortest paths**: every played edge has length 1. Fixture counts measure how strongly two players are connected, so they are not used as distances (that would make frequent opponents look far apart). Normalised betweenness divides by (n - 1)(n - 2)/2, the number of player pairs that exclude the player, with n counting every player in the scope; pairs in different components have no path and contribute zero. RQ5 (#18) uses the same convention. A **bridge player** is an articulation point, whose removal splits their component; `players_separated` counts players who would lose their path to the largest remaining piece. Ties share average ranks after rounding to 12 significant digits and are listed by player_id.", "",
+    markdown_table(s[,c("scope","nodes","played_edges","components","giant_component_nodes","players_positive_betweenness","articulation_points","max_betweenness_normalized","status")]), "",
+    if (nrow(top)) paste0("Leading bridge players in the combined network (", nrow(cut), " of ", nrow(combined), " players are articulation points):") else "No player lies on a shortest path between two others in the combined network.", "",
+    if (nrow(top)) markdown_table(top) else NULL, if (nrow(top)) "" else NULL,
+    if (nrow(top)) paste0("**", leader, "** has the highest betweenness in the combined network. Interpretation is limited by sampling: the network is mostly knockout brackets from a few events, so players who reach late rounds of several events (or who appear in two editions' events) connect otherwise separate brackets almost by construction. ", sum(s$scope!="combined" & s$components==1L & s$played_edges==s$nodes-1L), " of ", sum(s$scope!="combined"), " edition networks are trees (one connected component with n - 1 played edges), as single-elimination brackets are; in a tree every player with more than one observed match is an articulation point, so articulation status there mostly records bracket progression. High betweenness here means a player links the observed events; it does not establish that the player bridges real competitive communities.") else NULL, if (nrow(top)) "" else NULL,
+    paste0("**Cross-region win rates.** ", status[["cross_region"]], " The unit is one fixture (series/tie); win rates use decisive fixtures only, with draws counted separately, and need at least ", bridges$coverage$min_decisive[1], " decisive fixtures per region or pair. Coverage by scope is in results/bridges/cross-region-coverage.csv."), "",
+    "Per-player betweenness for every scope is in results/bridges/betweenness.csv; scope summaries and statuses in summary.csv and status.csv.", "",
+    "![Bridge players](../results/figures/bridge-players.png)", "",
+    if (any(bridges$records$scope=="combined" & bridges$records$status=="computed")) c("![Cross-region win rates](../results/figures/cross-region-win-rates.png)", "") else NULL)
+}
+
+write_analysis_notes <- function(a, inputs, cutoff, editions, report_path, input_label, sensitivity_status, availability, placement = NULL, bridges = NULL) {
   m <- a$metrics; r <- a$rankings; cohort <- r[r$scope=="combined",,drop=FALSE]
   top <- leading_rankings(cohort)[,c("handle","pagerank_rank","pagerank","wins","losses","opponents")]
   coverage <- data.frame(game_edition=editions,
@@ -65,6 +86,7 @@ write_analysis_notes <- function(a, inputs, cutoff, editions, report_path, input
     markdown_table(gap), "",
     "Career totals may include games or competition formats absent from this 1v1 network. Provider pages omit known tournaments, and players with recorded earnings are not a random subset. Edition totals are separate measurements and absent game rows are not inferred as zero. Correlations describe the observed data; no causal interpretation or statistical-significance claim is made.", "",
     placement_notes(placement),
+    bridge_notes(bridges),
     "## Event-scope sensitivity and random reference graphs", "",
     paste0("Event-scope sensitivity: ",sensitivity_status), "",
     "`research_event_scope_v1` classifies world championships as world, the international eChampions League as major, and domestic ePremier League events as regional. These are research categories, not official or Liquipedia tier labels. The world/major subset, full-sample comparison ranks and correlations are exported under results/major-tier-sensitivity/. Rank changes are calculated on the same shared players, so simply removing players does not mechanically improve everyone else's comparison rank. Since domestic records are concentrated in FIFA20/21, this sensitivity also changes edition coverage; it cannot isolate a pure tournament-tier effect. Small cups and open qualifiers remain underrepresented.", "",

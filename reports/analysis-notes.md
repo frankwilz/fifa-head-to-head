@@ -23,6 +23,7 @@ RQ1's combined comparison with provider-recorded career earnings now computes: *
 | full_historical_corpus | partial | Selective official-event cohort; all editions represented does not imply complete coverage |
 | LPDB_live_collection | requires_approved_access | Offline approved-export path and earnings normalization work; no Liquipedia credential supplied |
 | tournament_placement_benchmark | partial | 7/10 events have >=3 nonconstant matched pairs; 102 matched player-event pairs (11 stated placements) |
+| cross_region_win_rates | unavailable | 0/129 fixtures with sourced event-time regions for both players; 0 decisive cross-region fixtures |
 
 | game_edition | matches |
 | --- | --- |
@@ -152,6 +153,46 @@ Per-player rows, including players with no placement record and placed players a
 Limitations: events contribute 1-71 observed fixtures (median 5), and 13 of 20 comparisons report a status rather than a statistic. In knockout-only event networks PageRank largely counts rounds won, and elimination-round placements are a function of those same matches, so agreement there is close to tautological; the stated-only comparison and events with group-stage matches are the more informative checks. Several events are observed only from later rounds, so earlier finishers appear as placed but outside the event network. Ranges create ties and reduce information. No significance tests are claimed, and agreement with placements does not validate PageRank as a measure of global player strength.
 
 ![Event PageRank and tournament placement](../results/figures/pagerank-vs-placement.png)
+
+## RQ4: bridge players and cross-region win rates
+
+Betweenness is computed on the undirected played network with **unweighted shortest paths**: every played edge has length 1. Fixture counts measure how strongly two players are connected, so they are not used as distances (that would make frequent opponents look far apart). Normalised betweenness divides by (n - 1)(n - 2)/2, the number of player pairs that exclude the player, with n counting every player in the scope; pairs in different components have no path and contribute zero. RQ5 (#18) uses the same convention. A **bridge player** is an articulation point, whose removal splits their component; `players_separated` counts players who would lose their path to the largest remaining piece. Ties share average ranks after rounding to 12 significant digits and are listed by player_id.
+
+| scope | nodes | played_edges | components | giant_component_nodes | players_positive_betweenness | articulation_points | max_betweenness_normalized | status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| combined | 81 | 122 | 1 | 81 | 60 | 14 | 0.5891 | computed |
+| FC24 | 8 | 7 | 1 | 8 | 4 | 4 | 0.6667 | computed |
+| FC25 | 12 | 11 | 1 | 12 | 6 | 6 | 0.7091 | computed |
+| FC26 | 24 | 23 | 1 | 24 | 14 | 14 | 0.6680 | computed |
+| FIFA18 | 3 | 2 | 1 | 3 | 1 | 1 | 1.0000 | computed |
+| FIFA19 | 3 | 2 | 1 | 3 | 1 | 1 | 1.0000 | computed |
+| FIFA20 | 8 | 7 | 1 | 8 | 4 | 4 | 0.6667 | computed |
+| FIFA21 | 40 | 65 | 1 | 40 | 34 | 2 | 0.5994 | computed |
+| FIFA22 | 4 | 3 | 1 | 4 | 1 | 1 | 1.0000 | computed |
+| FIFA23 | 4 | 3 | 1 | 4 | 2 | 2 | 0.6667 | computed |
+
+Leading bridge players in the combined network (14 of 81 players are articulation points):
+
+| handle | betweenness_rank | betweenness_normalized | opponents | articulation_point | players_separated |
+| --- | --- | --- | --- | --- | --- |
+| Tekkz | 1 | 0.5891 | 8 | TRUE | 38 |
+| nicolas99fc | 2 | 0.3941 | 7 | TRUE | 2 |
+| MarcMarleyyy | 3 | 0.3807 | 7 | TRUE | 1 |
+| Shellzz | 4 | 0.2133 | 6 | FALSE | 0 |
+| Dragon | 5 | 0.1646 | 5 | FALSE | 0 |
+| ManuBachoore | 6 | 0.1584 | 6 | TRUE | 1 |
+| GuiBarros | 7 | 0.1400 | 2 | FALSE | 0 |
+| Ollelito | 8 | 0.1230 | 6 | FALSE | 0 |
+| Vejrgang | 9 | 0.1219 | 6 | FALSE | 0 |
+| RvPLegend10 | 10 | 0.1181 | 5 | TRUE | 4 |
+
+**Tekkz** has the highest betweenness in the combined network. Interpretation is limited by sampling: the network is mostly knockout brackets from a few events, so players who reach late rounds of several events (or who appear in two editions' events) connect otherwise separate brackets almost by construction. 8 of 9 edition networks are trees (one connected component with n - 1 played edges), as single-elimination brackets are; in a tree every player with more than one observed match is an articulation point, so articulation status there mostly records bracket progression. High betweenness here means a player links the observed events; it does not establish that the player bridges real competitive communities.
+
+**Cross-region win rates.** Unavailable: no sourced event-time competitive regions have been supplied (#20), and country flags are not used as a substitute. The unit is one fixture (series/tie); win rates use decisive fixtures only, with draws counted separately, and need at least 5 decisive fixtures per region or pair. Coverage by scope is in results/bridges/cross-region-coverage.csv.
+
+Per-player betweenness for every scope is in results/bridges/betweenness.csv; scope summaries and statuses in summary.csv and status.csv.
+
+![Bridge players](../results/figures/bridge-players.png)
 
 ## Event-scope sensitivity and random reference graphs
 

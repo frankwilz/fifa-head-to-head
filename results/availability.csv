@@ -8,3 +8,4 @@
 "full_historical_corpus","partial","Selective official-event cohort; all editions represented does not imply complete coverage"
 "LPDB_live_collection","requires_approved_access","Offline approved-export path and earnings normalization work; no Liquipedia credential supplied"
 "tournament_placement_benchmark","partial","7/10 events have >=3 nonconstant matched pairs; 102 matched player-event pairs (11 stated placements)"
+"cross_region_win_rates","unavailable","0/129 fixtures with sourced event-time regions for both players; 0 decisive cross-region fixtures"

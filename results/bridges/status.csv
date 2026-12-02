@@ -1,0 +1,3 @@
+"part","status"
+"betweenness","10/10 scopes have computed betweenness."
+"cross_region","Unavailable: no sourced event-time competitive regions have been supplied (#20), and country flags are not used as a substitute."
