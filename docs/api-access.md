@@ -31,6 +31,14 @@ Normalize reviewed earnings into ignored `data/input/earnings.csv` with columns 
 
 [Liquipedia's API access page](https://liquipedia.net/api) is the access entry point. The API overview and terms were reviewed through publicly indexed official documentation; direct access to some pages returned HTTP 403. No authenticated LPDB endpoint or query schema has been verified. Current [API terms](https://liquipedia.net/api-terms-of-use) prohibit automated access to rendered HTML. Educational access lists time-limited and open-source-code conditions; the repository has not yet selected an open-source license. No bypass or HTML scraping client is included. Confirm the access offer, license, rate limits and attribution requirements with the provider before collection.
 
+The December 1 metadata review records one attributed secondary fact from the
+public search-index excerpt of the FIFAe World Cup 2023 event listing: its PS5
+platform. This is labeled `indexed_secondary_source`; no direct rendered-HTML
+request, LPDB call or access bypass was used. It does not establish bulk access
+or primary organizer confirmation. The exact source, access method and
+corroborating season-rule limitation are in `data/raw/metadata_sources.csv` and
+`docs/metadata-evidence.md`.
+
 Request approved educational access yourself if appropriate, retain the applicable terms, attribution requirements and versioned API schema, then supply an authorized export. Keep the original export under ignored `data/raw/private/` with its retrieval date and source. Map it into the canonical schema described in `docs/data-dictionary.md`, verifying that rows represent professional **1v1** matches. One row should represent one resolved competitive match/series; do not count both an aggregate series and its legs. Resolve aliases to stable `player_id` values, retain original source IDs in the raw export, preserve decisions by penalties without inventing regulation scores, and exclude unresolved/tied matches from the win network. Imports should pass the project's validation before analysis. Put reviewed canonical tables in `data/input/` and run `Rscript scripts/run_pipeline.R --input-dir=data/input`; writing to `data/clean/` directly would be overwritten by the default public-data run.
 
 The checked-in sample now covers all nine editions and includes live public-profile earnings observations. Full historical event coverage and approved LPDB bulk collection remain incomplete. API-client tests use mocks; no live API request was made.

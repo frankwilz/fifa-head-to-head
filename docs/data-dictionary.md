@@ -36,6 +36,15 @@ attribute. This handoff is intended for RQ2/RQ4; it does not itself implement
 those comparisons. Missing values are never converted to a country-derived
 region.
 
+`competitive_region` is the relevant season's evidenced qualifying/registered
+division. Broad `event_eligibility_region` is separate. Evidence methods
+distinguish direct source classifications, explicit same-season-rule inference
+and the limited search-indexed secondary platform source. The exact historical
+schemes and source decisions are in [metadata-evidence.md](metadata-evidence.md).
+`match-pairs.csv` retains player1/player2 orientation and declares regional
+compatibility; `pair-coverage.csv` stratifies counts by scope and scheme. These
+tables supply the usable subset without fabricating an RQ2/RQ4 result.
+
 `cohort_inventory.csv` and `cohort_decisions.csv` describe the current public
 cohort only. Event completeness requires an explicit whole-number expected
 count and source. Repeated-pair decisions identify exact match IDs, preserving
