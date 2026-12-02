@@ -15,7 +15,22 @@ markdown_table <- function(x, digits=4) {
           apply(y, 1, function(v) paste0("| ", paste(v, collapse=" | "), " |"))), collapse="\n")
 }
 
-write_analysis_notes <- function(a, inputs, cutoff, editions, report_path, input_label, sensitivity_status, availability) {
+placement_notes <- function(placement) {
+  heading <- c("## RQ1: tournament placements", "")
+  if (is.null(placement)) return(c(heading, placement_status(NULL), ""))
+  table <- merge(placement$correlations, placement$coverage[,c("tournament_id","event_nodes","event_matches","placement_rows")],
+                 by.x="scope", by.y="tournament_id", sort=FALSE)
+  table <- table[order(table$scope, table$comparison), c("scope","comparison","event_nodes","event_matches","placement_rows","n_complete","spearman_rho","status")]
+  c(heading,
+    "Each event is compared only with its own network: PageRank is recomputed from that event's matches, so pooled career or edition PageRank is never set against one event's finish. Placements are sourced ranges; a tied group shares the range midpoint (four quarterfinal losers, 5-8, all take 6.5, the average rank of those places). Spearman correlations use the PageRank tie score against the negative placement midpoint, so **positive rho means higher event PageRank goes with a better finish**. `stated_placement` rows come from a source that states the place; `elimination_round` rows apply a documented bracket convention to the round the source shows. Both bases are reported together and stated-only separately.", "",
+    paste0("Status: ", placement_status(placement)), "",
+    markdown_table(table), "",
+    "Per-player rows, including players with no placement record and placed players absent from the observed event network, are in results/placement-benchmark/comparison.csv; coverage counts are in coverage.csv. Missing placements stay missing.", "",
+    paste0("Limitations: events contribute ", min(placement$coverage$event_matches), "-", max(placement$coverage$event_matches), " observed fixtures (median ", stats::median(placement$coverage$event_matches), "), and ", sum(placement$correlations$status != "computed"), " of ", nrow(placement$correlations), " comparisons report a status rather than a statistic. In knockout-only event networks PageRank largely counts rounds won, and elimination-round placements are a function of those same matches, so agreement there is close to tautological; the stated-only comparison and events with group-stage matches are the more informative checks. Several events are observed only from later rounds, so earlier finishers appear as placed but outside the event network. Ranges create ties and reduce information. No significance tests are claimed, and agreement with placements does not validate PageRank as a measure of global player strength."), "",
+    "![Event PageRank and tournament placement](../results/figures/pagerank-vs-placement.png)", "")
+}
+
+write_analysis_notes <- function(a, inputs, cutoff, editions, report_path, input_label, sensitivity_status, availability, placement = NULL) {
   m <- a$metrics; r <- a$rankings; cohort <- r[r$scope=="combined",,drop=FALSE]
   top <- leading_rankings(cohort)[,c("handle","pagerank_rank","pagerank","wins","losses","opponents")]
   coverage <- data.frame(game_edition=editions,
@@ -49,6 +64,7 @@ write_analysis_notes <- function(a, inputs, cutoff, editions, report_path, input
     "Largest absolute differences between PageRank and provider-recorded career-earnings ranks (within the matched subset):", "",
     markdown_table(gap), "",
     "Career totals may include games or competition formats absent from this 1v1 network. Provider pages omit known tournaments, and players with recorded earnings are not a random subset. Edition totals are separate measurements and absent game rows are not inferred as zero. Correlations describe the observed data; no causal interpretation or statistical-significance claim is made.", "",
+    placement_notes(placement),
     "## Event-scope sensitivity and random reference graphs", "",
     paste0("Event-scope sensitivity: ",sensitivity_status), "",
     "`research_event_scope_v1` classifies world championships as world, the international eChampions League as major, and domestic ePremier League events as regional. These are research categories, not official or Liquipedia tier labels. The world/major subset, full-sample comparison ranks and correlations are exported under results/major-tier-sensitivity/. Rank changes are calculated on the same shared players, so simply removing players does not mechanically improve everyone else's comparison rank. Since domestic records are concentrated in FIFA20/21, this sensitivity also changes edition coverage; it cannot isolate a pure tournament-tier effect. Small cups and open qualifiers remain underrepresented.", "",
@@ -61,7 +77,7 @@ write_analysis_notes <- function(a, inputs, cutoff, editions, report_path, input
     "![Observed played network](../results/figures/played-network.png)", "",
     "![Opponent-degree distribution](../results/figures/degree-distribution.png)", "",
     "## Remaining work", "",
-    "Broader event collection and identity audits remain necessary for global conclusions. Platform and country provenance have been improved, but competitive qualifying region must be sourced separately; a country flag is not proof of a player's circuit region. Tournament-placement comparisons are not implemented yet. API access credentials and an approved LPDB schema remain external prerequisites for large-scale collection, not for reproducing the checked-in results.", "",
+    paste0("Broader event collection and identity audits remain necessary for global conclusions. Platform and country provenance have been improved, but competitive qualifying region must be sourced separately; a country flag is not proof of a player's circuit region. ", if (is.null(placement)) "Tournament-placement comparisons have no sourced placement table yet. " else "Tournament-placement comparisons depend on hand-curated sourced placements; see docs/placement-provenance.md for coverage. ", "API access credentials and an approved LPDB schema remain external prerequisites for large-scale collection, not for reproducing the checked-in results."), "",
     "The November 6 deliverable contains descriptive analysis and RQ1 results with explicit sampling limits. November 7–20 covers communities/assortativity (RQ2), triads (RQ3) and bridges (RQ4); November 21–27 covers robustness (RQ5); November 28–December 2 covers the final report and video, for the December 3 presentation. No submission or access application was sent.", "",
     "## Sources", "",
     "Match evidence: data/raw/sources.csv, data/raw/match_sources_expansion.csv and docs/match-expansion.md. Earnings snapshots and identity decisions: data/raw/earnings_sources.csv and docs/earnings-provenance.md. Event classifications and platform sources: data/raw/tournaments.csv. These registers link the official competition reports and provider profiles used by each record.", "",
@@ -111,4 +127,42 @@ write_figures <- function(a, output_dir) {
   } else { plot.new();text(.5,.5,"No matched career-earnings observations at this cutoff") }
   dev.off()
 
+}
+
+write_placement_figure <- function(placement, output_dir) {
+  dir.create(output_dir, recursive=TRUE, showWarnings=FALSE)
+  path <- file.path(output_dir,"pagerank-vs-placement.png")
+  rows <- if (is.null(placement)) placement_empty_comparison() else placement$comparison[placement$comparison$match_status=="matched",,drop=FALSE]
+  if (!is.null(placement)) {
+    all_bases <- placement$correlations[placement$correlations$comparison=="pagerank_vs_placement_all_bases",,drop=FALSE]
+    rows <- rows[rows$tournament_id %in% all_bases$scope[all_bases$status=="computed"],,drop=FALSE]
+    omitted <- sum(all_bases$status!="computed")
+  }
+  if (!nrow(rows)) {
+    png(path,width=1500,height=1000,res=160); par(mar=c(2,2,4,2)); plot.new()
+    title("Event PageRank and tournament placement"); text(.5,.5,"No matched player placements at this cutoff")
+    dev.off(); return(invisible(path))
+  }
+  events <- unique(rows$tournament_id)
+  columns <- min(3L,length(events)); lines <- ceiling(length(events)/columns)
+  png(path,width=620*columns+160,height=560*lines+200,res=160)
+  par(mfrow=c(lines,columns),mar=c(4.5,4.5,4,1),oma=c(0,0,3,0))
+  for (event in events) {
+    e <- rows[rows$tournament_id==event,,drop=FALSE]
+    field <- placement$comparison[placement$comparison$tournament_id==event,,drop=FALSE]
+    limit <- c(.5, max(c(e$placement_worst,field$pagerank_rank_event),na.rm=TRUE)+.5)
+    plot(NA,xlim=limit,ylim=rev(limit),xlab="Placement (1 = champion; range midpoint)",
+      ylab="Event PageRank rank (1 = top)",main=event,cex.main=.95)
+    abline(0,1,lty=2,col="#93a6b2")
+    segments(e$placement_best,e$pagerank_rank_event,e$placement_worst,e$pagerank_rank_event,col="#147d92")
+    points(e$placement_value,e$pagerank_rank_event,pch=ifelse(e$placement_basis=="stated_placement",19,1),col="#147d92")
+    stated <- e$placement_basis=="stated_placement"
+    text(e$placement_value[stated],e$pagerank_rank_event[stated],e$handle[stated],pos=4,cex=.65,col="#17334b")
+    corr <- placement$correlations[placement$correlations$scope==event & placement$correlations$comparison=="pagerank_vs_placement_all_bases",]
+    mtext(paste0("n = ",corr$n_complete,"; ",if (corr$status=="computed") paste0("rho = ",format(round(corr$spearman_rho,3),nsmall=3)) else gsub("_"," ",corr$status)),side=3,line=.3,cex=.7)
+  }
+  mtext("Event PageRank vs. sourced placement (filled = stated place, hollow = elimination-round range; dashed = agreement)",outer=TRUE,line=1.4,cex=.85)
+  mtext(paste0(omitted," events with fewer than 3 usable matched players are omitted; see results/placement-benchmark/correlations.csv"),outer=TRUE,line=.2,cex=.7)
+  dev.off()
+  invisible(path)
 }

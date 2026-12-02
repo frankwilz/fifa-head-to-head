@@ -22,6 +22,7 @@ RQ1's combined comparison with provider-recorded career earnings now computes: *
 | exact_match_dates | partial | 95/129 exact days; remaining event-end bounds preserved |
 | full_historical_corpus | partial | Selective official-event cohort; all editions represented does not imply complete coverage |
 | LPDB_live_collection | requires_approved_access | Offline approved-export path and earnings normalization work; no Liquipedia credential supplied |
+| tournament_placement_benchmark | partial | 7/10 events have >=3 nonconstant matched pairs; 102 matched player-event pairs (11 stated placements) |
 
 | game_edition | matches |
 | --- | --- |
@@ -37,7 +38,7 @@ RQ1's combined comparison with provider-recorded career earnings now computes: *
 
 The input includes 48 career and 222 edition earnings snapshots. Of the combined network's 81 players, 48 have matched career measurements. Unlisted player/game observations remain missing, never zero. 34 fixtures retain unknown exact match days and use sourced event-end bounds only for cutoff eligibility.
 
-Validation recorded 0 errors, 0 exclusion notices and 34 uncertainty warnings. Counts refer to notices rather than necessarily distinct rows. Clean CSVs preserve IDs and sources; results/quality-issues.csv records the notices.
+Validation recorded 0 errors, 0 exclusion notices and 35 uncertainty warnings. Counts refer to notices rather than necessarily distinct rows. Clean CSVs preserve IDs and sources; results/quality-issues.csv records the notices.
 
 The earnings estimand is now explicitly the amount the provider reports at retrieval. Earlier exclusions treated incomplete profiles as unusable for any comparison. That was unnecessarily restrictive for a comparison with provider-recorded totals. The revised analysis does not claim that missing tournaments have been repaired, add known prizes onto potentially overlapping totals, or backdate November 6 observations into the November 4 snapshot. See docs/earnings-provenance.md for retrieval evidence, aliases and identity exclusions.
 
@@ -117,6 +118,41 @@ Largest absolute differences between PageRank and provider-recorded career-earni
 
 Career totals may include games or competition formats absent from this 1v1 network. Provider pages omit known tournaments, and players with recorded earnings are not a random subset. Edition totals are separate measurements and absent game rows are not inferred as zero. Correlations describe the observed data; no causal interpretation or statistical-significance claim is made.
 
+## RQ1: tournament placements
+
+Each event is compared only with its own network: PageRank is recomputed from that event's matches, so pooled career or edition PageRank is never set against one event's finish. Placements are sourced ranges; a tied group shares the range midpoint (four quarterfinal losers, 5-8, all take 6.5, the average rank of those places). Spearman correlations use the PageRank tie score against the negative placement midpoint, so **positive rho means higher event PageRank goes with a better finish**. `stated_placement` rows come from a source that states the place; `elimination_round` rows apply a documented bracket convention to the round the source shows. Both bases are reported together and stated-only separately.
+
+Status: Per-event comparisons computed for 7 of 10 events using all placement bases and 0 using stated placements only; 102 matched player-event pairs (11 stated). Positive rho means higher event PageRank goes with a better finish.
+
+| scope | comparison | event_nodes | event_matches | placement_rows | n_complete | spearman_rho | status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| fc24_world_championship | pagerank_vs_placement_all_bases | 8 | 7 | 9 | 8 | 1.0000 | computed |
+| fc24_world_championship | pagerank_vs_placement_stated_only | 8 | 7 | 9 | 1 | unavailable | insufficient_complete_pairs |
+| fc25_world_championship | pagerank_vs_placement_all_bases | 12 | 11 | 12 | 12 | 0.9052 | computed |
+| fc25_world_championship | pagerank_vs_placement_stated_only | 12 | 11 | 12 | 1 | unavailable | insufficient_complete_pairs |
+| fc26_world_championship | pagerank_vs_placement_all_bases | 24 | 23 | 24 | 24 | 0.9452 | computed |
+| fc26_world_championship | pagerank_vs_placement_stated_only | 24 | 23 | 24 | 1 | unavailable | insufficient_complete_pairs |
+| fifa18_world_championship | pagerank_vs_placement_all_bases | 3 | 2 | 3 | 3 | 0.8660 | computed |
+| fifa18_world_championship | pagerank_vs_placement_stated_only | 3 | 2 | 3 | 1 | unavailable | insufficient_complete_pairs |
+| fifa19_world_championship | pagerank_vs_placement_all_bases | 3 | 2 | 3 | 3 | 0.8660 | computed |
+| fifa19_world_championship | pagerank_vs_placement_stated_only | 3 | 2 | 3 | 2 | unavailable | insufficient_complete_pairs |
+| fifa20_epremier_league | pagerank_vs_placement_all_bases | 8 | 7 | 8 | 8 | 1.0000 | computed |
+| fifa20_epremier_league | pagerank_vs_placement_stated_only | 8 | 7 | 8 | 1 | unavailable | insufficient_complete_pairs |
+| fifa21_epremier_league | pagerank_vs_placement_all_bases | 40 | 71 | 40 | 40 | 0.8632 | computed |
+| fifa21_epremier_league | pagerank_vs_placement_stated_only | 40 | 71 | 40 | 1 | unavailable | insufficient_complete_pairs |
+| fifa22_echampions_league | pagerank_vs_placement_all_bases | 3 | 2 | 3 | 2 | unavailable | insufficient_complete_pairs |
+| fifa22_echampions_league | pagerank_vs_placement_stated_only | 3 | 2 | 3 | 1 | unavailable | insufficient_complete_pairs |
+| fifa22_world_championship | pagerank_vs_placement_all_bases | 2 | 1 | 1 | 1 | unavailable | insufficient_complete_pairs |
+| fifa22_world_championship | pagerank_vs_placement_stated_only | 2 | 1 | 1 | 1 | unavailable | insufficient_complete_pairs |
+| fifa23_world_championship | pagerank_vs_placement_all_bases | 4 | 3 | 1 | 1 | unavailable | insufficient_complete_pairs |
+| fifa23_world_championship | pagerank_vs_placement_stated_only | 4 | 3 | 1 | 1 | unavailable | insufficient_complete_pairs |
+
+Per-player rows, including players with no placement record and placed players absent from the observed event network, are in results/placement-benchmark/comparison.csv; coverage counts are in coverage.csv. Missing placements stay missing.
+
+Limitations: events contribute 1-71 observed fixtures (median 5), and 13 of 20 comparisons report a status rather than a statistic. In knockout-only event networks PageRank largely counts rounds won, and elimination-round placements are a function of those same matches, so agreement there is close to tautological; the stated-only comparison and events with group-stage matches are the more informative checks. Several events are observed only from later rounds, so earlier finishers appear as placed but outside the event network. Ranges create ties and reduce information. No significance tests are claimed, and agreement with placements does not validate PageRank as a measure of global player strength.
+
+![Event PageRank and tournament placement](../results/figures/pagerank-vs-placement.png)
+
 ## Event-scope sensitivity and random reference graphs
 
 Event-scope sensitivity: World/major subset exported with common-player rank comparisons (51 of 129 fixtures retained).
@@ -152,7 +188,7 @@ Run `Rscript scripts/run_pipeline.R` from the repository root and `Rscript scrip
 
 ## Remaining work
 
-Broader event collection and identity audits remain necessary for global conclusions. Platform and country provenance have been improved, but competitive qualifying region must be sourced separately; a country flag is not proof of a player's circuit region. Tournament-placement comparisons are not implemented yet. API access credentials and an approved LPDB schema remain external prerequisites for large-scale collection, not for reproducing the checked-in results.
+Broader event collection and identity audits remain necessary for global conclusions. Platform and country provenance have been improved, but competitive qualifying region must be sourced separately; a country flag is not proof of a player's circuit region. Tournament-placement comparisons depend on hand-curated sourced placements; see docs/placement-provenance.md for coverage. API access credentials and an approved LPDB schema remain external prerequisites for large-scale collection, not for reproducing the checked-in results.
 
 The November 6 deliverable contains descriptive analysis and RQ1 results with explicit sampling limits. November 7–20 covers communities/assortativity (RQ2), triads (RQ3) and bridges (RQ4); November 21–27 covers robustness (RQ5); November 28–December 2 covers the final report and video, for the December 3 presentation. No submission or access application was sent.
 

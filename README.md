@@ -60,7 +60,7 @@ This prints the earnings request plan without reading credentials or accessing t
 | `docs/` | Data dictionary, sources/coverage, access instructions, timeline |
 | `tests/` | Meaningful validation, graph, ranking, and mocked API checks |
 
-The [timeline](docs/timeline.md) distinguishes completed infrastructure from missing empirical work. All nine editions have observations, and career/edition earnings joins now run. Full historical coverage, unresolved identities, placement comparisons and competitive-region attributes remain work to complete. RQ2–RQ4 are scheduled November 7–20, RQ5 November 21–27, and final writing/video November 28–December 2. No submission, application or collaborator message was sent.
+The [timeline](docs/timeline.md) distinguishes completed infrastructure from missing empirical work. All nine editions have observations, and career/edition earnings joins now run. The RQ1 tournament-placement benchmark runs on hand-curated sourced placements (docs/placement-provenance.md). Full historical coverage, unresolved identities, stated (not bracket-derived) placements and competitive-region attributes remain work to complete. RQ2–RQ4 are scheduled November 7–20, RQ5 November 21–27, and final writing/video November 28–December 2. No submission, application or collaborator message was sent.
 
 No code reuse license has been selected; see `LICENSE`. Any future Liquipedia educational-access application must satisfy its then-current open-source and attribution conditions before collection.
 
