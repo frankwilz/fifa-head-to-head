@@ -11,7 +11,7 @@ if (length(args) && any(!vapply(args,function(a) any(startsWith(a,known)),logica
 source("config/project.R"); source("R/data.R"); source("R/analysis.R"); source("R/report.R"); source("R/metadata.R"); source("R/status.R")
 source("R/cohort_audit.R"); source("R/competitive_metadata.R")
 source("R/triads.R"); source("R/robustness.R"); source("R/final_analysis.R"); source("R/final_report.R")
-source("R/placements.R")
+source("R/placements.R"); source("R/bridges.R")
 cutoff_text <- value("--cutoff",as.character(project_config$cutoff))
 cutoff <- as.Date(cutoff_text,format="%Y-%m-%d")
 if (is.na(cutoff) || format(cutoff,"%Y-%m-%d") != cutoff_text) stop("Invalid cutoff; use YYYY-MM-DD")
@@ -103,14 +103,24 @@ placement <- if (is.null(placement_input)) NULL else placement_benchmark(inputs$
 if (!is.null(placement)) for (name in c("comparison","correlations","coverage"))
   utils::write.csv(placement[[name]],file.path(placement_dir,paste0(name,".csv")),row.names=FALSE,na="")
 utils::write.csv(data.frame(status=placement_status(placement)),file.path(placement_dir,"status.csv"),row.names=FALSE)
-availability <- coverage_summary(inputs,a,project_config$editions,placement)
+# RQ4: betweenness on every played scope; cross-region win rates only from
+# sourced event-time regions in the competitive-metadata participant table
+# (#20), otherwise an explicit unavailable status. Never from country flags.
+bridges <- bridge_analysis(a,inputs$matches,competitive$participants)
+bridge_dir <- file.path(out,"bridges");dir.create(bridge_dir,showWarnings=FALSE)
+for (name in c("players","summary","coverage","pairs","records"))
+  utils::write.csv(bridges[[name]],file.path(bridge_dir,c(players="betweenness.csv",summary="summary.csv",coverage="cross-region-coverage.csv",pairs="cross-region-pairs.csv",records="cross-region-records.csv")[[name]]),row.names=FALSE,na="")
+utils::write.csv(data.frame(part=c("betweenness","cross_region"),status=unname(bridges_status(bridges))),file.path(bridge_dir,"status.csv"),row.names=FALSE)
+availability <- coverage_summary(inputs,a,project_config$editions,placement,bridges)
 availability <- rbind(availability,final_availability(final,competitive,audit))
 utils::write.csv(availability,file.path(out,"availability.csv"),row.names=FALSE,na="")
 write_figures(a,file.path(out,"figures"))
 write_final_figures(final,file.path(out,"figures"))
 write_placement_figure(placement,file.path(out,"figures"))
+write_bridge_figure(a,bridges,file.path(out,"figures"))
+write_cross_region_figure(bridges,file.path(out,"figures"))
 write_analysis_notes(a,inputs,cutoff,project_config$editions,report,
-  if (public) "checked-in public cohort" else "user-supplied canonical CSVs",sensitivity_status,availability,placement)
+  if (public) "checked-in public cohort" else "user-supplied canonical CSVs",sensitivity_status,availability,placement,bridges)
 append_final_notes(final,competitive,audit,project_config,report,cutoff=cutoff)
 paths <- c(paths,"config/project.R")
 manifest <- data.frame(key=c("cutoff","input_mode","metadata_reviewed_at","triad_replicates","robustness_replicates","seed","R","igraph","jsonlite",paste0("md5:",basename(paths))),

@@ -1,0 +1,192 @@
+"scope","player_id","handle","nodes","played_edges","component_nodes","opponents","betweenness","betweenness_normalized","betweenness_rank","articulation_point","players_separated"
+"combined","player_tekkz","Tekkz",82,124,82,8,1904.17344322344,0.587707852846742,1,TRUE,39
+"combined","player_nicolas99fc","nicolas99fc",82,124,82,7,1253.6,0.386913580246913,2,TRUE,2
+"combined","player_marc_marley","MarcMarleyyy",82,124,82,7,1226.08937728938,0.378422647311536,3,TRUE,1
+"combined","player_shellzz","Shellzz",82,124,82,6,682.297985347986,0.210585797946909,4,FALSE,0
+"combined","player_manubachoore","ManuBachoore",82,124,82,6,539.816666666667,0.166610082304527,5,TRUE,1
+"combined","player_dragon","Dragon",82,124,82,5,531.103205128205,0.16392074232352,6,FALSE,0
+"combined","player_guibarros","GuiBarros",82,124,82,2,476.25,0.146990740740741,7,FALSE,0
+"combined","player_anders_vejrgang","Vejrgang",82,124,82,6,419.526190476191,0.129483392122281,8,FALSE,0
+"combined","player_ollelito","Ollelito",82,124,82,6,390.493223443223,0.120522599828155,9,FALSE,0
+"combined","player_diogo_mendes","Diogo Mendes",82,124,82,5,357.954578754579,0.110479808257586,10,FALSE,0
+"combined","player_levyfinn","levyfinn",82,124,82,4,339.271428571429,0.104713403880071,11,FALSE,0
+"combined","player_tom_leese","Tom Leese",82,124,82,6,323.379304029304,0.0998084271695383,12,TRUE,1
+"combined","player_rvplegend10","RvPLegend10",82,124,82,5,308.559523809524,0.0952344209288653,13,TRUE,1
+"combined","player_bonanno","Bonanno",82,124,82,4,291.971428571429,0.0901146384479718,14,FALSE,0
+"combined","player_brice","Brice",82,124,82,4,255.966666666667,0.0790020576131687,15,FALSE,0
+"combined","player_msdossary","Msdossary",82,124,82,5,239.583333333333,0.0739454732510288,16,TRUE,3
+"combined","player_kyle_hammond","Hammond",82,124,82,5,217.621978021978,0.0671672771672772,17,TRUE,1
+"combined","player_damie","Damie",82,124,82,3,209.323076923077,0.0646058879392213,18,FALSE,0
+"combined","player_sean_flossy","Sean Flossy",82,124,82,4,179.175,0.0553009259259259,19,FALSE,0
+"combined","player_cosmin","Cosmin",82,124,82,5,177.495238095238,0.054782480893592,20,FALSE,0
+"combined","player_paulo_neto","Paulo Neto",82,124,82,4,171.87380952381,0.0530474720752499,21,TRUE,2
+"combined","player_levi_de_weerd","Levi de Weerd",82,124,82,4,169.135714285714,0.052202380952381,22,FALSE,0
+"combined","player_yuval","Yuval",82,124,82,3,158,0.0487654320987654,23,TRUE,2
+"combined","player_emre_yilmaz","Emre Yilmaz",82,124,82,4,155.007142857143,0.0478417107583774,24,FALSE,0
+"combined","player_samugamer","Samugamer",82,124,82,4,131.521428571429,0.0405930335097002,25,FALSE,0
+"combined","player_umut","Umut",82,124,82,2,130.45,0.0402623456790124,26,FALSE,0
+"combined","player_healy","Healy",82,124,82,4,123.804761904762,0.0382113462669018,27,FALSE,0
+"combined","player_moauba","MoAuba",82,124,82,2,110.666666666667,0.034156378600823,28,FALSE,0
+"combined","player_alihanlion","Alihanlion",82,124,82,2,104.45,0.0322376543209877,29,FALSE,0
+"combined","player_hhezers","HHezerS",82,124,82,3,99.7238095238095,0.0307789535567313,30,FALSE,0
+"combined","player_jas","Jas1875",82,124,82,4,93.1,0.0287345679012346,31,FALSE,0
+"combined","player_abumakkah","AbuMakkah",82,124,82,4,90,0.0277777777777778,32,TRUE,1
+"combined","player_mhaywxrd","Mhaywxrd",82,124,82,5,89.0386446886447,0.0274810631755076,33,FALSE,0
+"combined","player_harry_hesketh","Harry Hesketh",82,124,82,3,87.0615384615385,0.0268708452041785,34,FALSE,0
+"combined","player_ryan_pessoa","Ryan Pessoa",82,124,82,4,84.8166666666667,0.0261779835390947,35,FALSE,0
+"combined","player_jafonso","Jafonso",82,124,82,2,80,0.0246913580246914,36.5,TRUE,1
+"combined","player_milkalove","Milkalove",82,124,82,2,80,0.0246913580246914,36.5,TRUE,1
+"combined","player_stingrayjnr","Stingrayjnr",82,124,82,3,75.9051282051283,0.0234275087052865,38,FALSE,0
+"combined","player_niksneb","NiKSNEB",82,124,82,3,74.2666666666667,0.0229218106995885,39,FALSE,0
+"combined","player_nassada","Nassada",82,124,82,3,59.9714285714286,0.0185097001763668,40,FALSE,0
+"combined","player_stokes","Stokes",82,124,82,4,57.9501831501832,0.0178858589969701,41,FALSE,0
+"combined","player_ashy","Ashy",82,124,82,3,54.5833333333334,0.0168467078189301,42,FALSE,0
+"combined","player_michael_fisher","Michael Fisher",82,124,82,3,45.4166666666667,0.0140174897119342,43,FALSE,0
+"combined","player_danny_taylor","Danny Taylor",82,124,82,2,33.5833333333333,0.0103652263374486,44,FALSE,0
+"combined","player_mark11","Mark11",82,124,82,2,31.3333333333333,0.00967078189300412,45,FALSE,0
+"combined","player_ethxnh","EthxnH",82,124,82,3,28.7452380952381,0.00887198706643152,46,FALSE,0
+"combined","player_cameron_willey","Cameron Willey",82,124,82,3,14.5666666666667,0.00449588477366255,47,FALSE,0
+"combined","player_xcharifx","xcharifx",82,124,82,2,13.1547619047619,0.00406011169900059,48,FALSE,0
+"combined","player_redlac","RedLac",82,124,82,3,9.91666666666667,0.00306069958847737,49,FALSE,0
+"combined","player_jayden_groden","Jayden",82,124,82,2,8.91666666666667,0.00275205761316872,50,FALSE,0
+"combined","player_phzin","PHzin",82,124,82,2,8,0.00246913580246914,51,FALSE,0
+"combined","player_guigsey","GuigseyBACK",82,124,82,3,7.07142857142857,0.00218253968253968,52,FALSE,0
+"combined","player_dfernandes","DFernandes",82,124,82,2,5,0.00154320987654321,53,FALSE,0
+"combined","player_royal_funky","Royal Funky",82,124,82,2,4.73333333333333,0.00146090534979424,54,FALSE,0
+"combined","player_unsal","Unsal",82,124,82,3,4,0.00123456790123457,55,FALSE,0
+"combined","player_fully","Fully",82,124,82,3,2.58333333333333,0.000797325102880659,56,FALSE,0
+"combined","player_luca_schilder","Luca Schilder",82,124,82,2,0.5,0.000154320987654321,58.5,FALSE,0
+"combined","player_painter","Painter",82,124,82,2,0.5,0.000154320987654321,58.5,FALSE,0
+"combined","player_papsity","Papsity",82,124,82,2,0.5,0.000154320987654321,58.5,FALSE,0
+"combined","player_tass","Tass",82,124,82,3,0.5,0.000154320987654321,58.5,FALSE,0
+"combined","player_alfie_roe","Alfie Roe",82,124,82,2,0,0,71.5,FALSE,0
+"combined","player_callum","Callum",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_chris_de_boer","Chris de Boer",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_danipitbull","Danipitbull",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_gorilla","Gorilla",82,124,82,2,0,0,71.5,FALSE,0
+"combined","player_gugaferraz","GugaFerraz",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_h1thegoat","H1TheGoat",82,124,82,2,0,0,71.5,FALSE,0
+"combined","player_hashtag_shawrey","Hashtag Shawrey",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_jamboo","Jamboo",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_jonny","Jonny",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_k1john","K1John",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_karimisbak","Karimisbak",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_kurt0411","kurt0411",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_ljr_peixoto","LJR_Peixoto",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_luukwijdeveld","LuukWijdeveld",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_mp9mike","MP9Mike",82,124,82,2,0,0,71.5,FALSE,0
+"combined","player_neat","Neat",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_obrun","Obrun2002",82,124,82,2,0,0,71.5,FALSE,0
+"combined","player_planettoast","PlanetToast",82,124,82,2,0,0,71.5,FALSE,0
+"combined","player_salman_ahmad","Salman Ahmad",82,124,82,2,0,0,71.5,FALSE,0
+"combined","player_stefanopinna","StefanoPinna",82,124,82,1,0,0,71.5,FALSE,0
+"combined","player_venny","Venny",82,124,82,1,0,0,71.5,FALSE,0
+"FC24","player_anders_vejrgang","Vejrgang",8,7,8,3,14,0.666666666666667,1.5,TRUE,3
+"FC24","player_yuval","Yuval",8,7,8,3,14,0.666666666666667,1.5,TRUE,3
+"FC24","player_jafonso","Jafonso",8,7,8,2,6,0.285714285714286,3.5,TRUE,1
+"FC24","player_xcharifx","xcharifx",8,7,8,2,6,0.285714285714286,3.5,TRUE,1
+"FC24","player_abumakkah","AbuMakkah",8,7,8,1,0,0,6.5,FALSE,0
+"FC24","player_emre_yilmaz","Emre Yilmaz",8,7,8,1,0,0,6.5,FALSE,0
+"FC24","player_hhezers","HHezerS",8,7,8,1,0,0,6.5,FALSE,0
+"FC24","player_k1john","K1John",8,7,8,1,0,0,6.5,FALSE,0
+"FC25","player_brice","Brice",12,11,12,4,39,0.709090909090909,1,TRUE,6
+"FC25","player_manubachoore","ManuBachoore",12,11,12,3,31,0.563636363636364,2,TRUE,4
+"FC25","player_levi_de_weerd","Levi de Weerd",12,11,12,3,26,0.472727272727273,3,TRUE,3
+"FC25","player_guibarros","GuiBarros",12,11,12,2,18,0.327272727272727,4,TRUE,2
+"FC25","player_samugamer","Samugamer",12,11,12,2,10,0.181818181818182,5.5,TRUE,1
+"FC25","player_tekkz","Tekkz",12,11,12,2,10,0.181818181818182,5.5,TRUE,1
+"FC25","player_abumakkah","AbuMakkah",12,11,12,1,0,0,9.5,FALSE,0
+"FC25","player_danipitbull","Danipitbull",12,11,12,1,0,0,9.5,FALSE,0
+"FC25","player_emre_yilmaz","Emre Yilmaz",12,11,12,1,0,0,9.5,FALSE,0
+"FC25","player_jonny","Jonny",12,11,12,1,0,0,9.5,FALSE,0
+"FC25","player_nicolas99fc","nicolas99fc",12,11,12,1,0,0,9.5,FALSE,0
+"FC25","player_obrun","Obrun2002",12,11,12,1,0,0,9.5,FALSE,0
+"FC26","player_rvplegend10","RvPLegend10",24,23,24,5,169,0.66798418972332,1,TRUE,11
+"FC26","player_levyfinn","levyfinn",24,23,24,4,168,0.66403162055336,2,TRUE,11
+"FC26","player_bonanno","Bonanno",24,23,24,3,96,0.379446640316206,3.5,TRUE,5
+"FC26","player_nassada","Nassada",24,23,24,3,96,0.379446640316206,3.5,TRUE,5
+"FC26","player_anders_vejrgang","Vejrgang",24,23,24,3,43,0.1699604743083,5,TRUE,2
+"FC26","player_alihanlion","Alihanlion",24,23,24,2,42,0.16600790513834,7,TRUE,2
+"FC26","player_hhezers","HHezerS",24,23,24,2,42,0.16600790513834,7,TRUE,2
+"FC26","player_nicolas99fc","nicolas99fc",24,23,24,2,42,0.16600790513834,7,TRUE,2
+"FC26","player_abumakkah","AbuMakkah",24,23,24,2,22,0.0869565217391304,11.5,TRUE,1
+"FC26","player_dfernandes","DFernandes",24,23,24,2,22,0.0869565217391304,11.5,TRUE,1
+"FC26","player_milkalove","Milkalove",24,23,24,2,22,0.0869565217391304,11.5,TRUE,1
+"FC26","player_msdossary","Msdossary",24,23,24,2,22,0.0869565217391304,11.5,TRUE,1
+"FC26","player_paulo_neto","Paulo Neto",24,23,24,2,22,0.0869565217391304,11.5,TRUE,1
+"FC26","player_samugamer","Samugamer",24,23,24,2,22,0.0869565217391304,11.5,TRUE,1
+"FC26","player_chris_de_boer","Chris de Boer",24,23,24,1,0,0,19.5,FALSE,0
+"FC26","player_emre_yilmaz","Emre Yilmaz",24,23,24,1,0,0,19.5,FALSE,0
+"FC26","player_gugaferraz","GugaFerraz",24,23,24,1,0,0,19.5,FALSE,0
+"FC26","player_karimisbak","Karimisbak",24,23,24,1,0,0,19.5,FALSE,0
+"FC26","player_levi_de_weerd","Levi de Weerd",24,23,24,1,0,0,19.5,FALSE,0
+"FC26","player_luukwijdeveld","LuukWijdeveld",24,23,24,1,0,0,19.5,FALSE,0
+"FC26","player_manubachoore","ManuBachoore",24,23,24,1,0,0,19.5,FALSE,0
+"FC26","player_neat","Neat",24,23,24,1,0,0,19.5,FALSE,0
+"FC26","player_phzin","PHzin",24,23,24,1,0,0,19.5,FALSE,0
+"FC26","player_umut","Umut",24,23,24,1,0,0,19.5,FALSE,0
+"FIFA18","player_msdossary","Msdossary",3,2,3,2,1,1,1,TRUE,1
+"FIFA18","player_kurt0411","kurt0411",3,2,3,1,0,0,2.5,FALSE,0
+"FIFA18","player_stefanopinna","StefanoPinna",3,2,3,1,0,0,2.5,FALSE,0
+"FIFA19","player_moauba","MoAuba",3,2,3,2,1,1,1,TRUE,1
+"FIFA19","player_msdossary","Msdossary",3,2,3,1,0,0,2.5,FALSE,0
+"FIFA19","player_nicolas99fc","nicolas99fc",3,2,3,1,0,0,2.5,FALSE,0
+"FIFA20","player_marc_marley","MarcMarleyyy",8,7,8,3,14,0.666666666666667,1.5,TRUE,3
+"FIFA20","player_tom_leese","Tom Leese",8,7,8,3,14,0.666666666666667,1.5,TRUE,3
+"FIFA20","player_kyle_hammond","Hammond",8,7,8,2,6,0.285714285714286,3.5,TRUE,1
+"FIFA20","player_tekkz","Tekkz",8,7,8,2,6,0.285714285714286,3.5,TRUE,1
+"FIFA20","player_callum","Callum",8,7,8,1,0,0,6.5,FALSE,0
+"FIFA20","player_hashtag_shawrey","Hashtag Shawrey",8,7,8,1,0,0,6.5,FALSE,0
+"FIFA20","player_jamboo","Jamboo",8,7,8,1,0,0,6.5,FALSE,0
+"FIFA20","player_venny","Venny",8,7,8,1,0,0,6.5,FALSE,0
+"FIFA21","player_shellzz","Shellzz",40,65,40,6,444.166666666667,0.599415204678363,1,TRUE,19
+"FIFA21","player_ollelito","Ollelito",40,65,40,6,438.966666666667,0.592397660818713,2,TRUE,19
+"FIFA21","player_marc_marley","MarcMarleyyy",40,65,40,5,221.916666666667,0.299482681061629,3,FALSE,0
+"FIFA21","player_healy","Healy",40,65,40,4,191.3,0.258164642375169,4,FALSE,0
+"FIFA21","player_diogo_mendes","Diogo Mendes",40,65,40,5,110.033333333333,0.148493027440396,5,FALSE,0
+"FIFA21","player_sean_flossy","Sean Flossy",40,65,40,4,104.966666666667,0.141655420602789,6,FALSE,0
+"FIFA21","player_damie","Damie",40,65,40,3,84.7,0.114304993252362,7,FALSE,0
+"FIFA21","player_cosmin","Cosmin",40,65,40,5,81.45,0.109919028340081,8,FALSE,0
+"FIFA21","player_mhaywxrd","Mhaywxrd",40,65,40,5,72.4833333333333,0.0978182636077373,9,FALSE,0
+"FIFA21","player_dragon","Dragon",40,65,40,5,65.7,0.088663967611336,10,FALSE,0
+"FIFA21","player_tom_leese","Tom Leese",40,65,40,4,64.4,0.0869095816464238,11,FALSE,0
+"FIFA21","player_stokes","Stokes",40,65,40,4,55.3333333333333,0.0746738641475484,12,FALSE,0
+"FIFA21","player_ryan_pessoa","Ryan Pessoa",40,65,40,4,49.0666666666667,0.066216824111561,13,FALSE,0
+"FIFA21","player_kyle_hammond","Hammond",40,65,40,3,48.8666666666667,0.0659469185784975,14,FALSE,0
+"FIFA21","player_stingrayjnr","Stingrayjnr",40,65,40,3,38.1166666666667,0.0514394961763383,15,FALSE,0
+"FIFA21","player_harry_hesketh","Harry Hesketh",40,65,40,3,36.5333333333333,0.0493027440395861,16,FALSE,0
+"FIFA21","player_jas","Jas1875",40,65,40,4,27.4333333333333,0.0370220422852002,17,FALSE,0
+"FIFA21","player_ethxnh","EthxnH",40,65,40,3,23.1333333333333,0.0312190733243365,18,FALSE,0
+"FIFA21","player_niksneb","NiKSNEB",40,65,40,3,22.2666666666667,0.0300494826810616,19,FALSE,0
+"FIFA21","player_michael_fisher","Michael Fisher",40,65,40,3,22.0166666666667,0.0297121007647323,20,FALSE,0
+"FIFA21","player_tekkz","Tekkz",40,65,40,3,19.2,0.0259109311740891,21,FALSE,0
+"FIFA21","player_danny_taylor","Danny Taylor",40,65,40,2,14.9833333333333,0.0202204228520018,22,FALSE,0
+"FIFA21","player_royal_funky","Royal Funky",40,65,40,2,14.7333333333333,0.0198830409356725,23,FALSE,0
+"FIFA21","player_guigsey","GuigseyBACK",40,65,40,3,13.8333333333333,0.0186684660368871,24,FALSE,0
+"FIFA21","player_cameron_willey","Cameron Willey",40,65,40,3,8.61666666666667,0.0116284300494827,25,FALSE,0
+"FIFA21","player_ashy","Ashy",40,65,40,3,7.83333333333333,0.0105713000449843,26,FALSE,0
+"FIFA21","player_unsal","Unsal",40,65,40,3,3.5,0.00472334682860999,27,FALSE,0
+"FIFA21","player_fully","Fully",40,65,40,3,3.11666666666667,0.00420602789023842,28,FALSE,0
+"FIFA21","player_redlac","RedLac",40,65,40,3,2.16666666666667,0.00292397660818713,29,FALSE,0
+"FIFA21","player_jayden_groden","Jayden",40,65,40,2,1.16666666666667,0.00157444894287,30,FALSE,0
+"FIFA21","player_luca_schilder","Luca Schilder",40,65,40,2,0.5,0.000674763832658569,32.5,FALSE,0
+"FIFA21","player_painter","Painter",40,65,40,2,0.5,0.000674763832658569,32.5,FALSE,0
+"FIFA21","player_papsity","Papsity",40,65,40,2,0.5,0.000674763832658569,32.5,FALSE,0
+"FIFA21","player_tass","Tass",40,65,40,3,0.5,0.000674763832658569,32.5,FALSE,0
+"FIFA21","player_alfie_roe","Alfie Roe",40,65,40,2,0,0,37.5,FALSE,0
+"FIFA21","player_gorilla","Gorilla",40,65,40,2,0,0,37.5,FALSE,0
+"FIFA21","player_h1thegoat","H1TheGoat",40,65,40,2,0,0,37.5,FALSE,0
+"FIFA21","player_mp9mike","MP9Mike",40,65,40,2,0,0,37.5,FALSE,0
+"FIFA21","player_planettoast","PlanetToast",40,65,40,2,0,0,37.5,FALSE,0
+"FIFA21","player_salman_ahmad","Salman Ahmad",40,65,40,2,0,0,37.5,FALSE,0
+"FIFA22","player_nicolas99fc","nicolas99fc",7,5,4,3,3,0.2,1,TRUE,2
+"FIFA22","player_paulo_neto","Paulo Neto",7,5,3,2,1,0.0666666666666667,2,TRUE,1
+"FIFA22","player_bonanno","Bonanno",7,5,4,1,0,0,5,FALSE,0
+"FIFA22","player_emre_yilmaz","Emre Yilmaz",7,5,3,1,0,0,5,FALSE,0
+"FIFA22","player_ljr_peixoto","LJR_Peixoto",7,5,3,1,0,0,5,FALSE,0
+"FIFA22","player_tekkz","Tekkz",7,5,4,1,0,0,5,FALSE,0
+"FIFA22","player_umut","Umut",7,5,4,1,0,0,5,FALSE,0
+"FIFA23","player_manubachoore","ManuBachoore",4,3,4,2,2,0.666666666666667,1.5,TRUE,1
+"FIFA23","player_mark11","Mark11",4,3,4,2,2,0.666666666666667,1.5,TRUE,1
+"FIFA23","player_obrun","Obrun2002",4,3,4,1,0,0,3.5,FALSE,0
+"FIFA23","player_phzin","PHzin",4,3,4,1,0,0,3.5,FALSE,0

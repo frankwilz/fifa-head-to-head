@@ -23,6 +23,7 @@ RQ1's combined comparison with provider-recorded career earnings now computes: *
 | full_historical_corpus | partial | Selective official-event cohort; all editions represented does not imply complete coverage |
 | LPDB_live_collection | requires_approved_access | Offline approved-export path and earnings normalization work; no Liquipedia credential supplied |
 | tournament_placement_benchmark | partial | 7/10 events have >=3 nonconstant matched pairs; 102 matched player-event pairs (11 stated placements) |
+| cross_region_win_rates | insufficient_data | 2/131 fixtures with sourced event-time regions for both players; 0 decisive cross-region fixtures |
 | bounded_cohort_audit | available | 10 observed events; bounded cohort and decision registers exported |
 | event_time_competitive_regions | partial | 4/262 participant-fixture regions; 2 fixtures have two known regions; see regional coverage statuses |
 | event_time_platforms | partial | 256/262 participant-fixture platforms; conflicts/unknowns retained |
@@ -158,6 +159,46 @@ Limitations: events contribute 2-71 observed fixtures (median 5), and 13 of 20 c
 
 ![Event PageRank and tournament placement](../results/figures/pagerank-vs-placement.png)
 
+## RQ4: bridge players and cross-region win rates
+
+Betweenness is computed on the undirected played network with **unweighted shortest paths**: every played edge has length 1. Fixture counts measure how strongly two players are connected, so they are not used as distances (that would make frequent opponents look far apart). Normalised betweenness divides by (n - 1)(n - 2)/2, the number of player pairs that exclude the player, with n counting every player in the scope; pairs in different components have no path and contribute zero. RQ5 (#18) uses the same convention. A **bridge player** is an articulation point, whose removal splits their component; `players_separated` counts players who would lose their path to the largest remaining piece. Ties share average ranks after rounding to 12 significant digits and are listed by player_id.
+
+| scope | nodes | played_edges | components | giant_component_nodes | players_positive_betweenness | articulation_points | max_betweenness_normalized | status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| combined | 82 | 124 | 1 | 82 | 60 | 13 | 0.5877 | computed |
+| FC24 | 8 | 7 | 1 | 8 | 4 | 4 | 0.6667 | computed |
+| FC25 | 12 | 11 | 1 | 12 | 6 | 6 | 0.7091 | computed |
+| FC26 | 24 | 23 | 1 | 24 | 14 | 14 | 0.6680 | computed |
+| FIFA18 | 3 | 2 | 1 | 3 | 1 | 1 | 1.0000 | computed |
+| FIFA19 | 3 | 2 | 1 | 3 | 1 | 1 | 1.0000 | computed |
+| FIFA20 | 8 | 7 | 1 | 8 | 4 | 4 | 0.6667 | computed |
+| FIFA21 | 40 | 65 | 1 | 40 | 34 | 2 | 0.5994 | computed |
+| FIFA22 | 7 | 5 | 2 | 4 | 2 | 2 | 0.2000 | computed |
+| FIFA23 | 4 | 3 | 1 | 4 | 2 | 2 | 0.6667 | computed |
+
+Leading bridge players in the combined network (13 of 82 players are articulation points):
+
+| handle | betweenness_rank | betweenness_normalized | opponents | articulation_point | players_separated |
+| --- | --- | --- | --- | --- | --- |
+| Tekkz | 1 | 0.5877 | 8 | TRUE | 39 |
+| nicolas99fc | 2 | 0.3869 | 7 | TRUE | 2 |
+| MarcMarleyyy | 3 | 0.3784 | 7 | TRUE | 1 |
+| Shellzz | 4 | 0.2106 | 6 | FALSE | 0 |
+| ManuBachoore | 5 | 0.1666 | 6 | TRUE | 1 |
+| Dragon | 6 | 0.1639 | 5 | FALSE | 0 |
+| GuiBarros | 7 | 0.1470 | 2 | FALSE | 0 |
+| Vejrgang | 8 | 0.1295 | 6 | FALSE | 0 |
+| Ollelito | 9 | 0.1205 | 6 | FALSE | 0 |
+| Diogo Mendes | 10 | 0.1105 | 5 | FALSE | 0 |
+
+**Tekkz** has the highest betweenness in the combined network. Interpretation is limited by sampling: the network is mostly knockout brackets from a few events, so players who reach late rounds of several events (or who appear in two editions' events) connect otherwise separate brackets almost by construction. 7 of 9 edition networks are trees (one connected component with n - 1 played edges), as single-elimination brackets are; in a tree every player with more than one distinct opponent is an articulation point, so articulation status there mostly records bracket progression. High betweenness here means a player links the observed events; it does not establish that the player bridges real competitive communities. Removing Tekkz would cut 39 players off from the rest of the observed network, which reflects which events have been collected rather than a measured bridging skill.
+
+**Cross-region win rates.** Not computed: 4 fixture participants have a verified region (broad_event_eligibility_region), but no decisive fixture has two different verified regions. The unit is one fixture (series/tie); win rates use decisive fixtures only, with draws counted separately, and need at least 5 decisive fixtures per region or pair. Coverage by scope is in results/bridges/cross-region-coverage.csv.
+
+Per-player betweenness for every scope is in results/bridges/betweenness.csv; scope summaries and statuses in summary.csv and status.csv.
+
+![Bridge players](../results/figures/bridge-players.png)
+
 ## Event-scope sensitivity and random reference graphs
 
 Event-scope sensitivity: World/major subset exported with common-player rank comparisons (53 of 131 fixtures retained).
@@ -256,7 +297,7 @@ Full scope curves, AUC summaries, removal audits and raw trajectories are in `re
 
 ## Remaining work
 
-The cohort audit, conservative event-time metadata handoff, RQ3 triad simulations and RQ5 removal experiments now run in the pipeline. Broader collection remains necessary for global conclusions. Competitive-region evidence remains limited; a country flag is not proof of a player's circuit region. Tournament-placement availability and limitations are recorded above. RQ2 pipeline/assortativity integration and RQ4 bridge/cross-region analysis remain separate teammate tasks. Approved bulk-access credentials and a verified LPDB schema remain external prerequisites for large-scale collection, not for reproducing the checked-in cohort.
+The cohort audit, conservative event-time metadata handoff, RQ3 triad simulations and RQ5 removal experiments now run in the pipeline. Broader collection remains necessary for global conclusions. Competitive-region evidence remains limited; a country flag is not proof of a player's circuit region. Tournament-placement availability and limitations are recorded above. RQ4 bridge players and cross-region statuses are reported above; RQ2 pipeline/assortativity integration remains a separate teammate task. Approved bulk-access credentials and a verified LPDB schema remain external prerequisites for large-scale collection, not for reproducing the checked-in cohort.
 
 The frozen November 6 manuscript describes that earlier evidence snapshot. Current analysis notes include December 1 follow-up work; the project timeline records the distinction. Report/video preparation and the December 3 presentation remain separate deliverables. No submission or access application was sent.
 
