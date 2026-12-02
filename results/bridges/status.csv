@@ -1,0 +1,3 @@
+"part","status"
+"betweenness","10/10 scopes have computed betweenness."
+"cross_region","Not computed: verified regions use more than one coding scheme (ea_fcpro_registered_season_region_10_v1|ea_fgs22_registered_qualifier_region_v1|ea_fgs23_season_qualifying_region_v1), so they are not comparable."

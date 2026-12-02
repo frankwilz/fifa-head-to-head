@@ -50,3 +50,5 @@ cohort only. Event completeness requires an explicit whole-number expected
 count and source. Repeated-pair decisions identify exact match IDs, preserving
 real rematches. Historical-cutoff subsets and custom inputs do not inherit
 full-cohort completeness claims. See [cohort-audit.md](cohort-audit.md).
+
+RQ4 cross-region win rates read the `competitive_region`, `region_status` and `region_scheme` columns of that participant output, matched by `(match_id, player_id)`. A fixture counts only when both participants have a verified region under the same scheme; mixed schemes in a scope produce an explicit `mixed_region_schemes` status. Without verified regions the pipeline exports `unavailable_no_sourced_regions`.

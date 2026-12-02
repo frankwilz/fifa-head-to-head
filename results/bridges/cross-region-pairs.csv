@@ -1,0 +1,8 @@
+"scope","region_a","region_b","fixtures","draws","decisive","wins_a","wins_b","win_rate_a","status"
+"FC24","Africa","Middle East",1,0,1,1,0,,"insufficient_decisive_fixtures"
+"FC24","Europe West","North America",1,0,1,1,0,,"insufficient_decisive_fixtures"
+"FC25","Europe East","Europe West",2,0,2,0,2,,"insufficient_decisive_fixtures"
+"FC25","Europe West","LATAM South",2,0,2,2,0,,"insufficient_decisive_fixtures"
+"FIFA22","Europe East","Europe West",1,0,1,1,0,,"insufficient_decisive_fixtures"
+"FIFA22","Europe West","Latin America South",2,0,2,1,1,,"insufficient_decisive_fixtures"
+"FIFA23","Latin America South","Oceania",1,0,1,0,1,,"insufficient_decisive_fixtures"

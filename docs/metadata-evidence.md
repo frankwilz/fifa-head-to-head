@@ -111,6 +111,10 @@ divisions under the same scheme. `pair-coverage.csv` counts compatible,
 unknown, conflicting and incompatible fixtures by scope and scheme. No win-rate
 or assortativity result is calculated by this metadata task.
 
+The merged RQ4 framework retains its own minimum of five decisive fixtures per
+reported region/pair and rejects mixed schemes in a pooled scope. Metadata
+eligibility alone does not mean those rate-reporting requirements are met.
+
 For RQ4, join outcomes by `match_id`, then analyze comparable fixtures within
 the declared scheme and report the denominator. For RQ2, use conservative
 `player-scope.csv` attributes and disclose the node/edge subset excluded for
