@@ -1,14 +1,14 @@
 # Competitive FIFA analysis notes
 
-Evidence cutoff: **2026-11-06** (America/Vancouver). Report due **November 6, 2026**. Research draft; not submitted.
+Historical fixture/earnings cutoff: **2026-11-06** (America/Vancouver). Generated analysis notes; the frozen November 6 submission manuscript is stored separately.
 
 ## Results and current status
 
-The R workflow validates 129 source-backed head-to-head fixtures involving 81 players across 9 of 9 proposed editions. Input: checked-in public cohort. Official world, continental and domestic events are represented. All editions having observations does not imply complete historical coverage.
+The R workflow validates 131 source-backed head-to-head fixtures involving 82 players across 9 of 9 proposed editions. Input: checked-in public cohort. Official world, continental and domestic events are represented. All editions having observations does not imply complete historical coverage.
 
 Within the observed combined network, **Shellzz** has the largest weighted PageRank. This is a sample-dependent ranking, affected by event selection, bracket progression and unequal coverage across editions; it cannot establish the strongest professional globally.
 
-RQ1's combined comparison with provider-recorded career earnings now computes: **Spearman rho = 0.2871**, using **48 matched players**. Provider totals are incomplete observations, not verified complete actual career earnings. The per-edition comparison statuses are reported below.
+RQ1's combined comparison with provider-recorded career earnings now computes: **Spearman rho = 0.3379**, using **48 matched players**. Provider totals are incomplete observations, not verified complete actual career earnings. The per-edition comparison statuses are reported below.
 
 ## Availability and data quality
 
@@ -17,12 +17,17 @@ RQ1's combined comparison with provider-recorded career earnings now computes: *
 | edition_observations | available | 9/9 editions represented; not complete populations |
 | career_earnings_comparison | available | 48 matched players; provider-recorded totals |
 | edition_earnings_comparisons | available | 9/9 edition comparisons have >=3 nonconstant matched pairs |
-| event_scope_sensitivity | available | 51 world/major and 78 domestic fixtures; research classification |
-| country_attributes | partial | 50/81 active players with sourced country codes |
-| exact_match_dates | partial | 95/129 exact days; remaining event-end bounds preserved |
+| event_scope_sensitivity | available | 53 world/major and 78 domestic fixtures; research classification |
+| country_attributes | partial | 50/82 active players with sourced country codes |
+| exact_match_dates | partial | 97/131 exact days; remaining event-end bounds preserved |
 | full_historical_corpus | partial | Selective official-event cohort; all editions represented does not imply complete coverage |
 | LPDB_live_collection | requires_approved_access | Offline approved-export path and earnings normalization work; no Liquipedia credential supplied |
 | tournament_placement_benchmark | partial | 7/10 events have >=3 nonconstant matched pairs; 102 matched player-event pairs (11 stated placements) |
+| bounded_cohort_audit | available | 10 observed events; bounded cohort and decision registers exported |
+| event_time_competitive_regions | partial | 4/262 participant-fixture regions; 2 fixtures have two known regions; see regional coverage statuses |
+| event_time_platforms | partial | 256/262 participant-fixture platforms; conflicts/unknowns retained |
+| RQ3_triad_simulations | available | 10 scopes; 1000 seeded fixture-outcome simulations each |
+| RQ5_player_removal | available | 10 scopes; static degree/betweenness and 100 random orders each |
 
 | game_edition | matches |
 | --- | --- |
@@ -30,13 +35,13 @@ RQ1's combined comparison with provider-recorded career earnings now computes: *
 | FIFA19 | 2 |
 | FIFA20 | 7 |
 | FIFA21 | 71 |
-| FIFA22 | 3 |
+| FIFA22 | 5 |
 | FIFA23 | 3 |
 | FC24 | 7 |
 | FC25 | 11 |
 | FC26 | 23 |
 
-The input includes 48 career and 222 edition earnings snapshots. Of the combined network's 81 players, 48 have matched career measurements. Unlisted player/game observations remain missing, never zero. 34 fixtures retain unknown exact match days and use sourced event-end bounds only for cutoff eligibility.
+The input includes 48 career and 222 edition earnings snapshots. Of the combined network's 82 players, 48 have matched career measurements. Unlisted player/game observations remain missing, never zero. 34 fixtures retain unknown exact match days and use sourced event-end bounds only for cutoff eligibility.
 
 Validation recorded 0 errors, 0 exclusion notices and 35 uncertainty warnings. Counts refer to notices rather than necessarily distinct rows. Clean CSVs preserve IDs and sources; results/quality-issues.csv records the notices.
 
@@ -48,16 +53,16 @@ One completed source-listed 1v1 bracket fixture or series contributes one played
 
 | scope | nodes | matches | win_edges | played_edges | density_played | mean_degree_played | components_played | giant_component_fraction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| combined | 81 | 129 | 124 | 122 | 0.0377 | 3.0123 | 1 | 1 |
-| FC24 | 8 | 7 | 7 | 7 | 0.2500 | 1.7500 | 1 | 1 |
-| FC25 | 12 | 11 | 11 | 11 | 0.1667 | 1.8333 | 1 | 1 |
-| FC26 | 24 | 23 | 23 | 23 | 0.0833 | 1.9167 | 1 | 1 |
-| FIFA18 | 3 | 2 | 2 | 2 | 0.6667 | 1.3333 | 1 | 1 |
-| FIFA19 | 3 | 2 | 2 | 2 | 0.6667 | 1.3333 | 1 | 1 |
-| FIFA20 | 8 | 7 | 7 | 7 | 0.2500 | 1.7500 | 1 | 1 |
-| FIFA21 | 40 | 71 | 67 | 65 | 0.0833 | 3.2500 | 1 | 1 |
-| FIFA22 | 4 | 3 | 3 | 3 | 0.5000 | 1.5000 | 1 | 1 |
-| FIFA23 | 4 | 3 | 3 | 3 | 0.5000 | 1.5000 | 1 | 1 |
+| combined | 82 | 131 | 126 | 124 | 0.0373 | 3.0244 | 1 | 1.0000 |
+| FC24 | 8 | 7 | 7 | 7 | 0.2500 | 1.7500 | 1 | 1.0000 |
+| FC25 | 12 | 11 | 11 | 11 | 0.1667 | 1.8333 | 1 | 1.0000 |
+| FC26 | 24 | 23 | 23 | 23 | 0.0833 | 1.9167 | 1 | 1.0000 |
+| FIFA18 | 3 | 2 | 2 | 2 | 0.6667 | 1.3333 | 1 | 1.0000 |
+| FIFA19 | 3 | 2 | 2 | 2 | 0.6667 | 1.3333 | 1 | 1.0000 |
+| FIFA20 | 8 | 7 | 7 | 7 | 0.2500 | 1.7500 | 1 | 1.0000 |
+| FIFA21 | 40 | 71 | 67 | 65 | 0.0833 | 3.2500 | 1 | 1.0000 |
+| FIFA22 | 7 | 5 | 5 | 5 | 0.2381 | 1.4286 | 2 | 0.5714 |
+| FIFA23 | 4 | 3 | 3 | 3 | 0.5000 | 1.5000 | 1 | 1.0000 |
 
 In-degree counts distinct opponents beaten, incoming strength counts won fixtures, played degree counts distinct opponents, and played strength counts fixtures. Low degree can reflect knockout format and omitted stages; it does not alone demonstrate regional isolation.
 
@@ -67,21 +72,21 @@ Weighted PageRank uses damping 0.85. Average ranks handle ties after scores are 
 
 | handle | pagerank_rank | pagerank | wins | losses | opponents |
 | --- | --- | --- | --- | --- | --- |
-| Shellzz | 1 | 0.0995 | 6 | 0 | 6 |
-| RvPLegend10 | 2 | 0.0806 | 5 | 0 | 5 |
-| Nassada | 3 | 0.0511 | 2 | 1 | 3 |
-| Vejrgang | 4 | 0.0482 | 5 | 1 | 6 |
-| Ollelito | 5 | 0.0472 | 5 | 1 | 6 |
-| Mhaywxrd | 6 | 0.0427 | 4 | 1 | 5 |
-| Tom Leese | 7 | 0.0319 | 6 | 1 | 6 |
-| ManuBachoore | 8 | 0.0309 | 5 | 1 | 6 |
-| MarcMarleyyy | 9 | 0.0271 | 6 | 3 | 7 |
-| Diogo Mendes | 10 | 0.0209 | 4 | 1 | 5 |
+| Shellzz | 1 | 0.0975 | 6 | 0 | 6 |
+| RvPLegend10 | 2 | 0.0799 | 5 | 0 | 5 |
+| Nassada | 3 | 0.0528 | 2 | 1 | 3 |
+| Vejrgang | 4 | 0.0499 | 5 | 1 | 6 |
+| Ollelito | 5 | 0.0462 | 5 | 1 | 6 |
+| Mhaywxrd | 6 | 0.0418 | 4 | 1 | 5 |
+| Tom Leese | 7 | 0.0312 | 6 | 1 | 6 |
+| ManuBachoore | 8 | 0.0307 | 5 | 1 | 6 |
+| MarcMarleyyy | 9 | 0.0265 | 6 | 3 | 7 |
+| Diogo Mendes | 10 | 0.0205 | 4 | 1 | 5 |
 
 | scope | comparison | n_complete | spearman_rho | status |
 | --- | --- | --- | --- | --- |
-| combined | pagerank_vs_wins | 81 | 0.9700 | computed |
-| combined | pagerank_vs_earnings | 48 | 0.2871 | computed |
+| combined | pagerank_vs_wins | 82 | 0.9688 | computed |
+| combined | pagerank_vs_earnings | 48 | 0.3379 | computed |
 | FC24 | pagerank_vs_wins | 8 | 1.0000 | computed |
 | FC24 | pagerank_vs_earnings | 7 | 0.4335 | computed |
 | FC25 | pagerank_vs_wins | 12 | 0.9920 | computed |
@@ -96,8 +101,8 @@ Weighted PageRank uses damping 0.85. Average ranks handle ties after scores are 
 | FIFA20 | pagerank_vs_earnings | 4 | 0.7379 | computed |
 | FIFA21 | pagerank_vs_wins | 40 | 0.9728 | computed |
 | FIFA21 | pagerank_vs_earnings | 10 | 0.5030 | computed |
-| FIFA22 | pagerank_vs_wins | 4 | 0.7778 | computed |
-| FIFA22 | pagerank_vs_earnings | 4 | 0.9487 | computed |
+| FIFA22 | pagerank_vs_wins | 7 | 0.8807 | computed |
+| FIFA22 | pagerank_vs_earnings | 6 | 0.4638 | computed |
 | FIFA23 | pagerank_vs_wins | 4 | 1.0000 | computed |
 | FIFA23 | pagerank_vs_earnings | 4 | 0.6325 | computed |
 
@@ -105,16 +110,16 @@ Largest absolute differences between PageRank and provider-recorded career-earni
 
 | handle | earnings_usd | pagerank_rank_earnings_subset | earnings_rank | pagerank_minus_earnings_rank |
 | --- | --- | --- | --- | --- |
-| PHzin | 635235.02 | 41 | 6 | 35 |
-| RvPLegend10 | 89762.63 | 2 | 35 | -33 |
-| Neat | 408545.17 | 41 | 9 | 32 |
-| Gorilla | 404021.96 | 41 | 11 | 30 |
-| Brice | 34765.66 | 13 | 42 | -29 |
-| Emre Yilmaz | 397149.98 | 41 | 12 | 29 |
-| Obrun2002 | 310295.46 | 41 | 16 | 25 |
-| Shellzz | 150258.94 | 1 | 26 | -25 |
-| Samugamer | 2000.00 | 24 | 48 | -24 |
-| Diogo Mendes | 129640.49 | 7 | 29 | -22 |
+| PHzin | 635235.02 | 41.5 | 6 | 35.5 |
+| RvPLegend10 | 89762.63 | 2.0 | 35 | -33.0 |
+| Neat | 408545.17 | 41.5 | 9 | 32.5 |
+| Gorilla | 404021.96 | 41.5 | 11 | 30.5 |
+| Brice | 34765.66 | 13.0 | 42 | -29.0 |
+| Obrun2002 | 310295.46 | 41.5 | 16 | 25.5 |
+| Shellzz | 150258.94 | 1.0 | 26 | -25.0 |
+| Diogo Mendes | 129640.49 | 7.0 | 29 | -22.0 |
+| Umut | 756907.63 | 25.0 | 3 | 22.0 |
+| Samugamer | 2000.00 | 27.0 | 48 | -21.0 |
 
 Career totals may include games or competition formats absent from this 1v1 network. Provider pages omit known tournaments, and players with recorded earnings are not a random subset. Edition totals are separate measurements and absent game rows are not inferred as zero. Correlations describe the observed data; no causal interpretation or statistical-significance claim is made.
 
@@ -142,20 +147,20 @@ Status: Per-event comparisons computed for 7 of 10 events using all placement ba
 | fifa21_epremier_league | pagerank_vs_placement_stated_only | 40 | 71 | 40 | 1 | unavailable | insufficient_complete_pairs |
 | fifa22_echampions_league | pagerank_vs_placement_all_bases | 3 | 2 | 3 | 2 | unavailable | insufficient_complete_pairs |
 | fifa22_echampions_league | pagerank_vs_placement_stated_only | 3 | 2 | 3 | 1 | unavailable | insufficient_complete_pairs |
-| fifa22_world_championship | pagerank_vs_placement_all_bases | 2 | 1 | 1 | 1 | unavailable | insufficient_complete_pairs |
-| fifa22_world_championship | pagerank_vs_placement_stated_only | 2 | 1 | 1 | 1 | unavailable | insufficient_complete_pairs |
+| fifa22_world_championship | pagerank_vs_placement_all_bases | 5 | 3 | 1 | 1 | unavailable | insufficient_complete_pairs |
+| fifa22_world_championship | pagerank_vs_placement_stated_only | 5 | 3 | 1 | 1 | unavailable | insufficient_complete_pairs |
 | fifa23_world_championship | pagerank_vs_placement_all_bases | 4 | 3 | 1 | 1 | unavailable | insufficient_complete_pairs |
 | fifa23_world_championship | pagerank_vs_placement_stated_only | 4 | 3 | 1 | 1 | unavailable | insufficient_complete_pairs |
 
 Per-player rows, including players with no placement record and placed players absent from the observed event network, are in results/placement-benchmark/comparison.csv; coverage counts are in coverage.csv. Missing placements stay missing.
 
-Limitations: events contribute 1-71 observed fixtures (median 5), and 13 of 20 comparisons report a status rather than a statistic. In knockout-only event networks PageRank largely counts rounds won, and elimination-round placements are a function of those same matches, so agreement there is close to tautological; the stated-only comparison and events with group-stage matches are the more informative checks. Several events are observed only from later rounds, so earlier finishers appear as placed but outside the event network. Ranges create ties and reduce information. No significance tests are claimed, and agreement with placements does not validate PageRank as a measure of global player strength.
+Limitations: events contribute 2-71 observed fixtures (median 5), and 13 of 20 comparisons report a status rather than a statistic. In knockout-only event networks PageRank largely counts rounds won, and elimination-round placements are a function of those same matches, so agreement there is close to tautological; the stated-only comparison and events with group-stage matches are the more informative checks. Several events are observed only from later rounds, so earlier finishers appear as placed but outside the event network. Ranges create ties and reduce information. No significance tests are claimed, and agreement with placements does not validate PageRank as a measure of global player strength.
 
 ![Event PageRank and tournament placement](../results/figures/pagerank-vs-placement.png)
 
 ## Event-scope sensitivity and random reference graphs
 
-Event-scope sensitivity: World/major subset exported with common-player rank comparisons (51 of 129 fixtures retained).
+Event-scope sensitivity: World/major subset exported with common-player rank comparisons (53 of 131 fixtures retained).
 
 `research_event_scope_v1` classifies world championships as world, the international eChampions League as major, and domestic ePremier League events as regional. These are research categories, not official or Liquipedia tier labels. The world/major subset, full-sample comparison ranks and correlations are exported under results/major-tier-sensitivity/. Rank changes are calculated on the same shared players, so simply removing players does not mechanically improve everyone else's comparison rank. Since domestic records are concentrated in FIFA20/21, this sensitivity also changes edition coverage; it cannot isolate a pure tournament-tier effect. Small cups and open qualifiers remain underrepresented.
 
@@ -163,16 +168,16 @@ For each scope, 100 seeded undirected G(n,m) graphs retain the observed player a
 
 | scope | observed_giant_fraction | random_giant_mean | random_giant_q025 | random_giant_q975 | observed_transitivity | random_transitivity_mean |
 | --- | --- | --- | --- | --- | --- | --- |
-| combined | 1 | 0.9538 | 0.9071 | 0.9877 | 0.1517 | 0.0377 |
-| FC24 | 1 | 0.8638 | 0.6250 | 1.0000 | 0.0000 | 0.1625 |
-| FC25 | 1 | 0.8192 | 0.5833 | 0.9604 | 0.0000 | 0.1524 |
-| FC26 | 1 | 0.7904 | 0.6250 | 0.9167 | 0.0000 | 0.0605 |
-| FIFA18 | 1 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 |
-| FIFA19 | 1 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 |
-| FIFA20 | 1 | 0.8538 | 0.6250 | 1.0000 | 0.0000 | 0.1725 |
-| FIFA21 | 1 | 0.9638 | 0.9000 | 1.0000 | 0.2601 | 0.0820 |
-| FIFA22 | 1 | 0.9600 | 0.7500 | 1.0000 | 0.0000 | 0.1600 |
-| FIFA23 | 1 | 0.9400 | 0.7500 | 1.0000 | 0.0000 | 0.2400 |
+| combined | 1.0000 | 0.9479 | 0.9024 | 0.9878 | 0.1484 | 0.0361 |
+| FC24 | 1.0000 | 0.8638 | 0.6250 | 1.0000 | 0.0000 | 0.1625 |
+| FC25 | 1.0000 | 0.8192 | 0.5833 | 0.9604 | 0.0000 | 0.1524 |
+| FC26 | 1.0000 | 0.7904 | 0.6250 | 0.9167 | 0.0000 | 0.0605 |
+| FIFA18 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 |
+| FIFA19 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 |
+| FIFA20 | 1.0000 | 0.8538 | 0.6250 | 1.0000 | 0.0000 | 0.1725 |
+| FIFA21 | 1.0000 | 0.9638 | 0.9000 | 1.0000 | 0.2601 | 0.0820 |
+| FIFA22 | 0.5714 | 0.7414 | 0.4964 | 0.8571 | 0.0000 | 0.1370 |
+| FIFA23 | 1.0000 | 0.9400 | 0.7500 | 1.0000 | 0.0000 | 0.2400 |
 
 ## Figures and reproducibility
 
@@ -186,11 +191,74 @@ Run `Rscript scripts/run_pipeline.R` from the repository root and `Rscript scrip
 
 ![Opponent-degree distribution](../results/figures/degree-distribution.png)
 
+## December 1 analysis: cohort and event-time metadata
+
+Historical fixture/earnings cutoff is 2026-11-06; metadata was reviewed retrospectively through 2026-12-01. Retrieval dates and event-validity dates are separate. This run does not change the frozen mid-project manuscript.
+
+The retained event cohort and alias/identity decisions are audited in `results/cohort-audit/` and `docs/cohort-audit.md`. Coverage is bounded and is not a census of competitive play. Candidate duplicate flags require source-level review rather than automatic deletion.
+
+| scope | field | participants | known | unknown | conflicts | known_fraction | distinct_values | distinct_schemes | status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| combined | competitive_region | 262 | 4 | 258 | 0 | 0.0153 | 1 | 1 | single_observed_category |
+| combined | platform | 262 | 256 | 6 | 0 | 0.9771 | 4 | 0 | partial |
+| FC24 | competitive_region | 14 | 0 | 14 | 0 | 0.0000 | 0 | 0 | unavailable |
+| FC24 | platform | 14 | 14 | 0 | 0 | 1.0000 | 1 | 0 | single_observed_category |
+| FC25 | competitive_region | 22 | 0 | 22 | 0 | 0.0000 | 0 | 0 | unavailable |
+| FC25 | platform | 22 | 22 | 0 | 0 | 1.0000 | 1 | 0 | single_observed_category |
+| FC26 | competitive_region | 46 | 0 | 46 | 0 | 0.0000 | 0 | 0 | unavailable |
+| FC26 | platform | 46 | 46 | 0 | 0 | 1.0000 | 1 | 0 | single_observed_category |
+| FIFA18 | competitive_region | 4 | 0 | 4 | 0 | 0.0000 | 0 | 0 | unavailable |
+| FIFA18 | platform | 4 | 4 | 0 | 0 | 1.0000 | 2 | 0 | complete_observed_cohort |
+| FIFA19 | competitive_region | 4 | 0 | 4 | 0 | 0.0000 | 0 | 0 | unavailable |
+| FIFA19 | platform | 4 | 4 | 0 | 0 | 1.0000 | 2 | 0 | complete_observed_cohort |
+| FIFA20 | competitive_region | 14 | 0 | 14 | 0 | 0.0000 | 0 | 0 | unavailable |
+| FIFA20 | platform | 14 | 14 | 0 | 0 | 1.0000 | 3 | 0 | complete_observed_cohort |
+| FIFA21 | competitive_region | 142 | 0 | 142 | 0 | 0.0000 | 0 | 0 | unavailable |
+| FIFA21 | platform | 142 | 142 | 0 | 0 | 1.0000 | 3 | 0 | complete_observed_cohort |
+| FIFA22 | competitive_region | 10 | 4 | 6 | 0 | 0.4000 | 1 | 1 | single_observed_category |
+| FIFA22 | platform | 10 | 10 | 0 | 0 | 1.0000 | 1 | 0 | single_observed_category |
+| FIFA23 | competitive_region | 6 | 0 | 6 | 0 | 0.0000 | 0 | 0 | unavailable |
+| FIFA23 | platform | 6 | 0 | 6 | 0 | 0.0000 | 0 | 0 | unavailable |
+
+Event-time participant records and conservative player-scope attributes are exported in `results/competitive-metadata/`. Nationality is never substituted for qualifying region; mixed, conflicting or unsourced values remain explicit. See `docs/competitive-metadata.md` for the coding scheme and sources.
+
+## RQ3: triads under randomized fixture outcomes
+
+Each of the 10 combined/edition scopes uses 1000 seeded simulations. Each decisive observed series gets an independent fair winner; the opponent schedule, repeated meetings and draw-only participation stay fixed. Win arcs are rebuilt loser → winner and then aggregated. Induced directed triads use binary arc presence, retaining reciprocal arcs.
+
+Directed transitivity is the fraction of ordered, distinct-vertex paths i → j → k that also have i → k; it is undefined without a two-path. This differs from undirected clustering. Null ranges are descriptive simulation reference ranges. Two-sided empirical p-values use corrected tail counts; undefined null values and zero variance have explicit statuses. These are exploratory, unadjusted comparisons across correlated statistics, not evidence about a globally sampled player population.
+
+| statistic | observed | null_mean | null_q025 | null_q975 | null_finite_replicates | p_two_sided | status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| triad_030T | 17.0000 | 12.7730 | 9.0000 | 16.0000 | 1000 | 0.038 | computed |
+| triad_030C | 0.0000 | 4.2450 | 1.0000 | 8.0000 | 1000 | 0.020 | computed |
+| directed_transitivity | 0.1038 | 0.0745 | 0.0521 | 0.0968 | 1000 | 0.014 | computed |
+
+The complete 16-type census, path statistics, finite replicate counts and raw simulation draws are in `results/triads/`. Knockout sampling limits the interpretation: holding its schedule fixed does not remove the bracket-selection process. Method and checks: `docs/triads.md`.
+
+![Observed triangle patterns and directed closure](../results/figures/triads-observed-vs-null.png)
+
+## RQ5: player-removal robustness
+
+Static degree and static unweighted-betweenness orders are compared with 100 seeded random player orders per scope. Targets are ranked once; betweenness is not recomputed after deletion. Fixture frequencies are strengths, not path distances, so shortest paths are unweighted. Stable IDs break ties.
+
+Every curve includes zero removals and the empty graph. Largest-component size is divided by the original cohort size. AUC is the trapezoidal area over the fraction removed; larger values mean connectivity persists longer under that particular removal strategy. Random quantiles describe variation across orders, not population confidence intervals.
+
+| strategy | nodes | replicates | auc_mean | auc_q025 | auc_q975 |
+| --- | --- | --- | --- | --- | --- |
+| degree | 82 | 1 | 0.1095 | 0.1095 | 0.1095 |
+| betweenness | 82 | 1 | 0.1154 | 0.1154 | 0.1154 |
+| random | 82 | 100 | 0.3098 | 0.2047 | 0.4034 |
+
+Full scope curves, AUC summaries, removal audits and raw trajectories are in `results/robustness/`; method and checks are in `docs/robustness.md`. Central-player removal is a structural experiment on this observed opponent network, not a forecast of tournament outcomes.
+
+![Connectivity under player removal](../results/figures/robustness-removal.png)
+
 ## Remaining work
 
-Broader event collection and identity audits remain necessary for global conclusions. Platform and country provenance have been improved, but competitive qualifying region must be sourced separately; a country flag is not proof of a player's circuit region. Tournament-placement comparisons depend on hand-curated sourced placements; see docs/placement-provenance.md for coverage. API access credentials and an approved LPDB schema remain external prerequisites for large-scale collection, not for reproducing the checked-in results.
+The cohort audit, conservative event-time metadata handoff, RQ3 triad simulations and RQ5 removal experiments now run in the pipeline. Broader collection remains necessary for global conclusions. Competitive-region evidence remains limited; a country flag is not proof of a player's circuit region. Tournament-placement availability and limitations are recorded above. RQ2 pipeline/assortativity integration and RQ4 bridge/cross-region analysis remain separate teammate tasks. Approved bulk-access credentials and a verified LPDB schema remain external prerequisites for large-scale collection, not for reproducing the checked-in cohort.
 
-The November 6 deliverable contains descriptive analysis and RQ1 results with explicit sampling limits. November 7–20 covers communities/assortativity (RQ2), triads (RQ3) and bridges (RQ4); November 21–27 covers robustness (RQ5); November 28–December 2 covers the final report and video, for the December 3 presentation. No submission or access application was sent.
+The frozen November 6 manuscript describes that earlier evidence snapshot. Current analysis notes include December 1 follow-up work; the project timeline records the distinction. Report/video preparation and the December 3 presentation remain separate deliverables. No submission or access application was sent.
 
 ## Sources
 

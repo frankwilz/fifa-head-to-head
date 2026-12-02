@@ -6,7 +6,7 @@
 
 | Column | Meaning |
 | --- | --- |
-| `player_id`, `tournament_id` | Stable IDs from `public_players.csv` and `public_matches.csv`; joins use `player_id` only |
+| `player_id`, `tournament_id` | Stable IDs from `public_players.csv` and `public_matches.csv`; joins use the player/event pair |
 | `placement_best`, `placement_worst` | Finish range; equal bounds mean an exact place; both empty means "participated, place not reported" |
 | `placement_basis` | `stated_placement` when the page states the place (champion, runner-up); `elimination_round` when the page shows the round lost and the range follows the convention below |
 | `placement_label`, `notes` | Human-readable round and the supporting wording or caveat |
@@ -32,12 +32,12 @@ A placement counts only when its event has cutoff-eligible matches. `evidence_da
 | fifa21_epremier_league | Premier League [Xbox](https://www.premierleague.com/en/news/2075924), [PS4](https://www.premierleague.com/en/news/2076123), [finals](https://www.premierleague.com/en/news/2077050) | 40 | Complete finals event, including group stage |
 | fifa22_echampions_league | [EA](https://www.ea.com/games/ea-sports-fc/fc-pro/news/fc-pro-open-or-how-to-watch-match-week-6), [UEFA](https://www.uefa.com/uefachampionsleague/news/0275-1540e9292923-a32a5d102020-1000--stars-shine-as-echampions-league-finals-wow-stockholm/) | 3 | Tekkz's double-elimination exit round not stated: place left unknown |
 | fifa22_world_championship | [FIFA](https://www.fifa.com/en/articles/umut-crowned-world-champion-fifae-world-cup-2022) | 1 | Article body empty on fetch; champion from headline only, final-loser row omitted |
-| fifa23_world_championship | [fifa.gg](https://www.fifa.gg/news/manubachoore-claims-the-fifae-world-champion-title) | 1 | Body not served to automated fetch; champion from headline only, other rows omitted |
+| fifa23_world_championship | [fifa.gg](https://www.fifa.gg/news/manubachoore-claims-the-fifae-world-champion-title) | 1 | Original placement curation used the headline; the cohort audit later retrieved the body. Extra placements have not been added to this table. |
 
 ## Open items
 
-- **Source conflict for FIFA23 (raise in #19):** the EA match-week-6 page says ManuBachoore won the 2023 World Championship "in a nerve-wracking final against Argentinian superstar Nicolas99fc", while `public_matches.csv` records his FIFA23 final opponent as Mark11. This affects match data, not just placements, and is not resolved here.
-- FIFA22 World Cup and FIFA23 rows should be completed once readable copies of those pages are available.
+- **FIFA23 source conflict resolved in the December 1 cohort audit:** the now-readable [official FIFAe event report](https://www.fifa.gg/news/manubachoore-claims-the-fifae-world-champion-title) explicitly identifies Mark11 as final opponent, the 3–3 aggregate after extra time and ManuBachoore as penalty winner. The conflicting later EA biography is not used to replace that direct event report; see `audit_027` in the cohort decision register.
+- Additional FIFA22 World Cup and FIFA23 placement rows remain a benchmark follow-up. The FIFA23 event body and the newly sourced FIFA22 club reports are now readable; their extra placement evidence is not yet incorporated into this table.
 - Rerun after #19 settles the final cohort and IDs; an unknown `player_id` stops the pipeline with a quality issue.
 
 ## Limitations
