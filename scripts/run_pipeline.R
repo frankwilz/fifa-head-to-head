@@ -8,7 +8,7 @@ value <- function(key, fallback) {
 known <- c("--input-dir=","--output-dir=","--cutoff=")
 if (length(args) && any(!vapply(args,function(a) any(startsWith(a,known)),logical(1))))
   stop("Usage: Rscript scripts/run_pipeline.R [--input-dir=DIR] [--output-dir=DIR] [--cutoff=YYYY-MM-DD]")
-source("config/project.R"); source("R/data.R"); source("R/analysis.R"); source("R/report.R"); source("R/metadata.R"); source("R/status.R")
+source("config/project.R"); source("R/data.R"); source("R/analysis.R"); source("R/report.R"); source("R/metadata.R"); source("R/status.R"); source("R/placements.R")
 cutoff_text <- value("--cutoff",as.character(project_config$cutoff))
 cutoff <- as.Date(cutoff_text,format="%Y-%m-%d")
 if (is.na(cutoff) || format(cutoff,"%Y-%m-%d") != cutoff_text) stop("Invalid cutoff; use YYYY-MM-DD")
@@ -29,10 +29,25 @@ if (public) {
   inputs <- validate_inputs(enriched$matches,enriched$players,e,cutoff,project_config$editions)
   inputs$issues <- rbind(inputs$issues,enriched$issues)
   paths <- c(paths,metadata_paths[file.exists(metadata_paths)])
+  known_events <- unique(c(m$tournament_id,read_optional(metadata_paths[1])$tournament_id))
+  placement_path <- "data/raw/placements.csv"
 } else {
   paths <- file.path(input_dir,c("matches.csv","players.csv","earnings.csv"))
   inputs <- load_inputs(input_dir,cutoff,project_config$editions)
+  known_events <- unique(read_project_csv(paths[1],"tournament_id")$tournament_id)
+  placement_path <- file.path(input_dir,"placements.csv")
 }
+# Placement rows are optional. Validate them before the quality report is
+# written so a placement error stops the run like any other input error.
+placement_input <- NULL
+if (file.exists(placement_path)) {
+  checked <- validate_placements(read_project_csv(placement_path,names(read.csv("data/examples/placements.csv"))),
+    inputs$matches,inputs$players,known_events)
+  inputs$issues <- rbind(inputs$issues,checked$issues)
+  placement_input <- checked$placements
+  paths <- c(paths,placement_path)
+}
+inputs$has_errors <- any(inputs$issues$severity=="error")
 utils::write.csv(inputs$issues,file.path(out,"quality-issues.csv"),row.names=FALSE,na="")
 if (inputs$has_errors) stop("Data validation failed. Review ",file.path(out,"quality-issues.csv"),"; previous results may be stale.")
 if (!nrow(inputs$matches)) stop("No eligible completed 1v1 matches at the cutoff; previous results may be stale.")
@@ -61,11 +76,18 @@ if (nrow(major)) {
   sensitivity_status <- if (nrow(major)==nrow(inputs$matches)) "All observed fixtures are world/major events; no domestic-event contrast is available." else paste0("World/major subset exported with common-player rank comparisons (",nrow(major)," of ",nrow(inputs$matches)," fixtures retained).")
 } else sensitivity_status <- "No reviewed event-scope classification is available for a world/major subset."
 utils::write.csv(data.frame(status=sensitivity_status),file.path(major_dir,"status.csv"),row.names=FALSE)
-availability <- coverage_summary(inputs,a,project_config$editions)
+placement_dir <- file.path(out,"placement-benchmark");dir.create(placement_dir,showWarnings=FALSE)
+unlink(file.path(placement_dir,c("comparison.csv","correlations.csv","coverage.csv","status.csv")))
+placement <- if (is.null(placement_input)) NULL else placement_benchmark(inputs$matches,inputs$players,placement_input,cutoff)
+if (!is.null(placement)) for (name in c("comparison","correlations","coverage"))
+  utils::write.csv(placement[[name]],file.path(placement_dir,paste0(name,".csv")),row.names=FALSE,na="")
+utils::write.csv(data.frame(status=placement_status(placement)),file.path(placement_dir,"status.csv"),row.names=FALSE)
+availability <- coverage_summary(inputs,a,project_config$editions,placement)
 utils::write.csv(availability,file.path(out,"availability.csv"),row.names=FALSE,na="")
 write_figures(a,file.path(out,"figures"))
+write_placement_figure(placement,file.path(out,"figures"))
 write_analysis_notes(a,inputs,cutoff,project_config$editions,report,
-  if (public) "checked-in public cohort" else "user-supplied canonical CSVs",sensitivity_status,availability)
+  if (public) "checked-in public cohort" else "user-supplied canonical CSVs",sensitivity_status,availability,placement)
 manifest <- data.frame(key=c("cutoff","input_mode","R","igraph","jsonlite",paste0("md5:",basename(paths))),
   value=c(as.character(cutoff),if(public)"public" else "custom",R.version.string,
     as.character(packageVersion("igraph")),as.character(packageVersion("jsonlite")),unname(tools::md5sum(paths))))

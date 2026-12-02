@@ -16,21 +16,24 @@ compare_sensitivity <- function(full,subset) {
   list(ranks=common,correlations=comparisons)
 }
 
-coverage_summary <- function(inputs,a,editions) {
+coverage_summary <- function(inputs,a,editions,placement=NULL) {
   r <- a$rankings[a$rankings$scope=="combined",,drop=FALSE]
   money <- a$correlations[a$correlations$scope=="combined" & a$correlations$comparison=="pagerank_vs_earnings",,drop=FALSE]
   edition_money <- a$correlations[a$correlations$scope!="combined" & a$correlations$comparison=="pagerank_vs_earnings",,drop=FALSE]
   observed <- length(unique(inputs$matches$game_edition))
   major <- sum(inputs$matches$tier %in% c("world","major"))
   domestic <- sum(inputs$matches$tier %in% "regional")
-  data.frame(feature=c("edition_observations","career_earnings_comparison","edition_earnings_comparisons","event_scope_sensitivity","country_attributes","exact_match_dates","full_historical_corpus","LPDB_live_collection"),
+  placed <- if (is.null(placement)) analysis_empty_correlations() else placement$correlations[placement$correlations$comparison=="pagerank_vs_placement_all_bases",,drop=FALSE]
+  placed_ok <- sum(placed$status=="computed")
+  data.frame(feature=c("edition_observations","career_earnings_comparison","edition_earnings_comparisons","event_scope_sensitivity","country_attributes","exact_match_dates","full_historical_corpus","LPDB_live_collection","tournament_placement_benchmark"),
     status=c(if(observed==length(editions))"available" else "partial",
       if(nrow(money) && money$status=="computed")"available" else "insufficient_data",
       if(sum(edition_money$status=="computed")==length(editions))"available" else "partial",
       if(major>0 && domestic>0)"available" else "insufficient_data",
       if(all(!is.na(r$country)))"available" else "partial",
       if(all(!is.na(inputs$matches$date)))"available" else "partial",
-      "partial","requires_approved_access"),
+      "partial","requires_approved_access",
+      if(placed_ok>0 && placed_ok==nrow(placed))"available" else if(placed_ok>0)"partial" else "insufficient_data"),
     evidence=c(paste0(observed,"/",length(editions)," editions represented; not complete populations"),
       paste0(if(nrow(money))money$n_complete else 0," matched players; provider-recorded totals"),
       paste0(sum(edition_money$status=="computed"),"/",length(editions)," edition comparisons have >=3 nonconstant matched pairs"),
@@ -38,5 +41,6 @@ coverage_summary <- function(inputs,a,editions) {
       paste0(sum(!is.na(r$country)),"/",nrow(r)," active players with sourced country codes"),
       paste0(sum(!is.na(inputs$matches$date)),"/",nrow(inputs$matches)," exact days; remaining event-end bounds preserved"),
       "Selective official-event cohort; all editions represented does not imply complete coverage",
-      "Offline approved-export path and earnings normalization work; no Liquipedia credential supplied"),stringsAsFactors=FALSE)
+      "Offline approved-export path and earnings normalization work; no Liquipedia credential supplied",
+      if(is.null(placement)) "No sourced placement table supplied" else paste0(placed_ok,"/",nrow(placed)," events have >=3 nonconstant matched pairs; ",sum(placement$coverage$matched_all)," matched player-event pairs (",sum(placement$coverage$matched_stated)," stated placements)")),stringsAsFactors=FALSE)
 }
