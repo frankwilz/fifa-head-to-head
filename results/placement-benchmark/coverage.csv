@@ -1,0 +1,11 @@
+"tournament_id","game_edition","tier","event_nodes","event_matches","placement_rows","matched_all","matched_stated","no_placement_record","placed_not_in_event_network","placement_unknown"
+"fc24_world_championship","FC24","world",8,7,9,8,1,0,1,0
+"fc25_world_championship","FC25","world",12,11,12,12,1,0,0,0
+"fc26_world_championship","FC26","world",24,23,24,24,1,0,0,0
+"fifa18_world_championship","FIFA18","world",3,2,3,3,1,0,0,0
+"fifa19_world_championship","FIFA19","world",3,2,3,3,2,0,0,0
+"fifa20_epremier_league","FIFA20","regional",8,7,8,8,1,0,0,0
+"fifa21_epremier_league","FIFA21","regional",40,71,40,40,1,0,0,0
+"fifa22_echampions_league","FIFA22","major",3,2,3,2,1,0,0,1
+"fifa22_world_championship","FIFA22","world",5,3,1,1,1,4,0,0
+"fifa23_world_championship","FIFA23","world",4,3,1,1,1,3,0,0

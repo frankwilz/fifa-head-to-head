@@ -18,8 +18,8 @@ supports most platforms and explicitly reports the remaining regional limits.
 See `docs/cohort-audit.md` and `docs/competitive-metadata.md`.
 
 Remaining empirical dependencies are comparable event-time qualifying regions,
-unresolved provider identities, broader coverage for global conclusions and
-RQ1 placements. The current cohort is explicitly bounded; earnings are measured
+unresolved provider identities and broader coverage for global conclusions.
+RQ1 placements are now implemented in the merged teammate work. The current cohort is explicitly bounded; earnings are measured
 provider snapshots with incomplete coverage. `results/availability.csv` records
 computations separately from those limits.
 

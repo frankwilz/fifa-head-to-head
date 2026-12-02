@@ -29,6 +29,13 @@ for (scope in metrics$scope) {
     stopifnot(igraph::ecount(graph)==nrow(edges))
   }
 }
+placement_dir <- file.path(first,"results/placement-benchmark")
+stopifnot(all(file.exists(file.path(placement_dir,c("comparison.csv","correlations.csv","coverage.csv","status.csv")))))
+placement_corr <- read.csv(file.path(placement_dir,"correlations.csv"))
+events <- unique(raw$tournament_id)
+stopifnot(nrow(placement_corr)==2L*length(events), setequal(placement_corr$scope,events))
+placed <- read.csv("data/raw/placements.csv")
+stopifnot(sum(read.csv(file.path(placement_dir,"coverage.csv"))$placement_rows)==nrow(placed))
 files <- list.files(first,recursive=TRUE)
 stopifnot(identical(files,list.files(second,recursive=TRUE)))
 one <- unname(tools::md5sum(file.path(first,files)))
@@ -46,7 +53,7 @@ ids <- c(one_match$player1_id, one_match$player2_id)
 write.csv(one_match, file.path(custom,"matches.csv"), row.names=FALSE, na="")
 write.csv(players[players$player_id %in% ids, , drop=FALSE],
           file.path(custom,"players.csv"), row.names=FALSE, na="")
-file.copy("data/examples/earnings.csv",file.path(custom,"earnings.csv"))
+invisible(file.copy("data/examples/earnings.csv",file.path(custom,"earnings.csv")))
 status <- system2(rscript,c("scripts/run_pipeline.R",shQuote(paste0("--input-dir=",custom)),
                           shQuote(paste0("--output-dir=",output))),stdout=FALSE)
 if(status != 0) stop("Custom-input final analysis failed")
@@ -69,4 +76,14 @@ stopifnot(nrow(historical_events)==1L,
           historical_events$cohort_status=="not_reviewed",
           any(grepl("Historical fixture/earnings cutoff is 2018-08-04",historical_notes,fixed=TRUE)))
 unlink(c(first,second,custom,output,historical),recursive=TRUE)
+# A placement error must stop the run after the quality report is written.
+bad_in <- tempfile("fifah2h-badplace-"); bad_out <- tempfile("fifah2h-badout-"); dir.create(bad_in)
+invisible(file.copy(file.path("data/clean",c("matches.csv","players.csv","earnings.csv")),bad_in))
+bad <- placed; bad$player_id[1] <- "player_not_in_cohort"
+utils::write.csv(bad,file.path(bad_in,"placements.csv"),row.names=FALSE,na="")
+status <- suppressWarnings(system2(rscript,c("scripts/run_pipeline.R",shQuote(paste0("--input-dir=",bad_in)),shQuote(paste0("--output-dir=",bad_out))),stdout=FALSE,stderr=FALSE))
+issues <- read.csv(file.path(bad_out,"results/quality-issues.csv"))
+stopifnot(status!=0, any(issues$table=="placements" & issues$severity=="error" & issues$reason=="unknown player_id"),
+          !file.exists(file.path(bad_out,"results/placement-benchmark")))
+unlink(c(bad_in,bad_out),recursive=TRUE)
 cat("Pipeline integration and reproducibility checks passed.\n")

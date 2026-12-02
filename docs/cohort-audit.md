@@ -44,6 +44,13 @@ claim a fresh transcription of every historical source page. Each repeated-pair
 decision lists the exact source-order match IDs. No record is automatically
 deleted merely because the same opponents meet again.
 
+The placement work also flagged a conflicting FIFA23 final opponent in a later
+EA player biography. A December 1 recheck of the readable
+[FIFAe event report](https://www.fifa.gg/news/manubachoore-claims-the-fifae-world-champion-title)
+explicitly supports Mark11, the existing 3–3 aggregate and ManuBachoore's penalty
+win. Decision `audit_027` retains that direct event report and records the
+disagreement; no match outcome or score is silently replaced.
+
 The identity audit distinguishes a source handle from a verified real-world or
 provider identity. Unresolved provider matches for Jafonso, LuukWijdeveld,
 Nassada and Alihanlion remain missing. Marc Marley's provider duplication risk,

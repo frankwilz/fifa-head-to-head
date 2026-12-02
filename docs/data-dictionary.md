@@ -14,6 +14,8 @@ Duplicate match IDs, unknown players, inconsistent winners/scores, malformed dat
 
 Edges: the win graph is loser -> winner and its weight counts won ties. The played graph is undirected and its weight counts played ties. In-degree is distinct opponents beaten; incoming strength is total wins. Reciprocal wins form two directed edges but one played edge. Only participating players enter each network.
 
+`placements.csv` (optional; RQ1 benchmark): `player_id`, `tournament_id`, `placement_best`, `placement_worst`, `placement_label`, `placement_basis`, `source_url`, `evidence_date`, `notes`. One row per player per event. Bounds are positive integers; equal bounds mean an exact place, a shared range means a tied group, and both empty means the place is unknown. `placement_basis` is `stated_placement` or `elimination_round`. Each row needs an HTTPS source showing that finish; placements are never derived from match rows alone. Duplicate player/event rows, overfilled or overlapping ranges and unknown IDs are errors. See [placement-provenance.md](placement-provenance.md).
+
 Reviewed event metadata lives in `tournaments.csv`; `profile_attributes.csv` carries player_id, country, source_url and as_of for current provider country flags. Country enrichment respects the cutoff, never infers circuit regions, and retains conflicting original observations with a warning.
 
 ## Retrospective event-time metadata and audit
