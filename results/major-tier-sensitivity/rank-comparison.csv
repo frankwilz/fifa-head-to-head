@@ -1,42 +1,43 @@
 "scope","player_id","handle","pagerank_all","pagerank_major","rank_all_common","rank_major_common","major_minus_all_common_rank"
-"combined","player_rvplegend10","RvPLegend10",0.080614122856345,0.175758982050471,1,1,0
-"combined","player_nassada","Nassada",0.0511217036868972,0.111291860524825,2,2,0
-"combined","player_anders_vejrgang","Vejrgang",0.0482053006904211,0.104689621060643,3,3,0
-"combined","player_manubachoore","ManuBachoore",0.0308791377876774,0.0663779174382302,4,4,0
-"combined","player_levyfinn","levyfinn",0.017610901243904,0.0384030042236295,6,5,-1
-"combined","player_nicolas99fc","nicolas99fc",0.0177933501990007,0.0376571955354688,5,6,1
-"combined","player_msdossary","Msdossary",0.0137866259408931,0.0303059129871749,8,7,-1
-"combined","player_moauba","MoAuba",0.0135239595452357,0.0294190439686322,9,8,-1
-"combined","player_brice","Brice",0.012800588470028,0.0278289217040062,10,9,-1
-"combined","player_yuval","Yuval",0.0110907903989297,0.0243798976072883,11,10,-1
-"combined","player_alihanlion","Alihanlion",0.00999044936139365,0.0219611158195795,12,11,-1
-"combined","player_bonanno","Bonanno",0.00961633340863139,0.0211387300117585,13,12,-1
-"combined","player_levi_de_weerd","Levi de Weerd",0.00820101974910062,0.0180275719373181,14,13,-1
-"combined","player_samugamer","Samugamer",0.0075696990788143,0.0166397958866202,17,14,-3
-"combined","player_umut","Umut",0.00766464352035613,0.0165390309490829,15,15,0
-"combined","player_dfernandes","DFernandes",0.00736898999643624,0.0161985949711559,18,16,-2
-"combined","player_abumakkah","AbuMakkah",0.00718457971567668,0.0157932222609221,20.5,19,-1.5
-"combined","player_jafonso","Jafonso",0.00718457971567668,0.0157932222609221,20.5,19,-1.5
-"combined","player_milkalove","Milkalove",0.00718457971567668,0.0157932222609221,20.5,19,-1.5
-"combined","player_paulo_neto","Paulo Neto",0.00718457971567668,0.0157932222609221,20.5,19,-1.5
-"combined","player_tekkz","Tekkz",0.0174868665361823,0.0157932222609221,7,19,12
-"combined","player_guibarros","GuiBarros",0.00759951574200722,0.0152489963586876,16,22,6
-"combined","player_hhezers","HHezerS",0.0059191875225102,0.013011623205057,23.5,23.5,0
-"combined","player_xcharifx","xcharifx",0.0059191875225102,0.013011623205057,23.5,23.5,0
-"combined","player_mark11","Mark11",0.00553406815937258,0.0121650495793589,25,25,0
-"combined","player_chris_de_boer","Chris de Boer",0.00388355660306847,0.00853687689779574,32,32,0
-"combined","player_danipitbull","Danipitbull",0.00388355660306847,0.00853687689779574,32,32,0
-"combined","player_emre_yilmaz","Emre Yilmaz",0.00388355660306847,0.00853687689779574,32,32,0
-"combined","player_gugaferraz","GugaFerraz",0.00388355660306847,0.00853687689779574,32,32,0
-"combined","player_jonny","Jonny",0.00388355660306847,0.00853687689779574,32,32,0
-"combined","player_k1john","K1John",0.00388355660306847,0.00853687689779574,32,32,0
-"combined","player_karimisbak","Karimisbak",0.00388355660306847,0.00853687689779574,32,32,0
-"combined","player_kurt0411","kurt0411",0.00388355660306847,0.00853687689779574,32,32,0
-"combined","player_luukwijdeveld","LuukWijdeveld",0.00388355660306847,0.00853687689779574,32,32,0
-"combined","player_neat","Neat",0.00388355660306847,0.00853687689779574,32,32,0
-"combined","player_obrun","Obrun2002",0.00388355660306847,0.00853687689779574,32,32,0
-"combined","player_phzin","PHzin",0.00388355660306847,0.00853687689779574,32,32,0
-"combined","player_stefanopinna","StefanoPinna",0.00388355660306847,0.00853687689779574,32,32,0
+"combined","player_rvplegend10","RvPLegend10",0.0799287591001457,0.170186585637411,1,1,0
+"combined","player_nassada","Nassada",0.0528106690863816,0.112323694170258,2,2,0
+"combined","player_anders_vejrgang","Vejrgang",0.0499061961498577,0.105905941355397,3,3,0
+"combined","player_manubachoore","ManuBachoore",0.0307060249235971,0.0644761445092121,4,4,0
+"combined","player_levyfinn","levyfinn",0.0172572575496558,0.0367476421669689,6,5,-1
+"combined","player_nicolas99fc","nicolas99fc",0.0174360427557144,0.0360339815731791,5,6,1
+"combined","player_msdossary","Msdossary",0.0135097773423216,0.0289995761662508,8,7,-1
+"combined","player_moauba","MoAuba",0.0132523855384201,0.0281509356496757,9,8,-1
+"combined","player_brice","Brice",0.0130693871210661,0.0277581181806761,10,9,-1
+"combined","player_yuval","Yuval",0.0121053630474748,0.0259849136532874,11,10,-1
+"combined","player_paulo_neto","Paulo Neto",0.0102750419223291,0.0220560156757401,12,11,-1
+"combined","player_bonanno","Bonanno",0.00942322826173106,0.0202275447465723,13,12,-1
+"combined","player_levi_de_weerd","Levi de Weerd",0.00927362174855641,0.0199064050738861,14,13,-1
+"combined","player_alihanlion","Alihanlion",0.00817246389933397,0.0175427013569081,15.5,14.5,-1
+"combined","player_emre_yilmaz","Emre Yilmaz",0.00817246389933397,0.0175427013569081,15.5,14.5,-1
+"combined","player_dfernandes","DFernandes",0.00774686032548058,0.0166291168511202,17,16,-1
+"combined","player_samugamer","Samugamer",0.00741769230133572,0.0159225372424556,20,17,-3
+"combined","player_umut","Umut",0.00751073016793342,0.0158261157790191,18,18,0
+"combined","player_abumakkah","AbuMakkah",0.0070403065023366,0.0151124551852293,22,20.5,-1.5
+"combined","player_jafonso","Jafonso",0.0070403065023366,0.0151124551852293,22,20.5,-1.5
+"combined","player_milkalove","Milkalove",0.0070403065023366,0.0151124551852293,22,20.5,-1.5
+"combined","player_tekkz","Tekkz",0.0171357135771694,0.0151124551852293,7,20.5,13.5
+"combined","player_guibarros","GuiBarros",0.00744691021749261,0.014591688148441,19,23,4
+"combined","player_hhezers","HHezerS",0.00580032459133948,0.0124507569972002,24.5,24.5,0
+"combined","player_xcharifx","xcharifx",0.00580032459133948,0.0124507569972002,24.5,24.5,0
+"combined","player_mark11","Mark11",0.00542293879234035,0.0116406749399739,26,26,0
+"combined","player_chris_de_boer","Chris de Boer",0.00380557108234411,0.00816889469471855,33,33,0
+"combined","player_danipitbull","Danipitbull",0.00380557108234411,0.00816889469471855,33,33,0
+"combined","player_gugaferraz","GugaFerraz",0.00380557108234411,0.00816889469471855,33,33,0
+"combined","player_jonny","Jonny",0.00380557108234411,0.00816889469471855,33,33,0
+"combined","player_k1john","K1John",0.00380557108234411,0.00816889469471855,33,33,0
+"combined","player_karimisbak","Karimisbak",0.00380557108234411,0.00816889469471855,33,33,0
+"combined","player_kurt0411","kurt0411",0.00380557108234411,0.00816889469471855,33,33,0
+"combined","player_ljr_peixoto","LJR_Peixoto",0.00380557108234411,0.00816889469471855,33,33,0
+"combined","player_luukwijdeveld","LuukWijdeveld",0.00380557108234411,0.00816889469471855,33,33,0
+"combined","player_neat","Neat",0.00380557108234411,0.00816889469471855,33,33,0
+"combined","player_obrun","Obrun2002",0.00380557108234411,0.00816889469471855,33,33,0
+"combined","player_phzin","PHzin",0.00380557108234411,0.00816889469471855,33,33,0
+"combined","player_stefanopinna","StefanoPinna",0.00380557108234411,0.00816889469471855,33,33,0
 "FC24","player_anders_vejrgang","Vejrgang",0.362758087271634,0.362758087271634,1,1,0
 "FC24","player_yuval","Yuval",0.196085452579261,0.196085452579261,2,2,0
 "FC24","player_jafonso","Jafonso",0.10599213652933,0.10599213652933,3.5,3.5,0
@@ -87,10 +88,13 @@
 "FIFA19","player_moauba","MoAuba",0.574468085106383,0.574468085106383,1,1,0
 "FIFA19","player_msdossary","Msdossary",0.212765957446809,0.212765957446809,2.5,2.5,0
 "FIFA19","player_nicolas99fc","nicolas99fc",0.212765957446809,0.212765957446809,2.5,2.5,0
-"FIFA22","player_umut","Umut",0.41213258286429,0.41213258286429,1,1,0
-"FIFA22","player_nicolas99fc","nicolas99fc",0.337711069418387,0.337711069418387,2,2,0
-"FIFA22","player_bonanno","Bonanno",0.125078173858662,0.125078173858662,3.5,3.5,0
-"FIFA22","player_tekkz","Tekkz",0.125078173858662,0.125078173858662,3.5,3.5,0
+"FIFA22","player_umut","Umut",0.245574809018073,0.245574809018073,1,1,0
+"FIFA22","player_nicolas99fc","nicolas99fc",0.201229737283399,0.201229737283399,2,2,0
+"FIFA22","player_emre_yilmaz","Emre Yilmaz",0.191727221911682,0.191727221911682,3,3,0
+"FIFA22","player_paulo_neto","Paulo Neto",0.137879634805292,0.137879634805292,4,4,0
+"FIFA22","player_bonanno","Bonanno",0.0745295323271846,0.0745295323271846,6,6,0
+"FIFA22","player_ljr_peixoto","LJR_Peixoto",0.0745295323271846,0.0745295323271846,6,6,0
+"FIFA22","player_tekkz","Tekkz",0.0745295323271846,0.0745295323271846,6,6,0
 "FIFA23","player_manubachoore","ManuBachoore",0.470608456514266,0.470608456514266,1,1,0
 "FIFA23","player_mark11","Mark11",0.254382949467171,0.254382949467171,2,2,0
 "FIFA23","player_obrun","Obrun2002",0.137504297009282,0.137504297009282,3.5,3.5,0

@@ -1,0 +1,7 @@
+"candidate_id","tournament_id","player_a","player_b","records","record_ids","distinct_sources","review_status","decision_id"
+"pair_1","fifa21_epremier_league","player_dragon","player_guigsey",2,"fifa21_epl_xbox_group_b_1|fifa21_epl_xbox_group_b_7",1,"retain_distinct_series","audit_001"
+"pair_2","fifa21_epremier_league","player_jayden_groden","player_stokes",2,"fifa21_epl_xbox_group_c_2|fifa21_epl_xbox_group_c_7",1,"retain_distinct_series","audit_002"
+"pair_3","fifa21_epremier_league","player_royal_funky","player_sean_flossy",2,"fifa21_epl_xbox_group_d_1|fifa21_epl_xbox_group_d_5",1,"retain_distinct_series","audit_003"
+"pair_4","fifa21_epremier_league","player_danny_taylor","player_marc_marley",2,"fifa21_epl_ps4_group_a_1|fifa21_epl_ps4_group_a_5",1,"retain_distinct_series","audit_004"
+"pair_5","fifa21_epremier_league","player_cameron_willey","player_stingrayjnr",2,"fifa21_epl_ps4_group_c_2|fifa21_epl_ps4_group_c_7",1,"retain_distinct_series","audit_005"
+"pair_6","fifa21_epremier_league","player_ethxnh","player_fully",2,"fifa21_epl_ps4_group_d_2|fifa21_epl_ps4_group_d_7",1,"retain_distinct_series","audit_006"

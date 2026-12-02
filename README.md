@@ -1,8 +1,8 @@
 # Who Really Beats Whom
 
-A reproducible R project for the head-to-head network of competitive FIFA / EA Sports FC players. The current milestone is **November 6, 2026**: clean data, build win/played networks, describe the network, and address PageRank ranking (RQ1). The two-page progress report is dated November 6.
+A reproducible R project for the head-to-head network of competitive FIFA / EA Sports FC players. The frozen progress report records the **November 6, 2026** snapshot. The **December 1 analysis update** adds a cohort audit, conservative event-time metadata, directed-triad simulations (RQ3) and player-removal experiments (RQ5).
 
-**Current evidence:** 129 verified fixtures and 81 players across all 9 editions. Live, explicitly provider-recorded career and edition earnings now support RQ1 comparisons, and 51 world/major versus 78 domestic fixtures support a sensitivity run. Sampling and earnings coverage remain incomplete. See [coverage](docs/data-coverage.md), [the report](reports/mid-project-report.md), and [availability](results/availability.csv).
+**Current evidence:** 131 source-backed series and 82 players across all 9 editions, including two newly sourced FIFA22 series. November 6 provider-recorded earnings support RQ1 comparisons, and 53 world/major versus 78 domestic fixtures support sensitivity analysis. Sampling, earnings and competitive-region coverage remain incomplete. See [the cohort audit](docs/cohort-audit.md), [metadata limits](docs/competitive-metadata.md), [coverage](docs/data-coverage.md) and [availability](results/availability.csv).
 
 ## Run it
 
@@ -26,6 +26,9 @@ Read the [mid-project report](reports/mid-project-report.md), [metrics](results/
 - Weighted directed win networks (loser → winner), undirected played networks, pooled and edition scopes, descriptive metrics and degree distributions. Completed draws enter the played network only.
 - Weighted PageRank, wins and correctly scoped earnings rank comparisons, with explicit missing-data statuses and ties handled consistently.
 - Seeded G(n,m) reference networks and an executed world/major-versus-domestic sensitivity run, using documented research event-scope categories.
+- Directed induced triads and explicitly directed two-path closure against 1,000 seeded, fair-outcome simulations per scope; repeats and draw-only participants are preserved. [Method](docs/triads.md), [results](results/triads/summary.csv).
+- Static degree/betweenness removal and 100 seeded random orders per scope, with original-cohort component normalization, uncertainty ranges, AUC and removal audits. [Method](docs/robustness.md), [results](results/robustness/summary.csv).
+- A bounded event/identity audit and event-time participant metadata handoff with explicit missing/conflict/scheme statuses. These do not infer qualifying regions from nationality.
 - Attributed public records and a generated mid-project report. Test fixtures are separate from empirical data.
 - Cached, throttled Esports Earnings API preparation with a no-network dry run and tested cache-to-CSV normalization. Approved Liquipedia export ingestion is documented; no unsupported LPDB endpoint is invented.
 
@@ -60,7 +63,9 @@ This prints the earnings request plan without reading credentials or accessing t
 | `docs/` | Data dictionary, sources/coverage, access instructions, timeline |
 | `tests/` | Meaningful validation, graph, ranking, and mocked API checks |
 
-The [timeline](docs/timeline.md) distinguishes completed infrastructure from missing empirical work. All nine editions have observations, and career/edition earnings joins now run. Full historical coverage, unresolved identities, placement comparisons and competitive-region attributes remain work to complete. RQ2–RQ4 are scheduled November 7–20, RQ5 November 21–27, and final writing/video November 28–December 2. No submission, application or collaborator message was sent.
+The [timeline](docs/timeline.md) distinguishes completed work from remaining dependencies. Frank's cohort audit, metadata infrastructure, RQ3 and RQ5 now run together. Sourced qualifying regions remain too limited for regional comparisons. AbdulHaady's remaining work includes RQ1 placements, RQ2 exports/assortativity, RQ4 bridges and presentation production. The original plan targets final writing/video by December 2 and presentation December 3; verify the course's actual submission requirements separately.
+
+Run the same three commands above to regenerate all outputs offline. Triad and robustness tables live in `results/triads/` and `results/robustness/`; final figures include `triads-observed-vs-null.png` and `robustness-removal.png`. The run manifest records simulation counts, seeds, metadata review date and input hashes. Historical fixture eligibility remains November 6; newly retrieved retrospective evidence is dated December 1 and is not backdated into the frozen report.
 
 No code reuse license has been selected; see `LICENSE`. Any future Liquipedia educational-access application must satisfy its then-current open-source and attribution conditions before collection.
 

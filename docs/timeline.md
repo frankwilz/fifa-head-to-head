@@ -1,6 +1,6 @@
 # Timeline and current scope
 
-Evidence cutoff: **November 6, 2026** (America/Vancouver). Commits use their actual creation dates; no work or source snapshot is backdated.
+Historical fixture/earnings cutoff: **November 6, 2026** (America/Vancouver). Current analysis update: **December 1, 2026**. The frozen report records the earlier snapshot; new retrievals and commits use their actual dates.
 
 | Proposal period | Deliverable | Current status |
 | --- | --- | --- |
@@ -8,10 +8,19 @@ Evidence cutoff: **November 6, 2026** (America/Vancouver). Commits use their act
 | Oct 17–26 | Keys and clean CSVs | Public collection expanded to 129 fixtures across all nine editions; live provider-recorded earnings imported. Approved LPDB bulk access remains external. |
 | Oct 27–Nov 5 | Win/played graphs, descriptive metrics, RQ1 | Implemented and run, including career/edition earnings comparisons and world/major-versus-domestic sensitivity. Global-population coverage remains incomplete. |
 | Nov 6 | Mid-project report | Updated evidence-based research draft in `reports/`; not submitted |
-| Nov 7–20 | Communities (RQ2), triads (RQ3), bridges (RQ4) | Future stage; source competitive regions and extend metadata first |
-| Nov 21–27 | Robustness (RQ5) and final figures | Future work |
-| Nov 28–Dec 2 | Final report and video | Future work; presentation due Dec 3 |
+| Nov 7–20 | Communities (RQ2), triads (RQ3), bridges (RQ4) | RQ2 function/tests merged; exports/assortativity and RQ4 remain. RQ3 implemented and run December 1 with 1,000 simulations per scope. Regional evidence remains insufficient. |
+| Nov 21–27 | Robustness (RQ5) and final figures | Implemented and run December 1: static degree/betweenness, 100 random orders per scope, saved curves and figures. |
+| Nov 28–Dec 2 | Final report and video | Separate deliverables; original presentation target Dec 3. Report/admin issues #3–15 remain closed as requested. |
 
-The next empirical priorities are broader event coverage, unresolved player identities, country/platform verification and time-aware competitive-region attributes. Current provider earnings are measured snapshots with incomplete tournament coverage; they must not be presented as complete actual earnings. `results/availability.csv` records the current status of each major dependency.
+December 1 data work adds an event/identity decision register and two official
+Atlanta United FIFA22 series, for 131 series/82 players. The metadata handoff
+supports most platforms and explicitly reports the remaining regional limits.
+See `docs/cohort-audit.md` and `docs/competitive-metadata.md`.
+
+Remaining empirical dependencies are comparable event-time qualifying regions,
+unresolved provider identities, broader coverage for global conclusions and
+RQ1 placements. The current cohort is explicitly bounded; earnings are measured
+provider snapshots with incomplete coverage. `results/availability.csv` records
+computations separately from those limits.
 
 Responsibilities follow the proposal: Frank—collection, cleaning, network construction and later RQ3/RQ5; AbdulHaady—descriptive analysis/RQ1 and later RQ2/RQ4; both—reports and presentation. These roles do not imply that both have already authored this implementation or submitted the draft.

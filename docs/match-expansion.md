@@ -1,5 +1,9 @@
 # Public match expansion — 6 November 2026
 
+This page records the November 6 expansion. The two December 1 retrospective
+FIFA22 additions and current 131-series/82-player cohort are documented in
+[cohort-audit.md](cohort-audit.md); the original progress report remains frozen.
+
 The added cohort contains 80 real results from official competition organisers: seven FIFA20 ePremier League finals-day series, all 71 series of the FIFA21 ePremier League finals event, and two FIFA22 eChampions League results. The combined public input now has 129 results and 81 players across all nine proposed editions. Representation of an edition does not imply complete historical coverage.
 
 ## Evidence and transcription

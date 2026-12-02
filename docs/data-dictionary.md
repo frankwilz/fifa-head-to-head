@@ -15,3 +15,27 @@ Duplicate match IDs, unknown players, inconsistent winners/scores, malformed dat
 Edges: the win graph is loser -> winner and its weight counts won ties. The played graph is undirected and its weight counts played ties. In-degree is distinct opponents beaten; incoming strength is total wins. Reciprocal wins form two directed edges but one played edge. Only participating players enter each network.
 
 Reviewed event metadata lives in `tournaments.csv`; `profile_attributes.csv` carries player_id, country, source_url and as_of for current provider country flags. Country enrichment respects the cutoff, never infers circuit regions, and retains conflicting original observations with a warning.
+
+## Retrospective event-time metadata and audit
+
+Optional `competitive_metadata.csv` is separate from static player attributes.
+Use the header in `data/examples/competitive_metadata.csv`; the observation
+schema, event/fixture wildcards, validity intervals, coding schemes and conflict
+rules are specified in [competitive-metadata.md](competitive-metadata.md).
+`retrieved_at` is the actual evidence date; `valid_from`/`valid_to` describe the
+event-time applicability. They are not interchangeable. Unknown-day matches
+require explicit entire-event evidence rather than treating their end bound as
+the day played. The review snapshot is set separately in `config/project.R`.
+
+Outputs are keyed by `(match_id, player_id)` with exactly two participants per
+fixture. Region schemes survive aggregation, and incompatible schemes,
+conflicts or partially unknown histories do not become a convenient static
+attribute. This handoff is intended for RQ2/RQ4; it does not itself implement
+those comparisons. Missing values are never converted to a country-derived
+region.
+
+`cohort_inventory.csv` and `cohort_decisions.csv` describe the current public
+cohort only. Event completeness requires an explicit whole-number expected
+count and source. Repeated-pair decisions identify exact match IDs, preserving
+real rematches. Historical-cutoff subsets and custom inputs do not inherit
+full-cohort completeness claims. See [cohort-audit.md](cohort-audit.md).

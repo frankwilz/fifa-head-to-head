@@ -1,5 +1,9 @@
 # Earnings measurements and provenance
 
+The counts and identity decisions below describe the **November 6 snapshot**
+(129-series/81-player cohort). December 1 match additions do not alter those
+earnings observations; current graph coverage is reported by the pipeline.
+
 Snapshot retrieved **2026-11-06**. The public profiles support **provider-recorded earnings**, a usable comparison variable with documented coverage limits. They do not establish complete actual lifetime earnings. An earlier decision to leave every earnings value unavailable because some tournament results were missing was too restrictive: a provider's reported total remains an observable measurement even when the database is incomplete.
 
 ## Files and coverage

@@ -1,85 +1,86 @@
 "scope","player_id","handle","country","region","pagerank","pagerank_rank","wins","losses","draws","matches_played","win_rate","opponents","opponents_beaten","opponents_lost_to","wins_rank","earnings_usd","earnings_as_of","earnings_measurement","earnings_coverage_status","earnings_source_url","earnings_rank","pagerank_rank_earnings_subset","pagerank_minus_wins_rank","pagerank_minus_earnings_rank"
-"combined","player_shellzz","Shellzz","GB",,0.0994714291849444,1,6,0,0,6,1,6,6,0,2,150258.94,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/38684-xshellzz-shaun-springette",26,1,-1,-25
-"combined","player_rvplegend10","RvPLegend10","RO",,0.080614122856345,2,5,0,0,5,1,5,5,0,5.5,89762.63,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/92729-rvplegend-razvan-puiu",35,2,-3.5,-33
-"combined","player_nassada","Nassada","MA",,0.0511217036868972,3,2,1,0,3,0.666666666666667,3,2,1,27,,,,,,,,-24,
-"combined","player_anders_vejrgang","Vejrgang","DK",,0.0482053006904211,4,5,1,0,6,0.833333333333333,6,5,1,5.5,790987.09,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/111288-anders-vejrgang",2,3,-1.5,1
-"combined","player_ollelito","Ollelito","SE",,0.0471906203947378,5,5,1,0,6,0.833333333333333,6,5,1,5.5,282641.23,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/49937-ollelito-olle-arbin",18,4,-0.5,-14
-"combined","player_mhaywxrd","Mhaywxrd",,,0.0426679037629375,6,4,1,0,5,0.8,5,4,1,9.5,,,,,,,,-3.5,
-"combined","player_tom_leese","Tom Leese","GB",,0.0318851515498084,7,6,1,0,7,0.857142857142857,6,5,1,2,203705.25,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/110505-tom-thomas-leese",20,5,5,-15
-"combined","player_manubachoore","ManuBachoore","NL",,0.0308791377876774,8,5,1,0,6,0.833333333333333,6,5,1,5.5,541194.35,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/110315-manubachoore-manuel-bachoore",7,6,2.5,-1
-"combined","player_marc_marley","MarcMarleyyy",,,0.0270811251618224,9,6,3,0,9,0.666666666666667,7,5,2,2,,,,,,,,7,
-"combined","player_diogo_mendes","Diogo Mendes","PT",,0.0209367512775891,10,4,1,0,5,0.8,5,4,1,9.5,129640.49,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/65821-diogo-mendes",29,7,0.5,-22
-"combined","player_nicolas99fc","nicolas99fc","AR",,0.0177933501990007,11,3,4,0,7,0.428571428571429,7,3,4,15.5,854431.49,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/40762-nicolas99fc-nicolas-villalba",1,8,-4.5,7
-"combined","player_levyfinn","levyfinn","DE",,0.017610901243904,12,3,1,0,4,0.75,4,3,1,15.5,149341.6,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/126099-levyfinn02-levy-finn-rieck",27,9,-3.5,-18
-"combined","player_tekkz","Tekkz","GB",,0.0174868665361823,13,4,4,0,8,0.5,8,4,4,9.5,672494.8,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/46805-tekkz-donovan-hunt",5,10,3.5,5
-"combined","player_dragon","Dragon",,,0.0161739347946286,14,4,2,0,6,0.666666666666667,5,4,2,9.5,,,,,,,,4.5,
-"combined","player_healy","Healy",,,0.0154567488395498,15,3,1,0,4,0.75,4,3,1,15.5,,,,,,,,-0.5,
-"combined","player_msdossary","Msdossary","SA",,0.0137866259408931,16,3,2,0,5,0.6,5,3,2,15.5,724097.02,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/38673-msdossary7-mossad-aldossary",4,11,0.5,7
-"combined","player_moauba","MoAuba","DE",,0.0135239595452357,17,2,0,0,2,1,2,2,0,27,387072.72,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/29449-mo-aubameyang-mohammed-harkous",13,12,-10,-1
-"combined","player_brice","Brice","FR",,0.012800588470028,18,3,1,0,4,0.75,4,3,1,15.5,34765.66,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/126607-brice-masson",42,13,2.5,-29
-"combined","player_guigsey","GuigseyBACK",,,0.0124079904470897,19,2,2,0,4,0.5,3,2,2,27,,,,,,,,-8,
-"combined","player_stokes","Stokes","GB",,0.0116388206662517,20,3,2,0,5,0.6,4,3,2,15.5,148659.8,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/57208-tom-stokes",28,14,4.5,-14
-"combined","player_yuval","Yuval","IL",,0.0110907903989297,21,2,1,0,3,0.666666666666667,3,2,1,27,275541.77,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101822-yuvalbeli-yuval-blizovsky",19,15,-6,-4
-"combined","player_sean_flossy","Sean Flossy",,,0.0109394935062685,22,3,2,0,5,0.6,4,2,2,15.5,,,,,,,,6.5,
-"combined","player_damie","Damie","PL",,0.0107348816517729,23,2,1,0,3,0.666666666666667,3,2,1,27,114173.94,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/48639-damie-damian-augustyniak",31,16,-4,-15
-"combined","player_ethxnh","EthxnH","GB",,0.0107152990198705,24,2,2,0,4,0.5,3,1,2,27,182659.46,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/87667-ethxnh-ethan-higgins",22,17,-3,-5
-"combined","player_stingrayjnr","Stingrayjnr","GB",,0.0105866966611085,25,2,2,0,4,0.5,3,1,2,27,162304.81,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/110316-stingray-dan-ray",25,18,-2,-7
-"combined","player_cosmin","Cosmin",,,0.0105361497446967,26,3,2,0,5,0.6,5,3,2,15.5,,,,,,,,10.5,
-"combined","player_alihanlion","Alihanlion",,,0.00999044936139365,27,1,1,0,2,0.5,2,1,1,45,,,,,,,,-18,
-"combined","player_bonanno","Bonanno","AR",,0.00961633340863139,28,2,2,0,4,0.5,4,2,2,27,473824.97,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101789-matias-matias-bonanno",8,19,1,11
-"combined","player_jas","Jas1875",,,0.00958710559982183,29,2,2,0,4,0.5,4,2,2,27,,,,,,,,2,
-"combined","player_kyle_hammond","Hammond",,,0.00883509127198078,30,2,3,0,5,0.4,5,2,3,27,,,,,,,,3,
-"combined","player_jayden_groden","Jayden","GB",,0.00883005538622546,31,1,2,0,3,0.333333333333333,2,1,2,45,38645.23,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101748-jayden-groden",40,20,-14,-20
-"combined","player_levi_de_weerd","Levi de Weerd","NL",,0.00820101974910062,32,2,2,0,4,0.5,4,2,2,27,375382.94,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/85333-levi-de-weerd",14,21,5,7
-"combined","player_fully","Fully",,,0.00803734401976713,33,2,2,0,4,0.5,3,2,1,27,,,,,,,,6,
-"combined","player_cameron_willey","Cameron Willey",,,0.00788604712710592,34.5,2,2,0,4,0.5,3,2,1,27,,,,,,,,7.5,
-"combined","player_ryan_pessoa","Ryan Pessoa",,,0.00788604712710592,34.5,2,2,0,4,0.5,4,2,2,27,,,,,,,,7.5,
-"combined","player_umut","Umut","DE",,0.00766464352035613,36,1,1,0,2,0.5,2,1,1,45,756907.63,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/76888-umut-gultekin",3,22,-9,19
-"combined","player_guibarros","GuiBarros","BR",,0.00759951574200722,37,1,1,0,2,0.5,2,1,1,45,64662.76,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/130311-guibarros-guilherme-barros",37,23,-8,-14
-"combined","player_samugamer","Samugamer","IT",,0.0075696990788143,38,2,2,0,4,0.5,4,2,2,27,2000,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/141296-samugamer-07-samuele-prestigiacomo",48,24,11,-24
-"combined","player_dfernandes","DFernandes","PT",,0.00736898999643624,39,1,1,0,2,0.5,2,1,1,45,74564.17,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/130074-dfernandes-daniel-fernandes",36,25,-6,-11
-"combined","player_abumakkah","AbuMakkah","SA",,0.00718457971567668,41.5,1,3,0,4,0.25,4,1,3,45,292583.33,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/126557-abomakkah-ahmad-mujahid",17,27,-3.5,10
-"combined","player_jafonso","Jafonso","PT",,0.00718457971567668,41.5,1,1,0,2,0.5,2,1,1,45,,,,,,,,-3.5,
-"combined","player_milkalove","Milkalove","DE",,0.00718457971567668,41.5,1,1,0,2,0.5,2,1,1,45,4710.34,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/130050-milkalove-justin-springer",47,27,-3.5,-20
-"combined","player_paulo_neto","Paulo Neto","BR",,0.00718457971567668,41.5,1,1,0,2,0.5,2,1,1,45,404560.06,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/61473-paulo-neto",10,27,-3.5,17
-"combined","player_unsal","Unsal",,,0.00623553557080182,44,1,2,0,3,0.333333333333333,3,1,2,45,,,,,,,,-1,
-"combined","player_hhezers","HHezerS","IT",,0.0059191875225102,45.5,1,2,0,3,0.333333333333333,3,1,2,45,169970.78,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/93973-hhezers-lucio-vecchione",23,29.5,0.5,6.5
-"combined","player_xcharifx","xcharifx","MA",,0.0059191875225102,45.5,1,1,0,2,0.5,2,1,1,45,91500,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/130345-xcharifx-youssef-charif",34,29.5,0.5,-4.5
-"combined","player_ashy","Ashy",,,0.00553406815937258,51,1,2,0,3,0.333333333333333,3,1,2,45,,,,,,,,6,
-"combined","player_danny_taylor","Danny Taylor",,,0.00553406815937258,51,1,2,0,3,0.333333333333333,2,1,1,45,,,,,,,,6,
-"combined","player_harry_hesketh","Harry Hesketh",,,0.00553406815937258,51,1,2,0,3,0.333333333333333,3,1,2,45,,,,,,,,6,
-"combined","player_mark11","Mark11","AU",,0.00553406815937258,51,1,1,0,2,0.5,2,1,1,45,330391.17,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101845-mark11-mark-zakhary",15,32,6,17
-"combined","player_michael_fisher","Michael Fisher",,,0.00553406815937258,51,1,2,0,3,0.333333333333333,3,1,2,45,,,,,,,,6,
-"combined","player_niksneb","NiKSNEB","GB",,0.00553406815937258,51,1,2,0,3,0.333333333333333,3,1,2,45,115182.93,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101750-niksneb-jacob-benskin",30,32,6,2
-"combined","player_redlac","RedLac",,,0.00553406815937258,51,1,2,0,3,0.333333333333333,3,1,2,45,,,,,,,,6,
-"combined","player_royal_funky","Royal Funky",,,0.00553406815937258,51,1,2,0,3,0.333333333333333,2,1,1,45,,,,,,,,6,
-"combined","player_tass","Tass","GB",,0.00553406815937258,51,1,2,0,3,0.333333333333333,3,1,2,45,59438,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/10735-tass-tassal-rushan",38,32,6,-6
-"combined","player_alfie_roe","Alfie Roe",,,0.00388355660306847,68.5,0,2,0,2,0,2,0,2,68.5,,,,,,,,0,
-"combined","player_callum","Callum",,,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,,,,,,,,0,
-"combined","player_chris_de_boer","Chris de Boer","NL",,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,10605.62,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/136714-chrisdeboer-chris-de-boer",46,41,0,-5
-"combined","player_danipitbull","Danipitbull","IT",,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,95864.45,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101765-danipitbull-danilo-pinto",33,41,0,8
-"combined","player_emre_yilmaz","Emre Yilmaz","NL",,0.00388355660306847,68.5,0,3,0,3,0,3,0,3,68.5,397149.98,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/110314-emreyilmaz-emre-yilmaz",12,41,0,29
-"combined","player_gorilla","Gorilla","GB",,0.00388355660306847,68.5,0,2,0,2,0,2,0,2,68.5,404021.96,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/16759-hugegorilla-spencer-ealing",11,41,0,30
-"combined","player_gugaferraz","GugaFerraz","BR",,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,12000,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/160460-gugaferraz-gustavo-ferraz",44,41,0,-3
-"combined","player_h1thegoat","H1TheGoat",,,0.00388355660306847,68.5,0,2,0,2,0,2,0,2,68.5,,,,,,,,0,
-"combined","player_hashtag_shawrey","Hashtag Shawrey","GB",,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,15404.24,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/57103-shawrey-alex-shaw",43,41,0,-2
-"combined","player_jamboo","Jamboo",,,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,,,,,,,,0,
-"combined","player_jonny","Jonny","DE",,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,196150.24,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/130048-jonny-jonas-wirth",21,41,0,20
-"combined","player_k1john","K1John","EG",,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,98250,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/130075-k1john-john-mouneer",32,41,0,9
-"combined","player_karimisbak","Karimisbak","IT",,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,36097.24,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/93292-karimisback-karim-rmaiti",41,41,0,0
-"combined","player_kurt0411","kurt0411","MT",,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,48250,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/46922-kurt0411-kurt-fenech",39,41,0,2
-"combined","player_luca_schilder","Luca Schilder",,,0.00388355660306847,68.5,0,2,0,2,0,2,0,2,68.5,,,,,,,,0,
-"combined","player_luukwijdeveld","LuukWijdeveld",,,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,,,,,,,,0,
-"combined","player_mp9mike","MP9Mike",,,0.00388355660306847,68.5,0,2,0,2,0,2,0,2,68.5,,,,,,,,0,
-"combined","player_neat","Neat","ES",,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,408545.17,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/88199-neat-ander-tobal",9,41,0,32
-"combined","player_obrun","Obrun2002","IT",,0.00388355660306847,68.5,0,2,0,2,0,2,0,2,68.5,310295.46,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/85112-obrun2002-francesco-tagliafierro",16,41,0,25
-"combined","player_painter","Painter",,,0.00388355660306847,68.5,0,2,0,2,0,2,0,2,68.5,,,,,,,,0,
-"combined","player_papsity","Papsity",,,0.00388355660306847,68.5,0,2,0,2,0,2,0,2,68.5,,,,,,,,0,
-"combined","player_phzin","PHzin","BR",,0.00388355660306847,68.5,0,2,0,2,0,2,0,2,68.5,635235.02,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/76886-phzin-paulo-henrique-chaves",6,41,0,35
-"combined","player_planettoast","PlanetToast",,,0.00388355660306847,68.5,0,2,0,2,0,2,0,2,68.5,,,,,,,,0,
-"combined","player_salman_ahmad","Salman Ahmad",,,0.00388355660306847,68.5,0,2,0,2,0,2,0,2,68.5,,,,,,,,0,
-"combined","player_stefanopinna","StefanoPinna","BE",,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,167577.87,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/46731-stefanopinna-stefano-pinna",24,41,0,17
-"combined","player_venny","Venny","GB",,0.00388355660306847,68.5,0,1,0,1,0,1,0,1,68.5,11940.12,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/57203-venny-owen-venn",45,41,0,-4
+"combined","player_shellzz","Shellzz","GB",,0.0974739480111009,1,6,0,0,6,1,6,6,0,2,150258.94,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/38684-xshellzz-shaun-springette",26,1,-1,-25
+"combined","player_rvplegend10","RvPLegend10","RO",,0.0799287591001457,2,5,0,0,5,1,5,5,0,5.5,89762.63,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/92729-rvplegend-razvan-puiu",35,2,-3.5,-33
+"combined","player_nassada","Nassada","MA",,0.0528106690863816,3,2,1,0,3,0.666666666666667,3,2,1,27.5,,,,,,,,-24.5,
+"combined","player_anders_vejrgang","Vejrgang","DK",,0.0499061961498577,4,5,1,0,6,0.833333333333333,6,5,1,5.5,790987.09,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/111288-anders-vejrgang",2,3,-1.5,1
+"combined","player_ollelito","Ollelito","SE",,0.0462429877268164,5,5,1,0,6,0.833333333333333,6,5,1,5.5,282641.23,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/49937-ollelito-olle-arbin",18,4,-0.5,-14
+"combined","player_mhaywxrd","Mhaywxrd",,,0.0418110915587479,6,4,1,0,5,0.8,5,4,1,9.5,,,,,,,,-3.5,
+"combined","player_tom_leese","Tom Leese","GB",,0.0312448672946433,7,6,1,0,7,0.857142857142857,6,5,1,2,203705.25,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/110505-tom-thomas-leese",20,5,5,-15
+"combined","player_manubachoore","ManuBachoore","NL",,0.0307060249235971,8,5,1,0,6,0.833333333333333,6,5,1,5.5,541194.35,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/110315-manubachoore-manuel-bachoore",7,6,2.5,-1
+"combined","player_marc_marley","MarcMarleyyy",,,0.0265373103386066,9,6,3,0,9,0.666666666666667,7,5,2,2,,,,,,,,7,
+"combined","player_diogo_mendes","Diogo Mendes","PT",,0.02051632134247,10,4,1,0,5,0.8,5,4,1,9.5,129640.49,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/65821-diogo-mendes",29,7,0.5,-22
+"combined","player_nicolas99fc","nicolas99fc","AR",,0.0174360427557144,11,3,4,0,7,0.428571428571429,7,3,4,15.5,854431.49,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/40762-nicolas99fc-nicolas-villalba",1,8,-4.5,7
+"combined","player_levyfinn","levyfinn","DE",,0.0172572575496558,12,3,1,0,4,0.75,4,3,1,15.5,149341.6,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/126099-levyfinn02-levy-finn-rieck",27,9,-3.5,-18
+"combined","player_tekkz","Tekkz","GB",,0.0171357135771694,13,4,4,0,8,0.5,8,4,4,9.5,672494.8,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/46805-tekkz-donovan-hunt",5,10,3.5,5
+"combined","player_dragon","Dragon",,,0.0158491467572598,14,4,2,0,6,0.666666666666667,5,4,2,9.5,,,,,,,,4.5,
+"combined","player_healy","Healy",,,0.0151463625802107,15,3,1,0,4,0.75,4,3,1,15.5,,,,,,,,-0.5,
+"combined","player_msdossary","Msdossary","SA",,0.0135097773423216,16,3,2,0,5,0.6,5,3,2,15.5,724097.02,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/38673-msdossary7-mossad-aldossary",4,11,0.5,7
+"combined","player_moauba","MoAuba","DE",,0.0132523855384201,17,2,0,0,2,1,2,2,0,27.5,387072.72,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/29449-mo-aubameyang-mohammed-harkous",13,12,-10.5,-1
+"combined","player_brice","Brice","FR",,0.0130693871210661,18,3,1,0,4,0.75,4,3,1,15.5,34765.66,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/126607-brice-masson",42,13,2.5,-29
+"combined","player_guigsey","GuigseyBACK",,,0.0121588261641758,19,2,2,0,4,0.5,3,2,2,27.5,,,,,,,,-8.5,
+"combined","player_yuval","Yuval","IL",,0.0121053630474748,20,2,1,0,3,0.666666666666667,3,2,1,27.5,275541.77,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101822-yuvalbeli-yuval-blizovsky",19,14,-7.5,-5
+"combined","player_stokes","Stokes","GB",,0.0114051020461709,21,3,2,0,5,0.6,4,3,2,15.5,148659.8,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/57208-tom-stokes",28,15,5.5,-13
+"combined","player_sean_flossy","Sean Flossy",,,0.0107198180425781,22,3,2,0,5,0.6,4,2,2,15.5,,,,,,,,6.5,
+"combined","player_damie","Damie","PL",,0.0105193149892795,23,2,1,0,3,0.666666666666667,3,2,1,27.5,114173.94,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/48639-damie-damian-augustyniak",31,16,-4.5,-15
+"combined","player_ethxnh","EthxnH","GB",,0.0105001255953036,24,2,2,0,4,0.5,3,1,2,27.5,182659.46,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/87667-ethxnh-ethan-higgins",22,17,-3.5,-5
+"combined","player_stingrayjnr","Stingrayjnr","GB",,0.0103741056945664,25,2,2,0,4,0.5,3,1,2,27.5,162304.81,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/110316-stingray-dan-ray",25,18,-2.5,-7
+"combined","player_cosmin","Cosmin",,,0.0103245738084477,26,3,2,0,5,0.6,5,3,2,15.5,,,,,,,,10.5,
+"combined","player_paulo_neto","Paulo Neto","BR",,0.0102750419223291,27,2,2,0,4,0.5,4,2,2,27.5,404560.06,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/61473-paulo-neto",10,19,-0.5,9
+"combined","player_bonanno","Bonanno","AR",,0.00942322826173106,28,2,2,0,4,0.5,4,2,2,27.5,473824.97,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101789-matias-matias-bonanno",8,20,0.5,12
+"combined","player_jas","Jas1875",,,0.00939458737519988,29,2,2,0,4,0.5,4,2,2,27.5,,,,,,,,1.5,
+"combined","player_levi_de_weerd","Levi de Weerd","NL",,0.00927362174855641,30,2,2,0,4,0.5,4,2,2,27.5,375382.94,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/85333-levi-de-weerd",14,21,2.5,7
+"combined","player_kyle_hammond","Hammond",,,0.00865767421233284,31,2,3,0,5,0.4,5,2,3,27.5,,,,,,,,3.5,
+"combined","player_jayden_groden","Jayden","GB",,0.00865273945196672,32,1,2,0,3,0.333333333333333,2,1,2,46,38645.23,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101748-jayden-groden",40,22,-14,-18
+"combined","player_alihanlion","Alihanlion",,,0.00817246389933397,33.5,1,1,0,2,0.5,2,1,1,46,,,,,,,,-12.5,
+"combined","player_emre_yilmaz","Emre Yilmaz","NL",,0.00817246389933397,33.5,1,3,0,4,0.25,4,1,3,46,397149.98,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/110314-emreyilmaz-emre-yilmaz",12,23,-12.5,11
+"combined","player_fully","Fully",,,0.00787594648583466,35,2,2,0,4,0.5,3,2,1,27.5,,,,,,,,7.5,
+"combined","player_dfernandes","DFernandes","PT",,0.00774686032548058,36,1,1,0,2,0.5,2,1,1,46,74564.17,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/130074-dfernandes-daniel-fernandes",36,24,-10,-12
+"combined","player_cameron_willey","Cameron Willey",,,0.007727687779085,37.5,2,2,0,4,0.5,3,2,1,27.5,,,,,,,,10,
+"combined","player_ryan_pessoa","Ryan Pessoa",,,0.007727687779085,37.5,2,2,0,4,0.5,4,2,2,27.5,,,,,,,,10,
+"combined","player_umut","Umut","DE",,0.00751073016793342,39,1,1,0,2,0.5,2,1,1,46,756907.63,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/76888-umut-gultekin",3,25,-7,22
+"combined","player_guibarros","GuiBarros","BR",,0.00744691021749261,40,1,1,0,2,0.5,2,1,1,46,64662.76,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/130311-guibarros-guilherme-barros",37,26,-6,-11
+"combined","player_samugamer","Samugamer","IT",,0.00741769230133572,41,2,2,0,4,0.5,4,2,2,27.5,2000,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/141296-samugamer-07-samuele-prestigiacomo",48,27,13.5,-21
+"combined","player_abumakkah","AbuMakkah","SA",,0.0070403065023366,43,1,3,0,4,0.25,4,1,3,46,292583.33,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/126557-abomakkah-ahmad-mujahid",17,28.5,-3,11.5
+"combined","player_jafonso","Jafonso","PT",,0.0070403065023366,43,1,1,0,2,0.5,2,1,1,46,,,,,,,,-3,
+"combined","player_milkalove","Milkalove","DE",,0.0070403065023366,43,1,1,0,2,0.5,2,1,1,46,4710.34,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/130050-milkalove-justin-springer",47,28.5,-3,-18.5
+"combined","player_unsal","Unsal",,,0.00611032006908876,45,1,2,0,3,0.333333333333333,3,1,2,46,,,,,,,,-1,
+"combined","player_hhezers","HHezerS","IT",,0.00580032459133948,46.5,1,2,0,3,0.333333333333333,3,1,2,46,169970.78,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/93973-hhezers-lucio-vecchione",23,30.5,0.5,7.5
+"combined","player_xcharifx","xcharifx","MA",,0.00580032459133948,46.5,1,1,0,2,0.5,2,1,1,46,91500,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/130345-xcharifx-youssef-charif",34,30.5,0.5,-3.5
+"combined","player_ashy","Ashy",,,0.00542293879234035,52,1,2,0,3,0.333333333333333,3,1,2,46,,,,,,,,6,
+"combined","player_danny_taylor","Danny Taylor",,,0.00542293879234035,52,1,2,0,3,0.333333333333333,2,1,1,46,,,,,,,,6,
+"combined","player_harry_hesketh","Harry Hesketh",,,0.00542293879234035,52,1,2,0,3,0.333333333333333,3,1,2,46,,,,,,,,6,
+"combined","player_mark11","Mark11","AU",,0.00542293879234035,52,1,1,0,2,0.5,2,1,1,46,330391.17,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101845-mark11-mark-zakhary",15,33,6,18
+"combined","player_michael_fisher","Michael Fisher",,,0.00542293879234035,52,1,2,0,3,0.333333333333333,3,1,2,46,,,,,,,,6,
+"combined","player_niksneb","NiKSNEB","GB",,0.00542293879234035,52,1,2,0,3,0.333333333333333,3,1,2,46,115182.93,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101750-niksneb-jacob-benskin",30,33,6,3
+"combined","player_redlac","RedLac",,,0.00542293879234035,52,1,2,0,3,0.333333333333333,3,1,2,46,,,,,,,,6,
+"combined","player_royal_funky","Royal Funky",,,0.00542293879234035,52,1,2,0,3,0.333333333333333,2,1,1,46,,,,,,,,6,
+"combined","player_tass","Tass","GB",,0.00542293879234035,52,1,2,0,3,0.333333333333333,3,1,2,46,59438,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/10735-tass-tassal-rushan",38,33,6,-5
+"combined","player_alfie_roe","Alfie Roe",,,0.00380557108234411,69.5,0,2,0,2,0,2,0,2,69.5,,,,,,,,0,
+"combined","player_callum","Callum",,,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,,,,,,,,0,
+"combined","player_chris_de_boer","Chris de Boer","NL",,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,10605.62,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/136714-chrisdeboer-chris-de-boer",46,41.5,0,-4.5
+"combined","player_danipitbull","Danipitbull","IT",,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,95864.45,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101765-danipitbull-danilo-pinto",33,41.5,0,8.5
+"combined","player_gorilla","Gorilla","GB",,0.00380557108234411,69.5,0,2,0,2,0,2,0,2,69.5,404021.96,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/16759-hugegorilla-spencer-ealing",11,41.5,0,30.5
+"combined","player_gugaferraz","GugaFerraz","BR",,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,12000,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/160460-gugaferraz-gustavo-ferraz",44,41.5,0,-2.5
+"combined","player_h1thegoat","H1TheGoat",,,0.00380557108234411,69.5,0,2,0,2,0,2,0,2,69.5,,,,,,,,0,
+"combined","player_hashtag_shawrey","Hashtag Shawrey","GB",,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,15404.24,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/57103-shawrey-alex-shaw",43,41.5,0,-1.5
+"combined","player_jamboo","Jamboo",,,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,,,,,,,,0,
+"combined","player_jonny","Jonny","DE",,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,196150.24,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/130048-jonny-jonas-wirth",21,41.5,0,20.5
+"combined","player_k1john","K1John","EG",,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,98250,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/130075-k1john-john-mouneer",32,41.5,0,9.5
+"combined","player_karimisbak","Karimisbak","IT",,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,36097.24,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/93292-karimisback-karim-rmaiti",41,41.5,0,0.5
+"combined","player_kurt0411","kurt0411","MT",,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,48250,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/46922-kurt0411-kurt-fenech",39,41.5,0,2.5
+"combined","player_ljr_peixoto","LJR_Peixoto",,,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,,,,,,,,0,
+"combined","player_luca_schilder","Luca Schilder",,,0.00380557108234411,69.5,0,2,0,2,0,2,0,2,69.5,,,,,,,,0,
+"combined","player_luukwijdeveld","LuukWijdeveld",,,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,,,,,,,,0,
+"combined","player_mp9mike","MP9Mike",,,0.00380557108234411,69.5,0,2,0,2,0,2,0,2,69.5,,,,,,,,0,
+"combined","player_neat","Neat","ES",,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,408545.17,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/88199-neat-ander-tobal",9,41.5,0,32.5
+"combined","player_obrun","Obrun2002","IT",,0.00380557108234411,69.5,0,2,0,2,0,2,0,2,69.5,310295.46,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/85112-obrun2002-francesco-tagliafierro",16,41.5,0,25.5
+"combined","player_painter","Painter",,,0.00380557108234411,69.5,0,2,0,2,0,2,0,2,69.5,,,,,,,,0,
+"combined","player_papsity","Papsity",,,0.00380557108234411,69.5,0,2,0,2,0,2,0,2,69.5,,,,,,,,0,
+"combined","player_phzin","PHzin","BR",,0.00380557108234411,69.5,0,2,0,2,0,2,0,2,69.5,635235.02,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/76886-phzin-paulo-henrique-chaves",6,41.5,0,35.5
+"combined","player_planettoast","PlanetToast",,,0.00380557108234411,69.5,0,2,0,2,0,2,0,2,69.5,,,,,,,,0,
+"combined","player_salman_ahmad","Salman Ahmad",,,0.00380557108234411,69.5,0,2,0,2,0,2,0,2,69.5,,,,,,,,0,
+"combined","player_stefanopinna","StefanoPinna","BE",,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,167577.87,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/46731-stefanopinna-stefano-pinna",24,41.5,0,17.5
+"combined","player_venny","Venny","GB",,0.00380557108234411,69.5,0,1,0,1,0,1,0,1,69.5,11940.12,"2026-11-06","provider_recorded_career_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/57203-venny-owen-venn",45,41.5,0,-3.5
 "FC24","player_anders_vejrgang","Vejrgang","DK",,0.362758087271634,1,3,0,0,3,1,3,3,0,1,417632.37,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/111288-anders-vejrgang",1,1,0,0
 "FC24","player_yuval","Yuval","IL",,0.196085452579261,2,2,1,0,3,0.666666666666667,3,2,1,2,163090.38,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101822-yuvalbeli-yuval-blizovsky",4,2,0,-2
 "FC24","player_jafonso","Jafonso","PT",,0.10599213652933,3.5,1,1,0,2,0.5,2,1,1,3.5,,,,,,,,0,
@@ -178,10 +179,13 @@
 "FIFA21","player_papsity","Papsity",,,0.00771372248437539,36,0,2,0,2,0,2,0,2,36,,,,,,,,0,
 "FIFA21","player_planettoast","PlanetToast",,,0.00771372248437539,36,0,2,0,2,0,2,0,2,36,,,,,,,,0,
 "FIFA21","player_salman_ahmad","Salman Ahmad",,,0.00771372248437539,36,0,2,0,2,0,2,0,2,36,,,,,,,,0,
-"FIFA22","player_umut","Umut","DE",,0.41213258286429,1,1,0,0,1,1,1,1,0,2,306001.33,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/76888-umut-gultekin",1,1,-1,0
-"FIFA22","player_nicolas99fc","nicolas99fc","AR",,0.337711069418387,2,2,1,0,3,0.666666666666667,3,2,1,1,212812.5,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/40762-nicolas99fc-nicolas-villalba",2,2,1,0
-"FIFA22","player_bonanno","Bonanno","AR",,0.125078173858662,3.5,0,1,0,1,0,1,0,1,3.5,181089.93,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101789-matias-matias-bonanno",3,3.5,0,0.5
-"FIFA22","player_tekkz","Tekkz","GB",,0.125078173858662,3.5,0,1,0,1,0,1,0,1,3.5,86020.83,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/46805-tekkz-donovan-hunt",4,3.5,0,-0.5
+"FIFA22","player_umut","Umut","DE",,0.245574809018073,1,1,0,0,1,1,1,1,0,3,306001.33,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/76888-umut-gultekin",1,1,-2,0
+"FIFA22","player_nicolas99fc","nicolas99fc","AR",,0.201229737283399,2,2,1,0,3,0.666666666666667,3,2,1,1,212812.5,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/40762-nicolas99fc-nicolas-villalba",2,2,1,0
+"FIFA22","player_emre_yilmaz","Emre Yilmaz","NL",,0.191727221911682,3,1,0,0,1,1,1,1,0,3,37500,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/110314-emreyilmaz-emre-yilmaz",6,3,0,-3
+"FIFA22","player_paulo_neto","Paulo Neto","BR",,0.137879634805292,4,1,1,0,2,0.5,2,1,1,3,52312.5,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/61473-paulo-neto",5,4,1,-1
+"FIFA22","player_bonanno","Bonanno","AR",,0.0745295323271846,6,0,1,0,1,0,1,0,1,6,181089.93,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101789-matias-matias-bonanno",3,5.5,0,2.5
+"FIFA22","player_ljr_peixoto","LJR_Peixoto",,,0.0745295323271846,6,0,1,0,1,0,1,0,1,6,,,,,,,,0,
+"FIFA22","player_tekkz","Tekkz","GB",,0.0745295323271846,6,0,1,0,1,0,1,0,1,6,86020.83,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/46805-tekkz-donovan-hunt",4,5.5,0,1.5
 "FIFA23","player_manubachoore","ManuBachoore","NL",,0.470608456514266,1,2,0,0,2,1,2,2,0,1,370656.98,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/110315-manubachoore-manuel-bachoore",1,1,0,0
 "FIFA23","player_mark11","Mark11","AU",,0.254382949467171,2,1,1,0,2,0.5,2,1,1,2,191328.67,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/101845-mark11-mark-zakhary",3,2,0,-1
 "FIFA23","player_obrun","Obrun2002","IT",,0.137504297009282,3.5,0,1,0,1,0,1,0,1,3.5,140545.46,"2026-11-06","provider_recorded_edition_total","provider_recorded_incomplete","https://www.esportsearnings.com/players/85112-obrun2002-francesco-tagliafierro",4,3.5,0,-0.5
