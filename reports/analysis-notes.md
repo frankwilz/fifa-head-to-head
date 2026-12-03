@@ -23,10 +23,11 @@ RQ1's combined comparison with provider-recorded career earnings now computes: *
 | full_historical_corpus | partial | Selective official-event cohort; all editions represented does not imply complete coverage |
 | LPDB_live_collection | requires_approved_access | Offline approved-export path and earnings normalization work; no Liquipedia credential supplied |
 | tournament_placement_benchmark | partial | 7/10 events have >=3 nonconstant matched pairs; 102 matched player-event pairs (11 stated placements) |
-| cross_region_win_rates | insufficient_data | 2/131 fixtures with sourced event-time regions for both players; 0 decisive cross-region fixtures |
+| cross_region_win_rates | partial | 13/131 fixtures with comparable sourced event-time regions for both players (same scheme); 10 decisive cross-region fixtures; win rates need 5 per region or pair within one scheme |
 | bounded_cohort_audit | available | 10 observed events; bounded cohort and decision registers exported |
-| event_time_competitive_regions | partial | 4/262 participant-fixture regions; 2 fixtures have two known regions; see regional coverage statuses |
-| event_time_platforms | partial | 256/262 participant-fixture platforms; conflicts/unknowns retained |
+| event_time_competitive_regions | partial | 33/262 participant-fixture regions; 13 fixtures have compatible qualifying-region evidence; schemes remain separate |
+| event_time_platforms | available | 262/262 participant-fixture platforms; 6 use explicitly labeled indexed secondary evidence |
+| regional_comparison_input | available_subset | 13/131 fixtures usable by scheme; 10 cross-region fixtures; see match-pairs.csv and pair-coverage.csv |
 | RQ3_triad_simulations | available | 10 scopes; 1000 seeded fixture-outcome simulations each |
 | RQ5_player_removal | available | 10 scopes; static degree/betweenness and 100 random orders each |
 
@@ -193,11 +194,13 @@ Leading bridge players in the combined network (13 of 82 players are articulatio
 
 **Tekkz** has the highest betweenness in the combined network. Interpretation is limited by sampling: the network is mostly knockout brackets from a few events, so players who reach late rounds of several events (or who appear in two editions' events) connect otherwise separate brackets almost by construction. 7 of 9 edition networks are trees (one connected component with n - 1 played edges), as single-elimination brackets are; in a tree every player with more than one distinct opponent is an articulation point, so articulation status there mostly records bracket progression. High betweenness here means a player links the observed events; it does not establish that the player bridges real competitive communities. Removing Tekkz would cut 39 players off from the rest of the observed network, which reflects which events have been collected rather than a measured bridging skill.
 
-**Cross-region win rates.** Not computed: 4 fixture participants have a verified region (broad_event_eligibility_region), but no decisive fixture has two different verified regions. The unit is one fixture (series/tie); win rates use decisive fixtures only, with draws counted separately, and need at least 5 decisive fixtures per region or pair. Coverage by scope is in results/bridges/cross-region-coverage.csv.
+**Cross-region win rates.** 10 decisive cross-region fixtures have comparable sourced regions for both players (3 coding schemes, kept separate); 1 region win rate(s) and 0 region-pair win rate(s) reach the minimum of 5. 118 of 131 fixtures are excluded for an unknown region. These are small, selected samples, not estimates of regional strength. The unit is one fixture (series/tie); win rates use decisive fixtures only, with draws counted separately, and need at least 5 decisive fixtures per region or pair. A fixture is compared only when both players' regions use the same coding scheme; pairs and per-region records are kept separate by scheme, so equal labels from different schemes are never pooled. Coverage by scope is in results/bridges/cross-region-coverage.csv; pairs and records in cross-region-pairs.csv and cross-region-records.csv.
 
 Per-player betweenness for every scope is in results/bridges/betweenness.csv; scope summaries and statuses in summary.csv and status.csv.
 
 ![Bridge players](../results/figures/bridge-players.png)
+
+![Cross-region win rates](../results/figures/cross-region-win-rates.png)
 
 ## Event-scope sensitivity and random reference graphs
 
@@ -238,30 +241,29 @@ Historical fixture/earnings cutoff is 2026-11-06; metadata was reviewed retrospe
 
 The retained event cohort and alias/identity decisions are audited in `results/cohort-audit/` and `docs/cohort-audit.md`. Coverage is bounded and is not a census of competitive play. Candidate duplicate flags require source-level review rather than automatic deletion.
 
-| scope | field | participants | known | unknown | conflicts | known_fraction | distinct_values | distinct_schemes | status |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| combined | competitive_region | 262 | 4 | 258 | 0 | 0.0153 | 1 | 1 | single_observed_category |
-| combined | platform | 262 | 256 | 6 | 0 | 0.9771 | 4 | 0 | partial |
-| FC24 | competitive_region | 14 | 0 | 14 | 0 | 0.0000 | 0 | 0 | unavailable |
-| FC24 | platform | 14 | 14 | 0 | 0 | 1.0000 | 1 | 0 | single_observed_category |
-| FC25 | competitive_region | 22 | 0 | 22 | 0 | 0.0000 | 0 | 0 | unavailable |
-| FC25 | platform | 22 | 22 | 0 | 0 | 1.0000 | 1 | 0 | single_observed_category |
-| FC26 | competitive_region | 46 | 0 | 46 | 0 | 0.0000 | 0 | 0 | unavailable |
-| FC26 | platform | 46 | 46 | 0 | 0 | 1.0000 | 1 | 0 | single_observed_category |
-| FIFA18 | competitive_region | 4 | 0 | 4 | 0 | 0.0000 | 0 | 0 | unavailable |
-| FIFA18 | platform | 4 | 4 | 0 | 0 | 1.0000 | 2 | 0 | complete_observed_cohort |
-| FIFA19 | competitive_region | 4 | 0 | 4 | 0 | 0.0000 | 0 | 0 | unavailable |
-| FIFA19 | platform | 4 | 4 | 0 | 0 | 1.0000 | 2 | 0 | complete_observed_cohort |
-| FIFA20 | competitive_region | 14 | 0 | 14 | 0 | 0.0000 | 0 | 0 | unavailable |
-| FIFA20 | platform | 14 | 14 | 0 | 0 | 1.0000 | 3 | 0 | complete_observed_cohort |
-| FIFA21 | competitive_region | 142 | 0 | 142 | 0 | 0.0000 | 0 | 0 | unavailable |
-| FIFA21 | platform | 142 | 142 | 0 | 0 | 1.0000 | 3 | 0 | complete_observed_cohort |
-| FIFA22 | competitive_region | 10 | 4 | 6 | 0 | 0.4000 | 1 | 1 | single_observed_category |
-| FIFA22 | platform | 10 | 10 | 0 | 0 | 1.0000 | 1 | 0 | single_observed_category |
-| FIFA23 | competitive_region | 6 | 0 | 6 | 0 | 0.0000 | 0 | 0 | unavailable |
-| FIFA23 | platform | 6 | 0 | 6 | 0 | 0.0000 | 0 | 0 | unavailable |
+| scope | participants | known | unknown | distinct_values | distinct_schemes | status |
+| --- | --- | --- | --- | --- | --- | --- |
+| combined | 262 | 33 | 229 | 8 | 3 | mixed_region_schemes |
+| FC24 | 14 | 6 | 8 | 4 | 1 | partial |
+| FC25 | 22 | 14 | 8 | 4 | 1 | partial |
+| FC26 | 46 | 0 | 46 | 0 | 0 | unavailable |
+| FIFA18 | 4 | 0 | 4 | 0 | 0 | unavailable |
+| FIFA19 | 4 | 0 | 4 | 0 | 0 | unavailable |
+| FIFA20 | 14 | 0 | 14 | 0 | 0 | unavailable |
+| FIFA21 | 142 | 0 | 142 | 0 | 0 | unavailable |
+| FIFA22 | 10 | 10 | 0 | 3 | 1 | complete_observed_cohort |
+| FIFA23 | 6 | 3 | 3 | 2 | 1 | partial |
 
-Event-time participant records and conservative player-scope attributes are exported in `results/competitive-metadata/`. Nationality is never substituted for qualifying region; mixed, conflicting or unsourced values remain explicit. See `docs/competitive-metadata.md` for the coding scheme and sources.
+Competitive region denotes the relevant season's evidenced qualifying/registered division, not nationality, present residence or the domestic league that awarded a final seat. Direct season classifications and same-season-rule inferences are labeled separately. Broad event eligibility is a different field and never fills a missing qualifying region. The FIFA23 platform uses an explicitly labeled search-indexed secondary event listing; other platform observations retain their own provenance.
+
+| region_scheme | comparison_status | fixtures | within_region | cross_region |
+| --- | --- | --- | --- | --- |
+| ea_fcpro_registered_season_region_10_v1 | comparable_regions | 7 | 1 | 6 |
+| ea_fgs22_registered_qualifier_region_v1 | comparable_regions | 5 | 2 | 3 |
+| ea_fgs23_season_qualifying_region_v1 | comparable_regions | 1 | 0 | 1 |
+| unknown | unknown_region | 118 | unavailable | unavailable |
+
+Oriented match pairs, method flags, participant records and conservative player-scope attributes are exported in `results/competitive-metadata/`. Pair eligibility requires two known regions under the same scheme. Keep historical schemes separate and report the included subset; pooled attributes with mixed or partially unknown histories remain unavailable. These are inputs to RQ2/RQ4, not computed win rates or assortativity. See `docs/competitive-metadata.md` and `docs/metadata-evidence.md`.
 
 ## RQ3: triads under randomized fixture outcomes
 
@@ -297,7 +299,7 @@ Full scope curves, AUC summaries, removal audits and raw trajectories are in `re
 
 ## Remaining work
 
-The cohort audit, conservative event-time metadata handoff, RQ3 triad simulations and RQ5 removal experiments now run in the pipeline. Broader collection remains necessary for global conclusions. Competitive-region evidence remains limited; a country flag is not proof of a player's circuit region. Tournament-placement availability and limitations are recorded above. RQ4 bridge players and cross-region statuses are reported above; RQ2 pipeline/assortativity integration remains a separate teammate task. Approved bulk-access credentials and a verified LPDB schema remain external prerequisites for large-scale collection, not for reproducing the checked-in cohort.
+The cohort audit, event-time metadata handoff, RQ3 triad simulations and RQ5 removal experiments run in the pipeline. Regional coverage is partial; use the explicitly compatible fixture subsets and retain historical schemes separately. A country flag is not proof of a qualifying region. Tournament-placement availability and limitations are recorded above. The merged RQ4 bridge framework reports its own minimum-sample and mixed-scheme statuses; RQ2 pipeline/assortativity integration remains a separate teammate task. Broader collection and approved bulk access remain external work for global coverage, not prerequisites for reproducing this cohort.
 
 The frozen November 6 manuscript describes that earlier evidence snapshot. Current analysis notes include December 1 follow-up work; the project timeline records the distinction. Report/video preparation and the December 3 presentation remain separate deliverables. No submission or access application was sent.
 

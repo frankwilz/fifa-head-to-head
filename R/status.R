@@ -45,5 +45,5 @@ coverage_summary <- function(inputs,a,editions,placement=NULL,bridges=NULL) {
       "Selective official-event cohort; all editions represented does not imply complete coverage",
       "Offline approved-export path and earnings normalization work; no Liquipedia credential supplied",
       if(is.null(placement)) "No sourced placement table supplied" else paste0(placed_ok,"/",nrow(placed)," events have >=3 nonconstant matched pairs; ",sum(placement$coverage$matched_all)," matched player-event pairs (",sum(placement$coverage$matched_stated)," stated placements)"),
-      if(is.null(regions) || !nrow(regions)) "Bridge analysis not run" else paste0(regions$both_regions_known,"/",regions$fixtures," fixtures with sourced event-time regions for both players; ",regions$cross_region_decisive," decisive cross-region fixtures")),stringsAsFactors=FALSE)
+      if(is.null(regions) || !nrow(regions)) "Bridge analysis not run" else paste0(regions$same_region+regions$cross_region,"/",regions$fixtures," fixtures with comparable sourced event-time regions for both players (same scheme); ",regions$cross_region_decisive," decisive cross-region fixtures; win rates need ",regions$min_decisive," per region or pair within one scheme")),stringsAsFactors=FALSE)
 }

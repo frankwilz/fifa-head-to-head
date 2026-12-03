@@ -4,18 +4,24 @@ final_availability <- function(final, competitive, audit) {
   present <- function(x) !is.na(x) & nzchar(as.character(x))
   region <- present(p$competitive_region)
   platform <- present(p$platform)
-  pairs <- split(region, p$match_id)
-  both <- sum(vapply(pairs, function(x) length(x) == 2L && all(x), logical(1)))
+  pairs <- competitive$match_pairs
+  comparable <- pairs$comparison_status == "comparable_regions"
+  both <- sum(comparable)
+  cross <- sum(pairs$cross_region[comparable])
+  secondary_platform <- sum(grepl("indexed_secondary_source", p$platform_evidence_method, fixed=TRUE))
   data.frame(
     feature = c("bounded_cohort_audit", "event_time_competitive_regions",
-                "event_time_platforms", "RQ3_triad_simulations", "RQ5_player_removal"),
+                "event_time_platforms", "regional_comparison_input", "RQ3_triad_simulations", "RQ5_player_removal"),
     status = c("available", if (all(region)) "available" else if (any(region)) "partial" else "unavailable",
                if (all(platform)) "available" else if (any(platform)) "partial" else "unavailable",
-               "available", "available"),
+               if (both) "available_subset" else "insufficient_data", "available", "available"),
     evidence = c(paste0(nrow(audit$events), " observed events; bounded cohort and decision registers exported"),
       paste0(sum(region), "/", nrow(p), " participant-fixture regions; ", both,
-             " fixtures have two known regions; see regional coverage statuses"),
-      paste0(sum(platform), "/", nrow(p), " participant-fixture platforms; conflicts/unknowns retained"),
+             " fixtures have compatible qualifying-region evidence; schemes remain separate"),
+      paste0(sum(platform), "/", nrow(p), " participant-fixture platforms; ", secondary_platform,
+             " use explicitly labeled indexed secondary evidence"),
+      paste0(both, "/", nrow(pairs), " fixtures usable by scheme; ", cross,
+             " cross-region fixtures; see match-pairs.csv and pair-coverage.csv"),
       paste0(length(unique(final$triads$summary$scope)), " scopes; ",
              unique(final$triads$summary$replicates)[1], " seeded fixture-outcome simulations each"),
       paste0(length(unique(final$robustness$summary$scope)), " scopes; static degree/betweenness and ",
@@ -95,8 +101,12 @@ append_final_notes <- function(final, competitive, audit, config, report_path, c
       "; metadata was reviewed retrospectively through ", config$metadata_reviewed_at,
       ". Retrieval dates and event-validity dates are separate. This run does not change the frozen mid-project manuscript."), "",
     "The retained event cohort and alias/identity decisions are audited in `results/cohort-audit/` and `docs/cohort-audit.md`. Coverage is bounded and is not a census of competitive play. Candidate duplicate flags require source-level review rather than automatic deletion.", "",
-    markdown_table(competitive$coverage), "",
-    "Event-time participant records and conservative player-scope attributes are exported in `results/competitive-metadata/`. Nationality is never substituted for qualifying region; mixed, conflicting or unsourced values remain explicit. See `docs/competitive-metadata.md` for the coding scheme and sources.", "",
+    markdown_table(competitive$coverage[competitive$coverage$field == "competitive_region",
+      c("scope","participants","known","unknown","distinct_values","distinct_schemes","status")]), "",
+    "Competitive region denotes the relevant season's evidenced qualifying/registered division, not nationality, present residence or the domestic league that awarded a final seat. Direct season classifications and same-season-rule inferences are labeled separately. Broad event eligibility is a different field and never fills a missing qualifying region. The FIFA23 platform uses an explicitly labeled search-indexed secondary event listing; other platform observations retain their own provenance.", "",
+    markdown_table(competitive$pair_coverage[competitive$pair_coverage$scope == "combined" & competitive$pair_coverage$fixtures > 0,
+      c("region_scheme","comparison_status","fixtures","within_region","cross_region")]), "",
+    "Oriented match pairs, method flags, participant records and conservative player-scope attributes are exported in `results/competitive-metadata/`. Pair eligibility requires two known regions under the same scheme. Keep historical schemes separate and report the included subset; pooled attributes with mixed or partially unknown histories remain unavailable. These are inputs to RQ2/RQ4, not computed win rates or assortativity. See `docs/competitive-metadata.md` and `docs/metadata-evidence.md`.", "",
     "## RQ3: triads under randomized fixture outcomes", "",
     paste0("Each of the ", length(unique(t$scope)), " combined/edition scopes uses ",
       config$triad_replicates, " seeded simulations. Each decisive observed series gets an independent fair winner; the opponent schedule, repeated meetings and draw-only participation stay fixed. Win arcs are rebuilt loser → winner and then aggregated. Induced directed triads use binary arc presence, retaining reciprocal arcs."), "",

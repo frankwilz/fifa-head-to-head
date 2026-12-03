@@ -72,7 +72,7 @@ cr <- bridges_cross_region("FC24", fx, bridges_participant_regions(participants_
 # Cross-region: A-C (EU win), A-D (NA win), B-C (EU win), A-D (EU win), B-D draw.
 # Same region: C-D, A-B. Unknown: E-A (E has no region).
 assert_true(with(cr$coverage, fixtures == 8L && both_regions_known == 7L && same_region == 2L && cross_region == 5L &&
-  cross_region_decisive == 4L && cross_region_draws == 1L && region_unknown_excluded == 1L &&
+  cross_region_decisive == 4L && cross_region_draws == 1L && region_unknown_excluded == 1L && scheme_mismatch_excluded == 0L &&
   participants_with_region == 15L && region_scheme == "test_scheme" && status == "computed"),
   "Cross-region coverage counts are wrong.")
 assert_true(with(cr$pairs, region_a == "EU" && region_b == "NA" && fixtures == 5L && draws == 1L && decisive == 4L &&
@@ -88,12 +88,43 @@ moved$competitive_region[moved$match_id == "m2" & moved$player_id == "A"] <- "NA
 mv <- bridges_cross_region("x", two, bridges_participant_regions(moved))$coverage
 assert_true(mv$cross_region == 1L && mv$same_region == 1L, "Regions must be matched by fixture.")
 
-# Regions coded under different schemes are not comparable.
+# Regions coded under different schemes are not comparable. Comparability is
+# decided per fixture: C's fixtures (A-C, B-C, C-D) are excluded, the rest stay.
 mixed <- participants_for(fx, region_of)
 mixed$region_scheme[mixed$player_id == "C"] <- "other_scheme"
 mx <- bridges_cross_region("x", fx, bridges_participant_regions(mixed), min_decisive = 3L)
-assert_true(mx$coverage$status == "mixed_region_schemes" && mx$coverage$cross_region == 0L && nrow(mx$pairs) == 0L &&
-            mx$coverage$region_scheme == "other_scheme|test_scheme", "Mixed schemes must not be compared.")
+assert_true(with(mx$coverage, scheme_mismatch_excluded == 3L && same_region == 1L && cross_region == 3L &&
+            cross_region_decisive == 2L && status == "insufficient_decisive_fixtures" &&
+            same_region + cross_region + scheme_mismatch_excluded + region_unknown_excluded == fixtures &&
+            region_scheme == "other_scheme|test_scheme"), "Mismatched-scheme fixtures must be excluded one by one.")
+assert_true(nrow(mx$pairs) == 1L && mx$pairs$region_scheme == "test_scheme" && mx$pairs$decisive == 2L &&
+            mx$pairs$wins_a == 1L && all(mx$records$region_scheme == "test_scheme"), "Comparable fixtures must still be aggregated.")
+# When no fixture has two regions under one scheme, the scope says so.
+split_scheme <- participants_for(fx, region_of)
+split_scheme$region_scheme[split_scheme$player_id %in% c("C", "D")] <- "other_scheme"
+split_scheme$region_scheme[split_scheme$player_id %in% c("B")] <- "third_scheme"
+sp <- bridges_cross_region("x", fx[fx$match_id != "m4", ], bridges_participant_regions(split_scheme))
+assert_true(sp$coverage$status == "mixed_region_schemes" && nrow(sp$pairs) == 0L, "All-mismatched status is wrong.")
+
+# A scope spanning two schemes (like `combined`) is stratified: identical labels
+# under different schemes are never pooled, and decisive fixtures are not summed
+# across schemes to reach the minimum.
+strat <- participants_for(fx, region_of)
+strat$region_scheme[!is.na(strat$competitive_region) & !strat$match_id %in% c("m1", "m2", "m3", "m4")] <- "s2"
+strat$region_scheme[!is.na(strat$competitive_region) & strat$match_id %in% c("m1", "m2", "m3", "m4")] <- "s1"
+st <- bridges_cross_region("combined", fx, bridges_participant_regions(strat), min_decisive = 3L)
+# s1: A-C (EU), A-D (NA), B-C (EU) cross; C-D same. s2: A-D (EU) and B-D draw cross; A-B same.
+assert_true(with(st$coverage, same_region == 2L && cross_region == 5L && cross_region_decisive == 4L &&
+            scheme_mismatch_excluded == 0L && region_scheme == "s1|s2" && status == "computed"), "Stratified coverage is wrong.")
+p1 <- st$pairs[st$pairs$region_scheme == "s1", ]; p2 <- st$pairs[st$pairs$region_scheme == "s2", ]
+assert_true(nrow(st$pairs) == 2L && p1$decisive == 3L && p1$wins_a == 2L && abs(p1$win_rate_a - 2 / 3) < 1e-12 &&
+            p2$fixtures == 2L && p2$draws == 1L && p2$decisive == 1L && is.na(p2$win_rate_a) &&
+            p2$status == "insufficient_decisive_fixtures", "Pairs must be kept separate by scheme.")
+assert_true(nrow(st$records) == 4L && all(st$records$status[st$records$region_scheme == "s2"] == "insufficient_decisive_fixtures"),
+            "Per-region records must be kept separate by scheme.")
+pooled <- bridges_cross_region("combined", fx, bridges_participant_regions(strat), min_decisive = 4L)
+assert_true(pooled$coverage$cross_region_decisive == 4L && pooled$coverage$status == "insufficient_decisive_fixtures" &&
+            !any(pooled$records$status == "computed"), "Decisive fixtures must not be pooled across schemes.")
 
 # Below the minimum, rates are withheld with a status.
 few <- bridges_cross_region("x", fx, bridges_participant_regions(participants_for(fx, region_of)), min_decisive = 5L)

@@ -1,3 +1,3 @@
 "part","status"
 "betweenness","10/10 scopes have computed betweenness."
-"cross_region","Not computed: 4 fixture participants have a verified region (broad_event_eligibility_region), but no decisive fixture has two different verified regions."
+"cross_region","10 decisive cross-region fixtures have comparable sourced regions for both players (3 coding schemes, kept separate); 1 region win rate(s) and 0 region-pair win rate(s) reach the minimum of 5. 118 of 131 fixtures are excluded for an unknown region. These are small, selected samples, not estimates of regional strength."

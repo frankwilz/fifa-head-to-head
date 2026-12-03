@@ -86,17 +86,19 @@ bridges_betweenness <- function(scope, played) {
 # counted and reported but enter neither numerator nor denominator. A fixture
 # is cross-region when both participants have a verified region under the same
 # coding scheme and the regions differ; fixtures with either region unknown
-# are excluded and counted. Regions from different schemes are not comparable,
-# so a scope mixing schemes reports a status instead of rates.
+# are excluded and counted. Regions from different schemes are not comparable:
+# comparability is decided fixture by fixture, and pairs and per-region records
+# are keyed by scheme, so a scope spanning several schemes is stratified rather
+# than pooled (equal labels under two schemes stay separate) or dropped.
 
 bridges_empty_region_pairs <- function() {
-  data.frame(scope = character(), region_a = character(), region_b = character(), fixtures = integer(),
+  data.frame(scope = character(), region_scheme = character(), region_a = character(), region_b = character(), fixtures = integer(),
     draws = integer(), decisive = integer(), wins_a = integer(), wins_b = integer(),
     win_rate_a = numeric(), status = character(), stringsAsFactors = FALSE)
 }
 
 bridges_empty_region_records <- function() {
-  data.frame(scope = character(), region = character(), cross_region_fixtures = integer(),
+  data.frame(scope = character(), region_scheme = character(), region = character(), cross_region_fixtures = integer(),
     draws = integer(), decisive = integer(), wins = integer(), losses = integer(),
     win_rate = numeric(), status = character(), stringsAsFactors = FALSE)
 }
@@ -127,44 +129,52 @@ bridges_cross_region <- function(scope, matches, regions, min_decisive = 5L) {
   s1 <- lookup(matches$player1_id, "region_scheme"); s2 <- lookup(matches$player2_id, "region_scheme")
   schemes <- sort(unique(c(s1[!is.na(r1)], s2[!is.na(r2)])))
   schemes <- schemes[!is.na(schemes)]
-  mixed <- length(schemes) > 1L
   known <- !is.na(r1) & !is.na(r2)
-  cross <- known & r1 != r2 & !mixed
+  comparable <- known & !is.na(s1) & !is.na(s2) & s1 == s2
+  cross <- comparable & r1 != r2
+  status_for <- function(decisive) ifelse(decisive >= min_decisive, "computed", "insufficient_decisive_fixtures")
+  pairs <- bridges_empty_region_pairs(); records <- bridges_empty_region_records()
+  if (any(cross)) {
+    x <- data.frame(scheme = s1[cross], r1 = r1[cross], r2 = r2[cross], draw = draw[cross],
+      winner_region = ifelse(draw[cross], NA_character_,
+        ifelse(matches$winner_id[cross] == matches$player1_id[cross], r1[cross], r2[cross])),
+      stringsAsFactors = FALSE)
+    x$a <- pmin(x$r1, x$r2); x$b <- pmax(x$r1, x$r2)
+    pair_key <- paste(x$scheme, x$a, x$b, sep = "\r")
+    for (key in sort(unique(pair_key))) {
+      y <- x[pair_key == key, , drop = FALSE]
+      decisive <- sum(!y$draw); wins_a <- sum(y$winner_region == y$a[1], na.rm = TRUE)
+      pairs <- rbind(pairs, data.frame(scope = scope, region_scheme = y$scheme[1], region_a = y$a[1], region_b = y$b[1],
+        fixtures = nrow(y), draws = sum(y$draw), decisive = decisive, wins_a = wins_a, wins_b = decisive - wins_a,
+        win_rate_a = if (decisive >= min_decisive) wins_a / decisive else NA_real_,
+        status = status_for(decisive), stringsAsFactors = FALSE))
+    }
+    for (scheme in sort(unique(x$scheme))) {
+      z <- x[x$scheme == scheme, , drop = FALSE]
+      for (region in sort(unique(c(z$r1, z$r2)))) {
+        y <- z[z$r1 == region | z$r2 == region, , drop = FALSE]
+        decisive <- sum(!y$draw); wins <- sum(y$winner_region == region, na.rm = TRUE)
+        records <- rbind(records, data.frame(scope = scope, region_scheme = scheme, region = region,
+          cross_region_fixtures = nrow(y), draws = sum(y$draw), decisive = decisive, wins = wins, losses = decisive - wins,
+          win_rate = if (decisive >= min_decisive) wins / decisive else NA_real_,
+          status = status_for(decisive), stringsAsFactors = FALSE))
+      }
+    }
+  }
+  # The scope is "computed" only when some region or region pair reaches the
+  # minimum on its own; decisive fixtures are never pooled across schemes.
   status <- if (!any(!is.na(c(r1, r2)))) "unavailable_no_sourced_regions"
-    else if (mixed) "mixed_region_schemes"
+    else if (!any(comparable) && any(known)) "mixed_region_schemes"
     else if (!sum(cross & !draw)) "no_decisive_cross_region_fixtures"
-    else if (sum(cross & !draw) < min_decisive) "insufficient_decisive_fixtures"
-    else "computed"
+    else if (any(c(pairs$status, records$status) == "computed")) "computed"
+    else "insufficient_decisive_fixtures"
   coverage <- data.frame(scope = scope, fixtures = nrow(matches),
     participants_with_region = sum(!is.na(c(r1, r2))), both_regions_known = sum(known),
-    same_region = sum(known & r1 == r2), cross_region = sum(cross),
+    same_region = sum(comparable & r1 == r2), cross_region = sum(cross),
     cross_region_decisive = sum(cross & !draw), cross_region_draws = sum(cross & draw),
-    region_unknown_excluded = sum(!known), region_scheme = if (length(schemes)) paste(schemes, collapse = "|") else NA_character_,
+    region_unknown_excluded = sum(!known), scheme_mismatch_excluded = sum(known & !comparable),
+    region_scheme = if (length(schemes)) paste(schemes, collapse = "|") else NA_character_,
     min_decisive = as.integer(min_decisive), status = status, stringsAsFactors = FALSE)
-  pairs <- bridges_empty_region_pairs(); records <- bridges_empty_region_records()
-  if (!any(cross)) return(list(coverage = coverage, pairs = pairs, records = records))
-  x <- data.frame(r1 = r1[cross], r2 = r2[cross], draw = draw[cross],
-    winner_region = ifelse(draw[cross], NA_character_,
-      ifelse(matches$winner_id[cross] == matches$player1_id[cross], r1[cross], r2[cross])),
-    stringsAsFactors = FALSE)
-  x$a <- pmin(x$r1, x$r2); x$b <- pmax(x$r1, x$r2)
-  status_for <- function(decisive) ifelse(decisive >= min_decisive, "computed", "insufficient_decisive_fixtures")
-  for (key in sort(unique(paste(x$a, x$b, sep = "\r")))) {
-    y <- x[paste(x$a, x$b, sep = "\r") == key, , drop = FALSE]
-    decisive <- sum(!y$draw); wins_a <- sum(y$winner_region == y$a[1], na.rm = TRUE)
-    pairs <- rbind(pairs, data.frame(scope = scope, region_a = y$a[1], region_b = y$b[1], fixtures = nrow(y),
-      draws = sum(y$draw), decisive = decisive, wins_a = wins_a, wins_b = decisive - wins_a,
-      win_rate_a = if (decisive >= min_decisive) wins_a / decisive else NA_real_,
-      status = status_for(decisive), stringsAsFactors = FALSE))
-  }
-  for (region in sort(unique(c(x$r1, x$r2)))) {
-    y <- x[x$r1 == region | x$r2 == region, , drop = FALSE]
-    decisive <- sum(!y$draw); wins <- sum(y$winner_region == region, na.rm = TRUE)
-    records <- rbind(records, data.frame(scope = scope, region = region, cross_region_fixtures = nrow(y),
-      draws = sum(y$draw), decisive = decisive, wins = wins, losses = decisive - wins,
-      win_rate = if (decisive >= min_decisive) wins / decisive else NA_real_,
-      status = status_for(decisive), stringsAsFactors = FALSE))
-  }
   rownames(pairs) <- NULL; rownames(records) <- NULL
   list(coverage = coverage, pairs = pairs, records = records)
 }
@@ -193,14 +203,22 @@ bridge_analysis <- function(a, matches, participants = NULL, min_decisive = 5L) 
 bridges_status <- function(bridges) {
   combined <- bridges$coverage[bridges$coverage$scope == "combined", , drop = FALSE]
   computed <- bridges$summary$status == "computed"
+  n_schemes <- if (nrow(combined) && !is.na(combined$region_scheme)) length(strsplit(combined$region_scheme, "|", fixed = TRUE)[[1]]) else 0L
+  scheme_note <- if (n_schemes > 1L) paste0(" (", n_schemes, " coding schemes, kept separate)") else ""
+  computed_records <- bridges$records$scope == "combined" & bridges$records$status == "computed"
+  computed_pairs <- bridges$pairs$scope == "combined" & bridges$pairs$status == "computed"
   c(betweenness = paste0(sum(computed), "/", nrow(bridges$summary), " scopes have computed betweenness",
       if (all(computed)) "." else "; the others report an explicit status in summary.csv."),
     cross_region = if (!nrow(combined)) "No analysed scopes." else switch(combined$status,
       unavailable_no_sourced_regions = "Unavailable: no verified event-time competitive regions are available for these fixtures (#20), and country flags are not used as a substitute.",
-      mixed_region_schemes = paste0("Not computed: verified regions use more than one coding scheme (", combined$region_scheme, "), so they are not comparable."),
-      no_decisive_cross_region_fixtures = paste0("Not computed: ", combined$participants_with_region, " fixture participants have a verified region (", combined$region_scheme, "), but no decisive fixture has two different verified regions."),
-      insufficient_decisive_fixtures = paste0("Only ", combined$cross_region_decisive, " decisive cross-region fixtures have sourced regions for both players (minimum ", combined$min_decisive, ")."),
-      paste0(combined$cross_region_decisive, " decisive cross-region fixtures with sourced event-time regions; ", combined$region_unknown_excluded, " of ", combined$fixtures, " fixtures excluded for unknown region.")))
+      mixed_region_schemes = paste0("Not computed: every fixture with two verified regions pairs different coding schemes (", combined$region_scheme, "), which are not comparable."),
+      no_decisive_cross_region_fixtures = paste0("Not computed: ", combined$participants_with_region, " fixture participants have a verified region (", combined$region_scheme, "), but no decisive fixture has two different verified regions under one scheme."),
+      insufficient_decisive_fixtures = paste0("Not computed: ", combined$cross_region_decisive, " decisive cross-region fixtures have comparable sourced regions for both players", scheme_note, ", but no region or region pair reaches the minimum of ", combined$min_decisive, " on its own."),
+      paste0(combined$cross_region_decisive, " decisive cross-region fixtures have comparable sourced regions for both players", scheme_note, "; ",
+        sum(computed_records), " region win rate(s) and ", sum(computed_pairs), " region-pair win rate(s) reach the minimum of ", combined$min_decisive, ". ",
+        combined$region_unknown_excluded, " of ", combined$fixtures, " fixtures are excluded for an unknown region",
+        if (combined$scheme_mismatch_excluded) paste0(" and ", combined$scheme_mismatch_excluded, " for mismatched schemes") else "",
+        ". These are small, selected samples, not estimates of regional strength.")))
 }
 
 write_bridge_figure <- function(a, bridges, output_dir, top_n = 10L) {
@@ -247,10 +265,13 @@ write_cross_region_figure <- function(bridges, output_dir) {
   dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
   png(path, width = 1500, height = 1000, res = 160); on.exit(dev.off())
   par(mar = c(5, 9, 5, 2))
-  barplot(rev(rows$win_rate), names.arg = rev(rows$region), horiz = TRUE, las = 1, xlim = c(0, 1),
+  labels <- paste0(rows$region, " (", rows$wins, "-", rows$losses, ")")
+  if (length(unique(rows$region_scheme)) > 1L) labels <- paste0(labels, "\n", rows$region_scheme)
+  barplot(rev(rows$win_rate), names.arg = rev(labels), horiz = TRUE, las = 1, xlim = c(0, 1),
     col = "#147d92", border = NA, xlab = "Win rate in decisive cross-region fixtures",
     main = "Cross-region win rates (combined scope)")
   abline(v = .5, lty = 2, col = "#93a6b2")
-  mtext("Sourced event-time regions; draws excluded from rates; regions below the fixture minimum omitted", side = 3, line = .4, cex = .8)
+  mtext(paste0("Sourced event-time regions, ", if (length(unique(rows$region_scheme)) == 1L) rows$region_scheme[1] else "compared within each coding scheme",
+    "; draws excluded; regions below the fixture minimum omitted"), side = 3, line = .4, cex = .8)
   invisible(path)
 }

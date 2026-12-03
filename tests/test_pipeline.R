@@ -12,7 +12,9 @@ stopifnot(metrics$matches[metrics$scope=="combined"]==nrow(raw),
 triads <- read.csv(file.path(first,"results/triads/summary.csv"))
 simulations <- read.csv(file.path(first,"results/triads/simulations.csv"))
 robustness <- read.csv(file.path(first,"results/robustness/summary.csv"))
-participants <- read.csv(file.path(first,"results/competitive-metadata/participants.csv"))
+participants <- read.csv(file.path(first,"results/competitive-metadata/participants.csv"),na.strings=c("","NA"))
+pairs <- read.csv(file.path(first,"results/competitive-metadata/match-pairs.csv"),na.strings=c("","NA"))
+pair_coverage <- read.csv(file.path(first,"results/competitive-metadata/pair-coverage.csv"),na.strings=c("","NA"))
 stopifnot(setequal(unique(triads$scope), metrics$scope),
           all(triads$replicates == 1000L),
           nrow(simulations) == nrow(metrics) * 1000L,
@@ -22,6 +24,20 @@ stopifnot(setequal(unique(triads$scope), metrics$scope),
           !anyDuplicated(paste(participants$match_id, participants$player_id)),
           file.exists(file.path(first,"results/figures/triads-observed-vs-null.png")),
           file.exists(file.path(first,"results/figures/robustness-removal.png")))
+# Source-backed public handoff: metadata never changes fixtures or invents a
+# qualifying region from broad event eligibility/nationality.
+stopifnot(nrow(pairs) == nrow(raw), !anyDuplicated(pairs$match_id),
+          identical(pairs$player1_id, raw$player1_id[match(pairs$match_id,raw$match_id)]),
+          identical(pairs$player2_id, raw$player2_id[match(pairs$match_id,raw$match_id)]),
+          all(!is.na(participants$platform)),
+          sum(participants$platform_evidence_method == "indexed_secondary_source") == 6L,
+          sum(!is.na(participants$competitive_region)) == 33L,
+          sum(pairs$comparison_status == "comparable_regions") == 13L,
+          sum(pair_coverage$fixtures[pair_coverage$scope == "combined"]) == nrow(raw))
+fc24_jafonso <- participants$game_edition == "FC24" & participants$player_id == "player_jafonso"
+stopifnot(all(participants$competitive_region[fc24_jafonso] == "Europe West"),
+          all(participants$region_evidence_method[fc24_jafonso] == "season_rule_inference"),
+          all(pairs$comparison_status[pairs$game_edition == "FIFA22"] == "comparable_regions"))
 for (scope in metrics$scope) {
   for (kind in c("win","played")) {
     graph <- igraph::read_graph(file.path(first,"results/graphs",paste0(scope,"-",kind,".graphml")),format="graphml")
@@ -44,7 +60,13 @@ betweenness <- read.csv(file.path(bridge_dir,"betweenness.csv"))
 stopifnot(identical(bridge_summary$scope,metrics$scope), identical(bridge_summary$nodes,metrics$nodes),
           nrow(betweenness)==sum(metrics$nodes), all(betweenness$betweenness_normalized>=0 & betweenness$betweenness_normalized<=1,na.rm=TRUE))
 region_coverage <- read.csv(file.path(bridge_dir,"cross-region-coverage.csv"))
-stopifnot(identical(region_coverage$fixtures,metrics$matches))
+stopifnot(identical(region_coverage$fixtures,metrics$matches),
+          identical(with(region_coverage,same_region+cross_region+scheme_mismatch_excluded+region_unknown_excluded),region_coverage$fixtures))
+# The combined scope counts the same comparable fixtures as the editions, by scheme.
+region_records <- read.csv(file.path(bridge_dir,"cross-region-pairs.csv"))
+editions_only <- region_coverage[region_coverage$scope!="combined",]
+stopifnot(region_coverage$cross_region[region_coverage$scope=="combined"]==sum(editions_only$cross_region),
+          sum(region_records$fixtures[region_records$scope=="combined"])==region_coverage$cross_region[region_coverage$scope=="combined"])
 files <- list.files(first,recursive=TRUE)
 stopifnot(identical(files,list.files(second,recursive=TRUE)))
 one <- unname(tools::md5sum(file.path(first,files)))

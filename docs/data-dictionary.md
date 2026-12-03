@@ -36,10 +36,19 @@ attribute. This handoff is intended for RQ2/RQ4; it does not itself implement
 those comparisons. Missing values are never converted to a country-derived
 region.
 
+`competitive_region` is the relevant season's evidenced qualifying/registered
+division. Broad `event_eligibility_region` is separate. Evidence methods
+distinguish direct source classifications, explicit same-season-rule inference
+and the limited search-indexed secondary platform source. The exact historical
+schemes and source decisions are in [metadata-evidence.md](metadata-evidence.md).
+`match-pairs.csv` retains player1/player2 orientation and declares regional
+compatibility; `pair-coverage.csv` stratifies counts by scope and scheme. These
+tables supply the usable subset without fabricating an RQ2/RQ4 result.
+
 `cohort_inventory.csv` and `cohort_decisions.csv` describe the current public
 cohort only. Event completeness requires an explicit whole-number expected
 count and source. Repeated-pair decisions identify exact match IDs, preserving
 real rematches. Historical-cutoff subsets and custom inputs do not inherit
 full-cohort completeness claims. See [cohort-audit.md](cohort-audit.md).
 
-RQ4 cross-region win rates read the `competitive_region`, `region_status` and `region_scheme` columns of that participant output, matched by `(match_id, player_id)`. A fixture counts only when both participants have a verified region under the same scheme; mixed schemes in a scope produce an explicit `mixed_region_schemes` status. Without verified regions the pipeline exports `unavailable_no_sourced_regions`.
+RQ4 cross-region win rates read the `competitive_region`, `region_status` and `region_scheme` columns of that participant output, matched by `(match_id, player_id)`. A fixture counts only when both participants have a verified region under the same scheme; fixtures whose two regions use different schemes are counted in `scheme_mismatch_excluded`. Pairs and per-region records carry a `region_scheme` column, so a scope spanning several schemes (such as `combined`) is stratified by scheme rather than pooled. A scope status is `computed` only when some region or region pair reaches the minimum within one scheme; `mixed_region_schemes` means every fixture with two known regions pairs different schemes. Without verified regions the pipeline exports `unavailable_no_sourced_regions`.
