@@ -27,6 +27,8 @@ Read the [mid-project report](reports/mid-project-report.md), [metrics](results/
 - Weighted PageRank, wins and correctly scoped earnings rank comparisons, with explicit missing-data statuses and ties handled consistently.
 - Seeded G(n,m) reference networks and an executed world/major-versus-domestic sensitivity run, using documented research event-scope categories.
 - Directed induced triads and explicitly directed two-path closure against 1,000 seeded, fair-outcome simulations per scope; repeats and draw-only participants are preserved. [Method](docs/triads.md), [results](results/triads/summary.csv).
+- Seeded Louvain communities per scope against 200 degree-preserving rewirings, country and event-time region assortativity, and community agreement with country, region and platform, with explicit sample-size statuses. [Method](docs/communities.md), [results](results/communities/summary.csv).
+- Bridge players by normalized betweenness and articulation points, and cross-region win rates from sourced event-time regions, kept separate by coding scheme. [Results](results/bridges/summary.csv).
 - Static degree/betweenness removal and 100 seeded random orders per scope, with original-cohort component normalization, uncertainty ranges, AUC and removal audits. [Method](docs/robustness.md), [results](results/robustness/summary.csv).
 - A bounded event/identity audit and event-time participant metadata handoff with explicit missing/conflict/scheme statuses. These do not infer qualifying regions from nationality.
 - Attributed public records and a generated mid-project report. Test fixtures are separate from empirical data.

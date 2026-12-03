@@ -67,6 +67,23 @@ region_records <- read.csv(file.path(bridge_dir,"cross-region-pairs.csv"))
 editions_only <- region_coverage[region_coverage$scope!="combined",]
 stopifnot(region_coverage$cross_region[region_coverage$scope=="combined"]==sum(editions_only$cross_region),
           sum(region_records$fixtures[region_records$scope=="combined"])==region_coverage$cross_region[region_coverage$scope=="combined"])
+# RQ2: every analysed scope and player, communities numbered by size, and
+# region comparisons that use exactly the metadata's comparable fixtures.
+community_dir <- file.path(first,"results/communities")
+stopifnot(all(file.exists(file.path(community_dir,c("membership.csv","summary.csv","profiles.csv","assortativity.csv","attribute-comparison.csv","settings.csv")))),
+          file.exists(file.path(first,"results/figures/communities.png")))
+membership <- read.csv(file.path(community_dir,"membership.csv"),na.strings=c("","NA"))
+community_summary <- read.csv(file.path(community_dir,"summary.csv"),na.strings=c("","NA"))
+assortativity <- read.csv(file.path(community_dir,"assortativity.csv"),na.strings=c("","NA"))
+stopifnot(identical(community_summary$scope,metrics$scope), identical(community_summary$nodes,metrics$nodes),
+          identical(community_summary$fixtures,metrics$matches), nrow(membership)==sum(metrics$nodes),
+          !anyDuplicated(paste(membership$scope,membership$player_id)),
+          all(vapply(split(membership,membership$scope),function(d) all(diff(d$community_size[order(d$community)])<=0),logical(1))),
+          all(community_summary$p_upper>0 & community_summary$p_upper<=1,na.rm=TRUE),
+          !any(assortativity$attribute=="platform"))
+region_rows <- assortativity[assortativity$scope=="combined" & assortativity$attribute=="competitive_region",]
+comparable <- pair_coverage[pair_coverage$scope=="combined" & pair_coverage$comparison_status=="comparable_regions" & !is.na(pair_coverage$region_scheme),]
+stopifnot(identical(region_rows$comparable_fixtures[match(comparable$region_scheme,region_rows$scheme)],comparable$fixtures))
 files <- list.files(first,recursive=TRUE)
 stopifnot(identical(files,list.files(second,recursive=TRUE)))
 one <- unname(tools::md5sum(file.path(first,files)))

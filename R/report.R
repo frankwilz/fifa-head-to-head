@@ -30,6 +30,80 @@ placement_notes <- function(placement) {
     "![Event PageRank and tournament placement](../results/figures/pagerank-vs-placement.png)", "")
 }
 
+community_notes <- function(x) {
+  heading <- c("## RQ2: communities and attribute assortativity", "")
+  if (is.null(x)) return(c(heading, "Community analysis was not run.", ""))
+  fmt <- function(v, d = 3) ifelse(is.finite(v), format(round(v, d), nsmall = d, trim = TRUE), "unavailable")
+  pct <- function(v) ifelse(is.finite(v), paste0(round(100 * v), "%"), "unavailable")
+  st <- x$settings; s <- x$summary; c0 <- s[s$scope == "combined", , drop = FALSE]
+  prof <- x$profiles[x$profiles$scope == "combined", , drop = FALSE]
+  a <- x$assortativity; cmp <- x$attribute_comparison
+  above <- s$scope[s$scope != "combined" & s$null_status == "computed" & s$p_upper <= .05]
+  tested <- sum(s$scope != "combined" & s$null_status == "computed")
+  rest <- which(s$scope != "combined" & s$null_status == "computed" & !s$scope %in% above)
+  forest <- s$played_edges[rest] == s$nodes[rest] - s$components[rest]
+  biggest <- s[s$scope != "combined", , drop = FALSE]; biggest <- biggest[which.max(biggest$fixtures), , drop = FALSE]
+  events <- table(prof$dominant_event[prof$size > 1])
+  top_event <- if (length(events)) names(events)[which.max(events)] else NA_character_
+  ca <- a[a$scope == "combined" & a$attribute == "country", , drop = FALSE]
+  cp <- cmp[cmp$scope == "combined" & cmp$attribute == "platform", , drop = FALSE]
+  cc <- cmp[cmp$scope == "combined" & cmp$attribute == "country", , drop = FALSE]
+  region_counts <- a[a$attribute == "competitive_region" & a$scope == "combined" & !is.na(a$scheme), c("scheme", "comparable_fixtures"), drop = FALSE]
+  region_text <- if (any(a$attribute == "competitive_region" & a$status == "computed") ||
+                     any(cmp$attribute == "competitive_region" & cmp$status == "computed"))
+    "At least one region comparison reaches its minimum within a single scheme; the tables above give each scope and scheme with its status."
+  else if (!sum(region_counts$comparable_fixtures))
+    "Competitive regions cannot be compared: no fixture has two sourced regions under one scheme. The statuses report this instead of substituting country for region."
+  else paste0("Competitive regions cannot be compared yet: in the combined scope the comparable region fixtures are ",
+    paste0(region_counts$comparable_fixtures, " (", region_counts$scheme, ")", collapse = ", "),
+    ", all below the minimum of ", st$min_fixtures, ", and no scope has ", st$min_players,
+    " players with a consistent region under one scheme. The statuses report this instead of substituting country for region.")
+  structure <- if (nrow(c0) && c0$null_status == "computed") paste0(
+    "In the combined network Louvain finds **", c0$communities, " communities** (largest ", c0$largest_community, " players) with modularity **",
+    fmt(c0$modularity), "**, against a rewiring mean of ", fmt(c0$null_modularity_mean), " (97.5% quantile ", fmt(c0$null_modularity_q975),
+    "; p_upper = ", fmt(c0$p_upper), "). ", pct(c0$within_community_fixture_fraction), " of fixtures fall inside a community, and ",
+    pct(c0$dominant_event_share_within), " of those internal fixtures come from the community's single most common event",
+    if (!is.na(top_event)) paste0("; ", events[[top_event]], " of the ", nrow(prof), " communities are dominated by `", top_event, "`") else "",
+    ". The detected structure therefore largely recovers which events and event stages were collected, not a community structure of the professional scene. ",
+    length(above), " of ", tested, " edition networks are more modular than their rewirings at p <= 0.05",
+    if (length(above)) paste0(" (", paste(above, collapse = ", "), ")") else "",
+    if (length(rest)) paste0("; ", if (all(forest)) paste0("all ", length(rest), " others") else paste0(sum(forest), " of the other ", length(rest)), " are forests (trees, as single-elimination brackets are), where Louvain cuts the bracket into sections that random graphs with the same degrees reproduce") else "",
+    ".") else
+    "The combined network is too small for the rewiring comparison."
+  country <- if (nrow(ca) && ca$status[1] == "computed") paste0(
+    "Country assortativity in the combined network is **r = ", fmt(ca$assortativity[1]), "** over ", ca$comparable_fixtures[1], " of ", ca$fixtures[1],
+    " fixtures with both countries known: same-country meetings are ", pct(ca$within_fraction[1]), " of those fixtures against ",
+    pct(ca$expected_within_fraction[1]), " expected from the country mix alone (permutation p_upper = ", fmt(ca$p_upper[1]),
+    "). That is weak same-country mixing: ", ca$within_fixtures_regional_tier[1], " of the ", ca$within_fixtures[1],
+    " same-country fixtures come from domestic (regional-tier) events. It is one of several unadjusted tests.") else
+    paste0("Country assortativity in the combined network has status `", ca$status[1], "`.")
+  platform <- if (nrow(cp) && cp$status[1] == "computed") paste0(
+    "Community membership agrees with platform (ARI ", fmt(cp$adjusted_rand[1]), ", NMI ", fmt(cp$nmi[1]), ", permutation p_upper = ", fmt(cp$p_upper[1]),
+    ", ", cp$players_with_attribute[1], " players with one platform across their fixtures). This follows from the data design: every event, or platform division within an event, is played on one platform, so it is not evidence of platform-based communities.") else ""
+  community_country <- if (nrow(cc) && cc$status[1] == "computed") paste0(
+    " Agreement with country is ", if (cc$p_upper[1] <= .05) "above" else "not distinguishable from", " chance (ARI ", fmt(cc$adjusted_rand[1]),
+    ", NMI ", fmt(cc$nmi[1]), ", p_upper = ", fmt(cc$p_upper[1]), "; NMI is inflated by the many small country groups).") else ""
+  c(heading,
+    paste0("Communities are found with Louvain on the undirected played network, weighted by fixtures, with fixed seed ", s$seed[1],
+      "; labels are numbered by size. Sparse networks and trees score high modularity even at random, so each scope is compared with ",
+      st$null_replicates, " degree-preserving rewirings of its played graph: every player keeps their number of distinct opponents, the observed fixture weights are reassigned at random, and each rewired graph is re-clustered with Louvain. `p_upper` is the share of rewirings at least as modular as the observed graph (with the +1 correction); the quantiles are reference ranges, not confidence intervals."), "",
+    markdown_table(s[, c("scope", "nodes", "played_edges", "communities", "largest_community", "modularity", "null_modularity_mean", "null_modularity_q975", "p_upper", "within_community_fixture_fraction", "dominant_event_share_within", "null_status")]), "",
+    structure, "",
+    "Combined-network communities, by size (internal fixtures have both players in the community; boundary fixtures cross its edge):", "",
+    markdown_table(prof[, c("community", "size", "internal_fixtures", "boundary_fixtures", "dominant_event", "dominant_event_share", "editions", "leading_player", "modal_country", "modal_country_share")]), "",
+    "![Communities in the combined played network](../results/figures/communities.png)", "",
+    paste0("**Attributes.** *Country* is the sourced country code on the player profile: a nationality proxy, fixed per player, and never used as a competitive region. *Competitive region* is the event-time qualifying or registered region from the competitive-metadata participant table. It is read per fixture, so a player whose region changes between seasons is never pooled, and regions are compared only within one coding scheme. *Platform* is not tested for assortativity: both players in a fixture share its platform, so the coefficient would be 1 whenever it is defined. Community comparisons need one value per player per scope, so region and platform are used there only when all of that player's fixtures in the scope agree (`consistent_observed_matches`); mixed, partial and unsourced values are excluded and counted."), "",
+    paste0("Assortativity is Newman's nominal coefficient over comparable fixtures (both labels known under one scheme) and needs at least ", st$min_fixtures,
+      " such fixtures; for country, a permutation test shuffles labels among the scope's labelled players (", st$permutations, " permutations). Agreement between communities and an attribute uses the adjusted Rand index (0 = chance) and normalised mutual information among labelled players, needs at least ", st$min_players,
+      " of them, and has a permutation p-value for the ARI. All p-values are unadjusted and exploratory."), "",
+    markdown_table(a[a$scope == "combined" | a$status == "computed", c("scope", "attribute", "scheme", "comparable_fixtures", "unknown_excluded", "categories", "within_fraction", "expected_within_fraction", "assortativity", "p_upper", "status")]), "",
+    markdown_table(cmp[cmp$scope == "combined" | cmp$status == "computed", c("scope", "attribute", "scheme", "players_with_attribute", "categories", "communities_represented", "adjusted_rand", "nmi", "p_upper", "status")]), "",
+    paste0(country, " ", platform, community_country), "",
+    region_text, "",
+    paste0("Limitations: communities and attribute mixing depend on which events were collected (", biggest$scope, " alone holds ", pct(biggest$fixtures / c0$fixtures),
+      " of fixtures) and on bracket formats; edition networks have ", min(s$nodes[s$scope != "combined"]), "-", max(s$nodes[s$scope != "combined"]), " players. Louvain returns one partition at one resolution. Per-player membership with attributes, community profiles, assortativity and comparison tables are in `results/communities/`; method notes are in `docs/communities.md`."), "")
+}
+
 bridge_notes <- function(bridges) {
   heading <- c("## RQ4: bridge players and cross-region win rates", "")
   if (is.null(bridges)) return(c(heading, "Bridge analysis was not run.", ""))
@@ -51,7 +125,7 @@ bridge_notes <- function(bridges) {
     if (any(bridges$records$scope=="combined" & bridges$records$status=="computed")) c("![Cross-region win rates](../results/figures/cross-region-win-rates.png)", "") else NULL)
 }
 
-write_analysis_notes <- function(a, inputs, cutoff, editions, report_path, input_label, sensitivity_status, availability, placement = NULL, bridges = NULL) {
+write_analysis_notes <- function(a, inputs, cutoff, editions, report_path, input_label, sensitivity_status, availability, placement = NULL, bridges = NULL, communities = NULL) {
   m <- a$metrics; r <- a$rankings; cohort <- r[r$scope=="combined",,drop=FALSE]
   top <- leading_rankings(cohort)[,c("handle","pagerank_rank","pagerank","wins","losses","opponents")]
   coverage <- data.frame(game_edition=editions,
@@ -86,6 +160,7 @@ write_analysis_notes <- function(a, inputs, cutoff, editions, report_path, input
     markdown_table(gap), "",
     "Career totals may include games or competition formats absent from this 1v1 network. Provider pages omit known tournaments, and players with recorded earnings are not a random subset. Edition totals are separate measurements and absent game rows are not inferred as zero. Correlations describe the observed data; no causal interpretation or statistical-significance claim is made.", "",
     placement_notes(placement),
+    community_notes(communities),
     bridge_notes(bridges),
     "## Event-scope sensitivity and random reference graphs", "",
     paste0("Event-scope sensitivity: ",sensitivity_status), "",
@@ -99,7 +174,7 @@ write_analysis_notes <- function(a, inputs, cutoff, editions, report_path, input
     "![Observed played network](../results/figures/played-network.png)", "",
     "![Opponent-degree distribution](../results/figures/degree-distribution.png)", "",
     "## Remaining work", "",
-    "The cohort audit, event-time metadata handoff, RQ3 triad simulations and RQ5 removal experiments run in the pipeline. Regional coverage is partial; use the explicitly compatible fixture subsets and retain historical schemes separately. A country flag is not proof of a qualifying region. Tournament-placement availability and limitations are recorded above. The merged RQ4 bridge framework reports its own minimum-sample and mixed-scheme statuses; RQ2 pipeline/assortativity integration remains a separate teammate task. Broader collection and approved bulk access remain external work for global coverage, not prerequisites for reproducing this cohort.", "",
+    "The cohort audit, event-time metadata handoff, RQ3 triad simulations and RQ5 removal experiments run in the pipeline. Regional coverage is partial; use the explicitly compatible fixture subsets and retain historical schemes separately. A country flag is not proof of a qualifying region. Tournament-placement availability and limitations are recorded above. RQ2 communities and RQ4 bridges report their own minimum-sample and scheme statuses; region-based comparisons in both wait on broader region coverage. Broader collection and approved bulk access remain external work for global coverage, not prerequisites for reproducing this cohort.", "",
     "The frozen November 6 manuscript describes that earlier evidence snapshot. Current analysis notes include December 1 follow-up work; the project timeline records the distinction. Report/video preparation and the December 3 presentation remain separate deliverables. No submission or access application was sent.", "",
     "## Sources", "",
     "Match evidence: data/raw/sources.csv, data/raw/match_sources_expansion.csv and docs/match-expansion.md. Earnings snapshots and identity decisions: data/raw/earnings_sources.csv and docs/earnings-provenance.md. Event classifications and platform sources: data/raw/tournaments.csv. These registers link the official competition reports and provider profiles used by each record.", "",
