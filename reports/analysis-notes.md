@@ -23,7 +23,7 @@ RQ1's combined comparison with provider-recorded career earnings now computes: *
 | full_historical_corpus | partial | Selective official-event cohort; all editions represented does not imply complete coverage |
 | LPDB_live_collection | requires_approved_access | Offline approved-export path and earnings normalization work; no Liquipedia credential supplied |
 | tournament_placement_benchmark | partial | 7/10 events have >=3 nonconstant matched pairs; 102 matched player-event pairs (11 stated placements) |
-| cross_region_win_rates | insufficient_data | 13/131 fixtures with sourced event-time regions for both players; 0 decisive cross-region fixtures |
+| cross_region_win_rates | partial | 13/131 fixtures with comparable sourced event-time regions for both players (same scheme); 10 decisive cross-region fixtures; win rates need 5 per region or pair within one scheme |
 | bounded_cohort_audit | available | 10 observed events; bounded cohort and decision registers exported |
 | event_time_competitive_regions | partial | 33/262 participant-fixture regions; 13 fixtures have compatible qualifying-region evidence; schemes remain separate |
 | event_time_platforms | available | 262/262 participant-fixture platforms; 6 use explicitly labeled indexed secondary evidence |
@@ -194,11 +194,13 @@ Leading bridge players in the combined network (13 of 82 players are articulatio
 
 **Tekkz** has the highest betweenness in the combined network. Interpretation is limited by sampling: the network is mostly knockout brackets from a few events, so players who reach late rounds of several events (or who appear in two editions' events) connect otherwise separate brackets almost by construction. 7 of 9 edition networks are trees (one connected component with n - 1 played edges), as single-elimination brackets are; in a tree every player with more than one distinct opponent is an articulation point, so articulation status there mostly records bracket progression. High betweenness here means a player links the observed events; it does not establish that the player bridges real competitive communities. Removing Tekkz would cut 39 players off from the rest of the observed network, which reflects which events have been collected rather than a measured bridging skill.
 
-**Cross-region win rates.** Not computed: verified regions use more than one coding scheme (ea_fcpro_registered_season_region_10_v1|ea_fgs22_registered_qualifier_region_v1|ea_fgs23_season_qualifying_region_v1), so they are not comparable. The unit is one fixture (series/tie); win rates use decisive fixtures only, with draws counted separately, and need at least 5 decisive fixtures per region or pair. Coverage by scope is in results/bridges/cross-region-coverage.csv.
+**Cross-region win rates.** 10 decisive cross-region fixtures have comparable sourced regions for both players (3 coding schemes, kept separate); 1 region win rate(s) and 0 region-pair win rate(s) reach the minimum of 5. 118 of 131 fixtures are excluded for an unknown region. These are small, selected samples, not estimates of regional strength. The unit is one fixture (series/tie); win rates use decisive fixtures only, with draws counted separately, and need at least 5 decisive fixtures per region or pair. A fixture is compared only when both players' regions use the same coding scheme; pairs and per-region records are kept separate by scheme, so equal labels from different schemes are never pooled. Coverage by scope is in results/bridges/cross-region-coverage.csv; pairs and records in cross-region-pairs.csv and cross-region-records.csv.
 
 Per-player betweenness for every scope is in results/bridges/betweenness.csv; scope summaries and statuses in summary.csv and status.csv.
 
 ![Bridge players](../results/figures/bridge-players.png)
+
+![Cross-region win rates](../results/figures/cross-region-win-rates.png)
 
 ## Event-scope sensitivity and random reference graphs
 

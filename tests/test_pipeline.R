@@ -60,7 +60,13 @@ betweenness <- read.csv(file.path(bridge_dir,"betweenness.csv"))
 stopifnot(identical(bridge_summary$scope,metrics$scope), identical(bridge_summary$nodes,metrics$nodes),
           nrow(betweenness)==sum(metrics$nodes), all(betweenness$betweenness_normalized>=0 & betweenness$betweenness_normalized<=1,na.rm=TRUE))
 region_coverage <- read.csv(file.path(bridge_dir,"cross-region-coverage.csv"))
-stopifnot(identical(region_coverage$fixtures,metrics$matches))
+stopifnot(identical(region_coverage$fixtures,metrics$matches),
+          identical(with(region_coverage,same_region+cross_region+scheme_mismatch_excluded+region_unknown_excluded),region_coverage$fixtures))
+# The combined scope counts the same comparable fixtures as the editions, by scheme.
+region_records <- read.csv(file.path(bridge_dir,"cross-region-pairs.csv"))
+editions_only <- region_coverage[region_coverage$scope!="combined",]
+stopifnot(region_coverage$cross_region[region_coverage$scope=="combined"]==sum(editions_only$cross_region),
+          sum(region_records$fixtures[region_records$scope=="combined"])==region_coverage$cross_region[region_coverage$scope=="combined"])
 files <- list.files(first,recursive=TRUE)
 stopifnot(identical(files,list.files(second,recursive=TRUE)))
 one <- unname(tools::md5sum(file.path(first,files)))
