@@ -24,6 +24,9 @@ RQ1's combined comparison with provider-recorded career earnings now computes: *
 | LPDB_live_collection | requires_approved_access | Offline approved-export path and earnings normalization work; no Liquipedia credential supplied |
 | tournament_placement_benchmark | partial | 7/10 events have >=3 nonconstant matched pairs; 102 matched player-event pairs (11 stated placements) |
 | cross_region_win_rates | partial | 13/131 fixtures with comparable sourced event-time regions for both players (same scheme); 10 decisive cross-region fixtures; win rates need 5 per region or pair within one scheme |
+| RQ2_communities | available | 10 scopes; seeded Louvain; 8 scopes compared with 200 degree-preserving rewirings; combined modularity 0.723 vs null mean 0.571 |
+| RQ2_attribute_assortativity | partial | 4/22 scope-attribute rows computed; combined country uses 59/131 fixtures; platform is shared within a fixture by construction and not tested |
+| RQ2_region_comparisons | insufficient_data | 7 scope-scheme rows have comparable region fixtures; none reaches the minimum of 10 fixtures (assortativity) or 10 players (community comparison) within one scheme |
 | bounded_cohort_audit | available | 10 observed events; bounded cohort and decision registers exported |
 | event_time_competitive_regions | partial | 33/262 participant-fixture regions; 13 fixtures have compatible qualifying-region evidence; schemes remain separate |
 | event_time_platforms | available | 262/262 participant-fixture platforms; 6 use explicitly labeled indexed secondary evidence |
@@ -159,6 +162,71 @@ Per-player rows, including players with no placement record and placed players a
 Limitations: events contribute 2-71 observed fixtures (median 5), and 13 of 20 comparisons report a status rather than a statistic. In knockout-only event networks PageRank largely counts rounds won, and elimination-round placements are a function of those same matches, so agreement there is close to tautological; the stated-only comparison and events with group-stage matches are the more informative checks. Several events are observed only from later rounds, so earlier finishers appear as placed but outside the event network. Ranges create ties and reduce information. No significance tests are claimed, and agreement with placements does not validate PageRank as a measure of global player strength.
 
 ![Event PageRank and tournament placement](../results/figures/pagerank-vs-placement.png)
+
+## RQ2: communities and attribute assortativity
+
+Communities are found with Louvain on the undirected played network, weighted by fixtures, with fixed seed 20261120; labels are numbered by size. Sparse networks and trees score high modularity even at random, so each scope is compared with 200 degree-preserving rewirings of its played graph: every player keeps their number of distinct opponents, the observed fixture weights are reassigned at random, and each rewired graph is re-clustered with Louvain. `p_upper` is the share of rewirings at least as modular as the observed graph (with the +1 correction); the quantiles are reference ranges, not confidence intervals.
+
+| scope | nodes | played_edges | communities | largest_community | modularity | null_modularity_mean | null_modularity_q975 | p_upper | within_community_fixture_fraction | dominant_event_share_within | null_status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| combined | 82 | 124 | 7 | 20 | 0.7232 | 0.5714 | 0.6007 | 0.0050 | 0.8855 | 0.7328 | computed |
+| FC24 | 8 | 7 | 2 | 4 | 0.3571 | 0.3727 | 0.4599 | 0.9055 | 0.8571 | 1.0000 | computed |
+| FC25 | 12 | 11 | 3 | 5 | 0.4752 | 0.4717 | 0.5335 | 0.4726 | 0.8182 | 1.0000 | computed |
+| FC26 | 24 | 23 | 4 | 6 | 0.6191 | 0.6114 | 0.6626 | 0.4080 | 0.8696 | 1.0000 | computed |
+| FIFA18 | 3 | 2 | 1 | 3 | 0.0000 | unavailable | unavailable | unavailable | 1.0000 | 1.0000 | too_small_for_rewiring |
+| FIFA19 | 3 | 2 | 1 | 3 | 0.0000 | unavailable | unavailable | unavailable | 1.0000 | 1.0000 | too_small_for_rewiring |
+| FIFA20 | 8 | 7 | 2 | 4 | 0.3571 | 0.3720 | 0.4599 | 0.9104 | 0.8571 | 1.0000 | computed |
+| FIFA21 | 40 | 65 | 6 | 10 | 0.6799 | 0.4951 | 0.5368 | 0.0050 | 0.8732 | 1.0000 | computed |
+| FIFA22 | 7 | 5 | 2 | 4 | 0.4800 | 0.4341 | 0.4800 | 0.2388 | 1.0000 | 0.8000 | computed |
+| FIFA23 | 4 | 3 | 2 | 2 | 0.1667 | 0.1667 | 0.1667 | 1.0000 | 0.6667 | 1.0000 | computed |
+
+In the combined network Louvain finds **7 communities** (largest 20 players) with modularity **0.723**, against a rewiring mean of 0.571 (97.5% quantile 0.601; p_upper = 0.005). 89% of fixtures fall inside a community, and 73% of those internal fixtures come from the community's single most common event; 4 of the 7 communities are dominated by `fifa21_epremier_league`. The detected structure therefore largely recovers which events and event stages were collected, not a community structure of the professional scene. 1 of 7 edition networks are more modular than their rewirings at p <= 0.05 (FIFA21); all 6 others are forests (trees, as single-elimination brackets are), where Louvain cuts the bracket into sections that random graphs with the same degrees reproduce.
+
+Combined-network communities, by size (internal fixtures have both players in the community; boundary fixtures cross its edge):
+
+| community | size | internal_fixtures | boundary_fixtures | dominant_event | dominant_event_share | editions | leading_player | modal_country | modal_country_share |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 20 | 26 | 6 | fc25_world_championship | 0.3077 | FC24\|FC25\|FC26\|FIFA23 | Nassada | IT | 0.1500 |
+| 2 | 13 | 15 | 6 | fc26_world_championship | 0.6000 | FC26\|FIFA18\|FIFA19\|FIFA22 | RvPLegend10 | DE | 0.3077 |
+| 3 | 12 | 19 | 4 | fifa21_epremier_league | 0.8421 | FIFA20\|FIFA21 | Tom Leese | GB | 0.7500 |
+| 4 | 12 | 18 | 5 | fifa21_epremier_league | 0.8889 | FC25\|FIFA20\|FIFA21 | Tekkz | GB | 0.7500 |
+| 5 | 11 | 18 | 4 | fifa21_epremier_league | 0.9444 | FIFA20\|FIFA21 | Shellzz | GB | 1.0000 |
+| 6 | 10 | 17 | 3 | fifa21_epremier_league | 1.0000 | FIFA21 | Ollelito | GB | 0.5000 |
+| 7 | 4 | 3 | 2 | fc26_world_championship | 0.6667 | FC26\|FIFA22 | Paulo Neto | BR | 1.0000 |
+
+![Communities in the combined played network](../results/figures/communities.png)
+
+**Attributes.** *Country* is the sourced country code on the player profile: a nationality proxy, fixed per player, and never used as a competitive region. *Competitive region* is the event-time qualifying or registered region from the competitive-metadata participant table. It is read per fixture, so a player whose region changes between seasons is never pooled, and regions are compared only within one coding scheme. *Platform* is not tested for assortativity: both players in a fixture share its platform, so the coefficient would be 1 whenever it is defined. Community comparisons need one value per player per scope, so region and platform are used there only when all of that player's fixtures in the scope agree (`consistent_observed_matches`); mixed, partial and unsourced values are excluded and counted.
+
+Assortativity is Newman's nominal coefficient over comparable fixtures (both labels known under one scheme) and needs at least 10 such fixtures; for country, a permutation test shuffles labels among the scope's labelled players (999 permutations). Agreement between communities and an attribute uses the adjusted Rand index (0 = chance) and normalised mutual information among labelled players, needs at least 10 of them, and has a permutation p-value for the ARI. All p-values are unadjusted and exploratory.
+
+| scope | attribute | scheme | comparable_fixtures | unknown_excluded | categories | within_fraction | expected_within_fraction | assortativity | p_upper | status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| combined | country | country_code | 59 | 72 | 20 | 0.1186 | 0.0826 | 0.0393 | 0.037 | computed |
+| combined | competitive_region | ea_fcpro_registered_season_region_10_v1 | 7 | 118 | 6 | 0.1429 | 0.3061 | unavailable | unavailable | insufficient_fixtures |
+| combined | competitive_region | ea_fgs22_registered_qualifier_region_v1 | 5 | 118 | 3 | 0.4000 | 0.5400 | unavailable | unavailable | insufficient_fixtures |
+| combined | competitive_region | ea_fgs23_season_qualifying_region_v1 | 1 | 118 | 2 | 0.0000 | 0.5000 | unavailable | unavailable | insufficient_fixtures |
+| FC25 | country | country_code | 11 | 0 | 8 | 0.0909 | 0.1901 | -0.1224 | 0.492 | computed |
+| FC26 | country | country_code | 20 | 3 | 11 | 0.0000 | 0.1088 | -0.1220 | 0.789 | computed |
+| FIFA21 | country | country_code | 10 | 61 | 4 | 0.5000 | 0.5250 | -0.0526 | 0.292 | computed |
+
+| scope | attribute | scheme | players_with_attribute | categories | communities_represented | adjusted_rand | nmi | p_upper | status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| combined | country | country_code | 50 | 20 | 7 | 0.0243 | 0.4440 | 0.188 | computed |
+| combined | competitive_region | ea_fcpro_registered_season_region_10_v1 | 6 | 5 | 1 | unavailable | unavailable | unavailable | insufficient_players |
+| combined | competitive_region | ea_fgs22_registered_qualifier_region_v1 | 1 | 1 | 1 | unavailable | unavailable | unavailable | insufficient_players |
+| combined | competitive_region | ea_fgs23_season_qualifying_region_v1 | 1 | 1 | 1 | unavailable | unavailable | unavailable | insufficient_players |
+| combined | platform | event_platform | 74 | 4 | 7 | 0.4661 | 0.6356 | 0.001 | computed |
+| FC25 | country | country_code | 12 | 8 | 3 | -0.0675 | 0.4273 | 0.914 | computed |
+| FC26 | country | country_code | 22 | 11 | 4 | 0.0743 | 0.4864 | 0.130 | computed |
+| FIFA21 | country | country_code | 13 | 4 | 6 | -0.0622 | 0.2979 | 0.932 | computed |
+| FIFA21 | platform | event_platform | 38 | 2 | 6 | 0.3334 | 0.5675 | 0.001 | computed |
+
+Country assortativity in the combined network is **r = 0.039** over 59 of 131 fixtures with both countries known: same-country meetings are 12% of those fixtures against 8% expected from the country mix alone (permutation p_upper = 0.037). That is weak same-country mixing: 5 of the 7 same-country fixtures come from domestic (regional-tier) events. It is one of several unadjusted tests. Community membership agrees with platform (ARI 0.466, NMI 0.636, permutation p_upper = 0.001, 74 players with one platform across their fixtures). This follows from the data design: every event, or platform division within an event, is played on one platform, so it is not evidence of platform-based communities. Agreement with country is not distinguishable from chance (ARI 0.024, NMI 0.444, p_upper = 0.188; NMI is inflated by the many small country groups).
+
+Competitive regions cannot be compared yet: in the combined scope the comparable region fixtures are 7 (ea_fcpro_registered_season_region_10_v1), 5 (ea_fgs22_registered_qualifier_region_v1), 1 (ea_fgs23_season_qualifying_region_v1), all below the minimum of 10, and no scope has 10 players with a consistent region under one scheme. The statuses report this instead of substituting country for region.
+
+Limitations: communities and attribute mixing depend on which events were collected (FIFA21 alone holds 54% of fixtures) and on bracket formats; edition networks have 3-40 players. Louvain returns one partition at one resolution. Per-player membership with attributes, community profiles, assortativity and comparison tables are in `results/communities/`; method notes are in `docs/communities.md`.
 
 ## RQ4: bridge players and cross-region win rates
 
@@ -299,7 +367,7 @@ Full scope curves, AUC summaries, removal audits and raw trajectories are in `re
 
 ## Remaining work
 
-The cohort audit, event-time metadata handoff, RQ3 triad simulations and RQ5 removal experiments run in the pipeline. Regional coverage is partial; use the explicitly compatible fixture subsets and retain historical schemes separately. A country flag is not proof of a qualifying region. Tournament-placement availability and limitations are recorded above. The merged RQ4 bridge framework reports its own minimum-sample and mixed-scheme statuses; RQ2 pipeline/assortativity integration remains a separate teammate task. Broader collection and approved bulk access remain external work for global coverage, not prerequisites for reproducing this cohort.
+The cohort audit, event-time metadata handoff, RQ3 triad simulations and RQ5 removal experiments run in the pipeline. Regional coverage is partial; use the explicitly compatible fixture subsets and retain historical schemes separately. A country flag is not proof of a qualifying region. Tournament-placement availability and limitations are recorded above. RQ2 communities and RQ4 bridges report their own minimum-sample and scheme statuses; region-based comparisons in both wait on broader region coverage. Broader collection and approved bulk access remain external work for global coverage, not prerequisites for reproducing this cohort.
 
 The frozen November 6 manuscript describes that earlier evidence snapshot. Current analysis notes include December 1 follow-up work; the project timeline records the distinction. Report/video preparation and the December 3 presentation remain separate deliverables. No submission or access application was sent.
 
